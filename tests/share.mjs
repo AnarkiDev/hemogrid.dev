@@ -2,6 +2,7 @@ import {strict as assert} from 'node:assert';
 import {readFileSync} from 'node:fs';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
+import {chromium} from 'playwright';
 import {serve} from '../scripts/serve.mjs';
 
 const live=process.argv.includes('--live');
@@ -10,6 +11,26 @@ const card='/hemogrid-share.png';
 const agents=['Twitterbot/1.0','LinkedInBot/1.0','Slackbot-LinkExpanding 1.0','facebookexternalhit/1.1','Discordbot/2.0','WhatsApp/2.0'];
 const curl=promisify(execFile);
 const server=live?null:await serve();
+let browser,decoder;
+
+// The CDN can recompress a PNG after its first request. Verify every
+// decoded channel when the compression differs from the original file.
+async function samePixels(expected,actual){
+  browser??=await chromium.launch();
+  decoder??=await browser.newPage();
+  return decoder.evaluate(async sources=>{
+    const pixels=await Promise.all(sources.map(async src=>{
+      const image=new Image();
+      image.src='data:image/png;base64,'+src;
+      await image.decode();
+      const w=image.naturalWidth,h=image.naturalHeight;
+      const ctx=new OffscreenCanvas(w,h).getContext('2d');
+      ctx.drawImage(image,0,0);
+      return ctx.getImageData(0,0,w,h).data;
+    }));
+    return pixels[0].length===pixels[1].length && pixels[0].every((v,i)=>v===pixels[1][i]);
+  },[expected,actual].map(png=>png.toString('base64')));
+}
 
 async function check(path,type,agent){
   const filename=path==='/'?'/index.html':path;
@@ -34,7 +55,9 @@ async function check(path,type,agent){
   assert.equal(redirects,bare?'1':'0');
   assert.equal(mime.split(';')[0],type);
   const bytes=stdout.subarray(0,split);
-  assert.ok(bytes.equals(expected),agent+' received different bytes for '+path);
+  if(!bytes.equals(expected)){
+    assert.ok(type==='image/png' && await samePixels(expected,bytes),agent+' received different content for '+path);
+  }
   return bytes;
 }
 
@@ -69,4 +92,4 @@ try{
     }
     console.log('PASS',agent,'homepage, editor, performance lab and 1200 × 630 PNG');
   }
-}finally{server?.close();}
+}finally{await browser?.close();server?.close();}
