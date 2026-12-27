@@ -108,7 +108,7 @@ priv fn first_free(shape: Rect, mut b: Board, columns: i32, start: i32) -> Rect 
                 }
             }
             if next == r.x {
-                if key < 64 && r.y <= 1000000 { b.cursors[key] = r.y * columns + r.x + r.w }
+                if key < 64 && r.y <= MAX_Y { b.cursors[key] = r.y * columns + r.x + r.w }
                 return r
             }
             r.x = next

@@ -98,7 +98,7 @@ priv fn lab_page() -> str {
 <div class="between head"><h1 class="a-display">Live grid<span>.</span></h1><a href="#motion">Motion benchmarks ↓</a></div>
 <div class="stack">
 <form class="actions" id="load-grid">
-<label class="a-field"><span class="a-select-label">Widget count</span><span class="a-select"><select name="amount" id="amount"><option value="1000">1,000</option><option value="10000">10,000</option><option value="50000">50,000</option><option selected value="100000">100,000</option><option value="250000">250,000</option><option value="500000">500,000</option><option value="1000000">1,000,000</option></select></span></label>
+<label class="a-field"><span class="a-select-label">Widget count</span><span class="a-select"><select name="amount" id="amount"><option value="1000">1,000</option><option value="10000">10,000</option><option value="50000">50,000</option><option selected value="100000">100,000</option><option value="250000">250,000</option><option value="500000">500,000</option><option value="1000000">1,000,000</option><option value="2000000">2,000,000</option><option value="3000000">3,000,000</option><option value="5000000">5,000,000</option></select></span></label>
 ${select_pair("Widget layout","shape","Uniform","Mixed widths").replace("<select ", "<select id='shape' ")}
 ${control("jump","Jump to end",.Secondary)}
 <button class="a-button primary" id="reload" type="submit">Reload grid</button>

@@ -18,6 +18,29 @@ export class VirtualNode {
 }
 export const mountedElement = n=>Object.hasOwn(n,'el') ? n.el : undefined;
 
+// Keep y enumerable for object spread, save/load, and application callbacks.
+// The index can shift a block without rewriting each widget in that block.
+export class BlockNode extends VirtualNode {
+  #base;
+  #block;
+  static row={
+    enumerable:true, configurable:true,
+    get(){return this.#base+(this.#block?.dy??0);},
+    set(y){this.#base=y-(this.#block?.dy??0);}
+  };
+  constructor(grid,item){
+    super(grid);
+    Object.defineProperty(this,'y',BlockNode.row);
+    Object.assign(this,item);
+  }
+  get rowBlock(){return this.#block;}
+  bindBlock(block){
+    const y=this.y;
+    this.#block=block;
+    this.#base=y-block.dy;
+  }
+}
+
 // Store node references, not elements. Each band is only as big as the
 // widgets intersecting those rows. Looking up an exact swap is local too.
 const band = 8;
@@ -28,6 +51,7 @@ export class GridViewport {
     this.position = position;
     this.visible = new Set();
     this.bands = new Map();
+    this.offset=0;
     const refresh = () => {
       if (this.frame) return;
       this.frame = requestAnimationFrame(()=>{
@@ -38,6 +62,19 @@ export class GridViewport {
     this.host.addEventListener('scroll',refresh,{passive:true,signal:grid.abort.signal});
     this.observer = new ResizeObserver(refresh);
     this.observer.observe(this.host);
+  }
+  // Keep the CSS scroll extent below browser layout limits. Rebase only
+  // vertical coordinates, leaving visible cell sizes and pointer deltas 1:1.
+  extent(px) {
+    const physical=Math.min(px,16000000);
+    this.extra=px-physical;
+    this.physical=physical;
+    if(!this.extra)this.offset=0;
+    return physical;
+  }
+  scrollForRow(row){
+    const max=this.physical-this.host.clientHeight;
+    return row*this.grid.getCellHeight()*(this.extra?max/(max+this.extra):1);
   }
   useBands(){
     if(!this.lanes)return;
@@ -75,7 +112,11 @@ export class GridViewport {
   render(changes,height) {
     if (!height) return;
     const {grid,host} = this;
-    const top = host.scrollTop;
+    const scroll=host.scrollTop;
+    const offset=this.extra?Math.round(this.extra*scroll/(this.physical-host.clientHeight)):0;
+    const rebased=offset!==this.offset;
+    this.offset=offset;
+    const top = scroll+offset;
     const start = Math.floor(Math.max(0,top/height-2)/band);
     const end = Math.floor(((top+host.clientHeight)/height+2)/band);
     const next = new Set();
@@ -89,7 +130,7 @@ export class GridViewport {
       if (el.gridstackNode && (el.classList.contains('grid-moving') || el.contains(document.activeElement))) next.add(el);
       else el.remove();
     }
-    const full = changes === grid.engine.nodes;
+    const full = rebased || changes === grid.engine.nodes;
     for(const el of next) {
       const n = el.gridstackNode;
       if (!n) continue;

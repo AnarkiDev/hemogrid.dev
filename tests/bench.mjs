@@ -1,4 +1,4 @@
-import {run,drag,check} from './browser.mjs';
+import {outputDir,run,drag,check} from './browser.mjs';
 import {writeFile,mkdir} from 'node:fs/promises';
 import {cpus,arch,platform} from 'node:os';
 import assert from 'node:assert/strict';
@@ -100,7 +100,7 @@ await run(async ({browser,page,fixture})=>{
   }
   const system = [cpus()[0].model,platform(),arch(),'Chromium '+browser.version()].join(' / ');
   await mkdir('benchmarks',{recursive:true});
-  await writeFile('benchmarks/results.json',JSON.stringify({system,samples,warmups,results},null,2)+'\n');
+  await writeFile(outputDir+'/results.json',JSON.stringify({system,samples,warmups,results},null,2)+'\n');
   const rows = Object.entries(results).map(([name,values])=>{
     const a=values.Hemogrid,b=values['GridStack 14.1.2'];
     return '| '+name+' | '+[a.median,a.p95,b.median,b.p95].map(n=>n.toFixed(2)).join(' | ')+' |';
@@ -116,5 +116,5 @@ await run(async ({browser,page,fixture})=>{
     'Drag and resize use separate 100-widget grids. Playwright moves a real mouse by 80 px in eight steps. Duration starts at pointerdown and ends at the first animation frame callback after release, including input pacing and layout. The runner checks final geometry and rejects overlaps. These gesture timings include browser and automation scheduling. They do not measure solver time in isolation.','',
     'The baseline runs first. These are local observations from one browser and machine. Short operations are subject to timer resolution and p95 is sensitive to scheduling. Raw samples are in [results.json](results.json).',''
   ].join('\n');
-  await writeFile('benchmarks/README.md',md);
+  await writeFile(outputDir+'/README.md',md);
 });

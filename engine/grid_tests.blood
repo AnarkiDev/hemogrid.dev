@@ -187,3 +187,11 @@ test "chunk validation keeps support across a split row" {
     assert validate_chunk(bridge, mut floor, 2, false) == 3
     assert validate_chunk(bridge, mut floor, 2, false) == -1
 }
+
+test "deep virtual rows remain valid through the final supported coordinate" {
+    let floor: [i32; 1] = [0]
+    let end: [i32; 10] = [0,2000000,1,1,0,0,0,0,0,0]
+    let beyond: [i32; 10] = [0,2000001,1,1,0,0,0,0,0,0]
+    assert validate_chunk(end, mut floor, 1, true) == 2000001
+    assert validate_chunk(beyond, mut floor, 1, true) == -1
+}

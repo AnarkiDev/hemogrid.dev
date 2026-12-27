@@ -94,7 +94,7 @@ export function windowed(host,jump,report){
   },host.firstElementChild);
   let elapsed=0;
   function update(){
-    report({mounted:fmt(grid.el.childElementCount),row:fmt(1+Math.floor(host.scrollTop/cell)),
+    report({mounted:fmt(grid.el.childElementCount),row:fmt(1+Math.floor((host.scrollTop+grid.viewport.offset)/cell)),
       rows:fmt(grid.getRow()),elapsed});
     jump.textContent=host.scrollTop>host.scrollHeight/2?'Jump to start':'Jump to end';
   }

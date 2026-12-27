@@ -1,4 +1,4 @@
-import {run,drag} from './browser.mjs';
+import {outputDir,run,drag} from './browser.mjs';
 import {writeFileSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
 import {cpus} from 'node:os';
@@ -70,5 +70,5 @@ await run(async ({page,fixture,browser})=>{
     results.push({...stats,teardown});
     console.log(size,'load',stats.load.toFixed(2),'ms, peak sampled DOM',stats.maxMounted,'edits p50',stats.edits.slice().sort((a,b)=>a-b)[16].toFixed(3));
   }
-  writeFileSync('benchmarks/windowed.json',JSON.stringify({cpu:cpus()[0].model,chromium:browser.version(),results},null,2)+'\n');
+  writeFileSync(outputDir+'/windowed.json',JSON.stringify({cpu:cpus()[0].model,chromium:browser.version(),results},null,2)+'\n');
 });

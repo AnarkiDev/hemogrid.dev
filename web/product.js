@@ -122,5 +122,5 @@ $('download').href=URL.createObjectURL(new Blob([JSON.stringify(measurements,nul
 const load=windowed($('stage'),$('reset'),({mounted,row,rows,elapsed})=>{
   $('live').textContent=`${mounted} mounted · Row ${row} of ${rows} · Local load + layout ${elapsed} ms`;
 });
-const counts=[1000,10000,50000,100000,1000000];
-group('markets',counts.map(n=>n===1000000?'1M':fmt(n)),i=>load(counts[i]));
+const counts=[1000,10000,50000,100000,1000000,5000000];
+group('markets',counts.map(n=>n>=1000000?n/1000000+'M':fmt(n)),i=>load(counts[i]));

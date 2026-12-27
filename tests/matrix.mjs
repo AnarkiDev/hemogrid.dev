@@ -1,4 +1,4 @@
-import {run} from './browser.mjs';
+import {outputDir,run} from './browser.mjs';
 import {existsSync,writeFileSync} from 'node:fs';
 import {cpus} from 'node:os';
 import {strict as assert} from 'node:assert';
@@ -153,6 +153,6 @@ await run(async ({browser,page,url})=>{
       results.push(row);
     }
     console.log(size,'widgets', Object.fromEntries(Object.entries(group).map(([k,v])=>[k,Object.values(v).map(a=>+a.slice().sort((a,b)=>a-b)[Math.floor(a.length/2)].toFixed(3))])));
-    if (!quick) writeFileSync('benchmarks/matrix.json',JSON.stringify({system,results},null,2)+'\n');
+    if (!quick) writeFileSync(outputDir+'/matrix.json',JSON.stringify({system,results},null,2)+'\n');
   }
 });

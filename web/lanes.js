@@ -15,6 +15,21 @@ function span(lane,start){
   const first=lower(lane,start);
   return first && lane[first-1].y+lane[first-1].h>start ? first-1 : first;
 }
+// A lane keeps the fast flat index for binary search. Only whole groups
+// after the solved section may share a displacement. Keep group membership
+// immutable so earlier change events can still expose the right widgets.
+function partition(lane,from,to){
+  for(let i=from;i<to;i+=512){
+    const block={dy:0,items:lane.slice(i,Math.min(i+512,to))};
+    for(const n of block.items)n.bindBlock(block);
+  }
+}
+function bounds(lane,start,stop){
+  const first=lane[start],last=lane[stop-1];
+  const left=first.rowBlock.items.indexOf(first);
+  const right=last.rowBlock.items.length-1-last.rowBlock.items.indexOf(last);
+  return [start-left,stop+right];
+}
 export class PackedLanes {
   static build(grid){
     if(grid.getMode()!=='top'||grid.engine.nodes.length<512||grid.layouts.size)return null;
@@ -25,9 +40,12 @@ export class PackedLanes {
       if(n.y!==lane.length || lane.length && n.w!==lane[0].w)return null;
       lane.push(n);
     }
-    return new PackedLanes(grid,lanes);
+    const grouped=grid.engine.nodes.every(n=>typeof n.bindBlock==='function');
+    if(grouped)for(const lane of lanes)partition(lane,0,lane.length);
+    return new PackedLanes(grid,lanes,grouped);
   }
-  constructor(grid,lanes){
+  constructor(grid,lanes,grouped){
+    this.grouped=grouped;
     this.grid=grid;
     this.lanes=lanes;
     this.widths=lanes.map(l=>l[0]?.w??0);
@@ -89,32 +107,61 @@ export class PackedLanes {
       t.dy=r.y-original[t.index].y;
       rows=Math.max(rows,t.lane.at(-1).y+t.dy+1);
     }
-    if(rows>1000000||this.grid.engine.maxRow && rows>this.grid.engine.maxRow)return null;
+    if(rows>2000000||this.grid.engine.maxRow && rows>this.grid.engine.maxRow)return null;
     for(const part of sections)part.items=part.items.map(i=>original[i]);
     return {changes,rows,tails,barrier,sections,lo};
   }
   commit(plan,changed) {
+    plan.blocks=[];
     for(const {lane,stop,dy} of plan.tails){
       if(!dy)continue;
-      for(let i=stop;i<lane.length;i++){
+      for(let i=stop;i<lane.length;){
         const item=lane[i];
+        const block=this.grouped && item.rowBlock;
+        if(block && block.items[0]===item){
+          block.dy+=dy;
+          plan.blocks.push(block.items);
+          i+=block.items.length;
+          continue;
+        }
         item.y+=dy;
         changed.push(item);
+        i++;
       }
     }
+    // Capture all boundaries before re-binding nodes moved across lanes.
+    const rebuild=[];
     for(const {lane,start,stop,items} of plan.sections){
+      if(items.length===stop-start && items.every((n,i)=>lane[start+i]===n))continue;
+      if(this.grouped){
+        const [from,to]=start<stop?bounds(lane,start,stop):[start,stop];
+        rebuild.push([lane,from,to+items.length-(stop-start)]);
+      }
       if(items.length===stop-start){
         for(let i=0;i<items.length;i++)lane[start+i]=items[i];
       }else lane.splice(start,stop-start,...items);
     }
-    this.irregularEnd=Math.max(this.irregularEnd,plan.barrier);
-    if(plan.barrier)this.irregularStart=Math.min(this.irregularStart,plan.lo);
+    for(const args of rebuild)partition(...args);
+    if(plan.lo<=this.irregularStart){
+      this.irregularEnd=plan.barrier;
+      this.irregularStart=plan.barrier?plan.lo:Infinity;
+    }else this.irregularEnd=Math.max(this.irregularEnd,plan.barrier);
     this.grid.engine.rows=plan.rows;
     this.grid.engine.invalidate();
   }
   swap(a,b){
     const first=this.lanes[a.x],second=this.lanes[b.x];
     const i=lower(first,a.y),j=lower(second,b.y);
+    if(this.grouped){
+      const left=a.rowBlock,right=b.rowBlock;
+      const ai=left.items.indexOf(a),bi=right.items.indexOf(b);
+      left.items=left.items.slice();
+      if(left!==right)right.items=right.items.slice();
+      left.items[ai]=b;
+      right.items[bi]=a;
+      a.bindBlock(right);
+      b.bindBlock(left);
+    }
     first[i]=b;
     second[j]=a;
   }

@@ -28,7 +28,8 @@
     "lanes": "node tests/lanes.mjs",
     "motion-report": "node scripts/motion-report.mjs",
     "glide": "node tests/glide.mjs",
-    "benchmark-motion": "node tests/benchmark-motion.mjs"
+    "benchmark-motion": "node tests/benchmark-motion.mjs",
+    "scale": "node tests/scale.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",

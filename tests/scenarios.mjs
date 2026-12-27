@@ -1,4 +1,4 @@
-import {run} from './browser.mjs';
+import {outputDir,run} from './browser.mjs';
 import {writeFileSync} from 'node:fs';
 import {cpus} from 'node:os';
 
@@ -93,5 +93,5 @@ await run(async ({page,browser,fixture})=>{
       results.push(row);
     }
   }
-  writeFileSync('benchmarks/scenarios.json',JSON.stringify({cpu:cpus()[0].model,chromium:browser.version(),results},null,2)+'\n');
+  writeFileSync(outputDir+'/scenarios.json',JSON.stringify({cpu:cpus()[0].model,chromium:browser.version(),results},null,2)+'\n');
 });

@@ -1,4 +1,4 @@
-import {run,drag} from './browser.mjs';
+import {outputDir,run,drag} from './browser.mjs';
 import {existsSync,writeFileSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
 import {cpus} from 'node:os';
@@ -76,5 +76,5 @@ await run(async ({page,browser,url})=>{
       console.log(name,size,row.operation,'median',row.duration.median.toFixed(2),'release p95',row.release.p95.toFixed(2),'gaps >25ms',row.over25);
     }
   }
-  if(!quick) writeFileSync('benchmarks/interactions.json',JSON.stringify({cpu:cpus()[0].model,chromium:browser.version(),samples,results},null,2)+'\n');
+  if(!quick) writeFileSync(outputDir+'/interactions.json',JSON.stringify({cpu:cpus()[0].model,chromium:browser.version(),samples,results},null,2)+'\n');
 });

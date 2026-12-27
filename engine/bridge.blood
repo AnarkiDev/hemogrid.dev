@@ -11,7 +11,7 @@ priv fn read_rect(data: [i32], pos: u64) -> Rect {
 @export("grid_layout")
 pub fn layout(mut data: [i32], columns: i32, max_row: i32, mode: i32, active: i32,
               previous: i32, scale: i32, old_x: i32, old_y: i32, old_w: i32, old_h: i32) -> i32 {
-    if data.len() % STRIDE != 0 || data.len() / STRIDE > 1000000 { return -1 }
+    if data.len() % STRIDE != 0 || data.len() / STRIDE > MAX_WIDGETS { return -1 }
     if columns < 1 || columns > 256 { return -1 }
     if previous == 0 && (mode == 0 || mode == 1) {
         let rows = settled(data, columns, mode == 1)
@@ -35,7 +35,7 @@ pub fn layout(mut data: [i32], columns: i32, max_row: i32, mode: i32, active: i3
             locked: data[p + 8] != 0, auto_place: data[p + 9] != 0
         })
     }
-    let origin: Option<Rect> = if old_w > 0 && old_h > 0 && old_x >= 0 && old_w <= columns - old_x && old_y >= 0 && old_y <= 1000000 {
+    let origin: Option<Rect> = if old_w > 0 && old_h > 0 && old_x >= 0 && old_w <= columns - old_x && old_y >= 0 && old_y <= MAX_Y {
         .Some(Rect { x: old_x, y: old_y, w: old_w, h: old_h })
     } else { .None }
     let .Some(result) = solve(move items, grid, active, origin) else { return -1 }
@@ -119,7 +119,7 @@ priv fn scan_rows(data: [i32], mut floor: [i32], columns: i32, floating: bool) -
     for i in 0..data.len() / STRIDE {
         let p = i * STRIDE
         let r = read_rect(data, p)
-        if data[p + 9] != 0 || r.w < 1 || r.w > columns || r.h < 1 || r.h > 10000 || r.x < 0 || r.x > columns - r.w || r.y < 0 || r.y > 1000000 { return -1 }
+        if data[p + 9] != 0 || r.w < 1 || r.w > columns || r.h < 1 || r.h > 10000 || r.x < 0 || r.x > columns - r.w || r.y < 0 || r.y > MAX_Y { return -1 }
         if r.w < data[p + 4] || r.h < data[p + 5] || data[p + 6] > 0 && r.w > data[p + 6] || data[p + 7] > 0 && r.h > data[p + 7] { return -1 }
         let support: i32 = 0
         let bottom = r.y + r.h

@@ -5,7 +5,7 @@ wasm.__wasm_call_ctors?.();
 // Only the most recently queried/edited grid retains an index. Memory
 // stays bounded regardless of how many dashboards are created or destroyed.
 const indexSize = 1 << 21;
-export const maxWidgets = 1_000_000;
+export const maxWidgets = 5_000_000;
 let indexPtr = 0, owner;
 const removal = {x:0,y:0,w:0,h:0};
 const stride = 10;
@@ -17,7 +17,7 @@ function read(count) {
 }
 
 function write(nodes,offset=0,length=nodes.length) {
-  if (nodes.length > maxWidgets) throw new RangeError('Grid supports at most 1,000,000 widgets');
+  if (nodes.length > maxWidgets) throw new RangeError('Grid supports at most 5,000,000 widgets');
   const bytes = Math.max(1, length) * stride * 4;
   if (bytes > capacity) {
     const reserve = Math.min(bytes * 2,bytes + (1 << 20));
@@ -118,7 +118,7 @@ export class GridStackEngine {
     if(nodes.length>=8192 && (this.mode==='top'||this.mode==='float') &&
        nodes.every(n=>Number.isInteger(n.x)&&Number.isInteger(n.y)&&Number.isInteger(n.w)&&
          Number.isInteger(n.h)&&!('autoPosition' in n)&&n.x>=0&&n.x<this.column&&
-         n.y>=0&&n.y<=1000000&&n.w>0&&n.w<=this.column&&n.h>0&&n.h<=10000)){
+         n.y>=0&&n.y<=2000000&&n.w>0&&n.w<=this.column&&n.h>0&&n.h<=10000)){
       const rows=packedRows(nodes,this.column,this.mode==='float');
       if(rows>=0){
         if(this.maxRow>0&&rows>this.maxRow)return false;

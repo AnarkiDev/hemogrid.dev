@@ -7,7 +7,7 @@
   transition-duration:var(--motion-standard,200ms);
   transition-timing-function:var(--motion-ease,ease);
 }
-.grid-stack-animate.grid-gesture > .grid-stack-item:not(.grid-moving) {
+.grid-stack-animate > .grid-stack-item.grid-displaced {
   transition:translate var(--motion-standard,200ms) var(--motion-ease,ease);
 }
 .grid-stack-item.grid-moving { will-change:transform; }

@@ -1,4 +1,4 @@
-import {run,drag} from './browser.mjs';
+import {outputDir,run,drag} from './browser.mjs';
 import {writeFileSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
 const results=[];
@@ -32,5 +32,5 @@ await run(async ({page,fixture})=>{
     console.log(size,'swap',row.median.toFixed(2),row.p95.toFixed(2));
     results.push(row);
   }
-  writeFileSync('benchmarks/dense.json',JSON.stringify(results,null,2)+'\n');
+  writeFileSync(outputDir+'/dense.json',JSON.stringify(results,null,2)+'\n');
 });

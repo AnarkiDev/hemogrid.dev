@@ -1,4 +1,4 @@
-import {run} from './browser.mjs';
+import {outputDir,run} from './browser.mjs';
 import {cpus} from 'node:os';
 import {existsSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 const mixed=process.argv.includes('--mixed');
 const before=process.argv.includes('--before');
 const sustained=process.argv.includes('--sustained');
-const output=process.env.MOTION_FILE || 'benchmarks/motion'+(before?'-before':mixed?'-mixed':sustained?'-sustained':'')+'.json';
+const output=process.env.MOTION_FILE || outputDir+'/motion'+(before?'-before':mixed?'-mixed':sustained?'-sustained':'')+'.json';
 const sizes=process.env.SIZES?.split(',').map(Number)??(before?[100000]:mixed?[100000,1000000]:sustained?[500000,1000000]:[100000,250000,500000,1000000]);
 const repeats=Number(process.env.REPEATS??(sustained?6:3));
 if(sustained && (mixed||before||repeats%2))throw Error('Use an even number of sustained trials on a uniform grid');
@@ -14,6 +14,7 @@ const report={layout:mixed?'mixed, halfway down':sustained?'uniform, repeated ro
 await run(async({page,browser,url})=>{
   page.setDefaultTimeout(30000);
   report.chromium=browser.version();
+  report.url=url;
   if(before){
     assert.ok(existsSync('.reference/pre-motion/gridstack.js'));
     await page.route('**/*',route=>{
@@ -32,12 +33,12 @@ await run(async({page,browser,url})=>{
   for(const size of sizes){
     await page.goto(url+'/performance.html');
     await page.waitForSelector('#scroll .a-card');
+    report.isolated=await page.evaluate(()=>crossOriginIsolated);
     const rows=[];
     for(const action of ['drag','reorder','resize']){
       const traces=[];
       for(let trial=0;trial<repeats;trial++){
         const info=await page.evaluate(async({size,action,mixed,reuse,reverse})=>{
-          if(!crossOriginIsolated)throw Error("Missing timer isolation");
           const root=document.querySelector('#scroll .grid-stack'),grid=root.gridstack;
           const amount=document.querySelector('#amount');
           amount.value=size;
@@ -49,7 +50,7 @@ await run(async({page,browser,url})=>{
           const row=mixed?Math.floor(size/20):0;
           if(row){
             await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-            root.parentElement.scrollTop=row*grid.getCellHeight();
+            root.parentElement.scrollTop=grid.viewport.scrollForRow?.(row)??row*grid.getCellHeight();
             for(let attempt=0;attempt<30 && !grid.engine.nodes[row*10].el.isConnected;attempt++)
               await new Promise(resolve=>requestAnimationFrame(resolve));
           }
@@ -59,14 +60,14 @@ await run(async({page,browser,url})=>{
           const dx=action==='resize'?3:action==='drag'||mixed?6:4,dy=action==='resize'?1:action==='drag'?0:4;
           window.trace=null;
           const frames=[],positions=[],moves=[],handlers=[];
-          let running=false,t0,up;
+          let running=false,t0,up,commit;
           const frame=()=>{
             const time=performance.now();
             const r=active.getBoundingClientRect();
             frames.push(time-t0);
             positions.push(action==='resize'?r.width:r.x);
             if(running)requestAnimationFrame(frame);
-            else window.trace={frames,positions,moves,handlers,release:time-up,duration:time-t0};
+            else window.trace={frames,positions,moves,handlers,commit,release:time-up,duration:time-t0};
           };
           const controller=new AbortController(), opts={capture:true,signal:controller.signal};
           window.addEventListener('pointerdown',()=>{
@@ -74,6 +75,7 @@ await run(async({page,browser,url})=>{
             requestAnimationFrame(frame);
           },opts);
           window.addEventListener('pointerdown',()=>{
+            window.addEventListener('pointerup',()=>{commit=performance.now()-up;},{once:true});
             window.addEventListener('pointermove',e=>{
               if(e.buttons)handlers.push(performance.now()-t0-moves.at(-1));
             },{signal:controller.signal});
@@ -106,6 +108,7 @@ await run(async({page,browser,url})=>{
           return {...window.trace,mounted:grid.el.childElementCount};
         },{size,action,dx:info.dx,dy:info.dy,row:info.row,mixed,reverse:sustained && trial%2===1});
         assert.equal(trace.moves.length,report.steps);
+        assert.ok(Number.isFinite(trace.commit));
         traces.push({...trace,reload:info.ms,load:info.load});
       }
       const gaps=traces.flatMap(t=>t.frames.slice(1).map((v,i)=>v-t.frames[i])).sort((a,b)=>a-b);

@@ -1,16 +1,48 @@
 import {chromium} from 'playwright';
 import {serve} from '../scripts/serve.mjs';
 import assert from 'node:assert/strict';
+import {lookup,resolve4} from 'node:dns/promises';
+import {mkdirSync} from 'node:fs';
+
+export const live=process.env.HEMOGRID_LIVE==='1';
+export const outputDir=process.env.BENCH_DIR??(live?'benchmarks/live':'benchmarks');
+mkdirSync(outputDir,{recursive:true});
+const production='https://hemogrid.dev';
+const fixtureFiles={
+  '/fixture.html':'web/fixture.html',
+  '/baseline.js':'node_modules/gridstack/dist/gridstack-all.js',
+  '/baseline.css':'node_modules/gridstack/dist/gridstack.min.css',
+  '/initial.js':'.reference/initial/gridstack-all.js',
+  '/initial.css':'.reference/initial/gridstack.css'
+};
 
 export async function run(test) {
-  const server = await serve();
-  const url = 'http://127.0.0.1:'+server.address().port;
+  const server = live?null:await serve();
+  const url = live?production:'http://127.0.0.1:'+server.address().port;
   let browser;
   try {
-    browser = await chromium.launch();
+    const args=[];
+    if(live){
+      console.log('Production target',url);
+      try{await lookup('hemogrid.dev');}
+      catch{
+        const [ip]=await resolve4('hemogrid.dev');
+        console.log('System lookup failed, using DNS A record',ip,'with HTTPS verification');
+        args.push('--host-resolver-rules=MAP hemogrid.dev '+ip);
+      }
+    }
+    browser = await chromium.launch({args});
     const context = await browser.newContext({viewport:{width:1440,height:1000}});
     const page = await context.newPage();
-    page.setDefaultTimeout(5000);
+    if(live){
+      // Only supply unpublished test markup and reference bundles. Production
+      // HTML, JS, CSS and Wasm always come from the public origin.
+      for(const [path,file] of Object.entries(fixtureFiles)){
+        await context.route(u=>u.origin===production && u.pathname===path,
+          route=>route.fulfill({path:file,headers:{'Cross-Origin-Opener-Policy':'same-origin','Cross-Origin-Embedder-Policy':'require-corp'}}));
+      }
+    }
+    page.setDefaultTimeout(live?20000:5000);
     const errors = [];
     page.on('pageerror',e => { console.error(e); errors.push(e.message); });
     page.on('response',r => { if (!r.ok()) errors.push(r.status()+' '+r.url()); });
@@ -22,7 +54,7 @@ export async function run(test) {
     assert.deepEqual(errors,[]);
   } finally {
     await browser?.close();
-    server.close();
+    server?.close();
   }
 }
 

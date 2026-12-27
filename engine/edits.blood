@@ -57,7 +57,7 @@ pub fn patch(mut mask: [u8], mut data: [i32], columns: i32, rows: i32, max_row: 
             r.x = cursor % columns
             r.y = cursor / columns
         }
-        if r.w < 1 || r.h < 1 || r.h > 10000 || r.w > columns || r.x < 0 || r.x > columns - r.w || r.y < 0 || r.y > 1000000 { return -1 }
+        if r.w < 1 || r.h < 1 || r.h > 10000 || r.w > columns || r.x < 0 || r.x > columns - r.w || r.y < 0 || r.y > MAX_Y { return -1 }
         if r.w < data[4] || r.h < data[5] || data[6] > 0 && r.w > data[6] || data[7] > 0 && r.h > data[7] { return -1 }
         if max_row > 0 && r.y + r.h > max_row { return -1 }
         if (r.y + r.h).to_u64() * columns.to_u64() > mask.len() { return -1 }

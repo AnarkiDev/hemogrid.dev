@@ -1,4 +1,4 @@
-import {GridViewport, VirtualNode, VirtualIds, mountedElement} from './viewport.js';
+import {GridViewport, VirtualNode, BlockNode, VirtualIds, mountedElement} from './viewport.js';
 import {GridStackEngine,maxWidgets} from './engine.js';
 export {GridStackEngine};
 
@@ -28,7 +28,7 @@ function position(el, n, grid, height = grid.getCellHeight()) {
   for (const k of rectKeys) if (el.getAttribute(attrs[k]) !== String(n[k])) el.setAttribute(attrs[k],n[k]);
   const style = el.style;
   style.insetInlineStart = n.x * width + '%';
-  style.top = n.y * height + 'px';
+  style.top = n.y * height - (grid.viewport?.offset??0) + 'px';
   style.width = n.w * width + '%';
   style.height = n.h * height + 'px';
 }
@@ -132,6 +132,16 @@ export class GridStack {
     const event = new CustomEvent(name, {detail:args[0]});
     this.el.dispatchEvent(event);
     this.handlers.get(name)?.forEach(fn => fn(event, ...args));
+  }
+  // Whole blocks are immutable snapshots of membership. Materialize a large
+  // change list only when a consumer actually reads it, including after dispatch.
+  emitChanges(changed,blocks){
+    if(!blocks?.length)return this.emit('change',changed);
+    let detail;
+    const event=new CustomEvent('change');
+    Object.defineProperty(event,'detail',{get:()=>detail??=changed.concat(...blocks)});
+    this.el.dispatchEvent(event);
+    this.handlers.get('change')?.forEach(fn=>fn(event,event.detail));
   }
   batchUpdate(flag = true) {
     if (flag && !this.batch) {
@@ -289,7 +299,8 @@ export class GridStack {
     if (this.drawnColumn !== cols) this.el.setAttribute('gs-column', cols);
     if (this.drawnRows !== rows) this.el.setAttribute('gs-current-row',rows);
     if (height !== this.drawnHeight || cols !== this.drawnColumn) nodes = this.engine.nodes;
-    const px = Math.max(this.opts.minRow ?? 0, rows) * height;
+    const logical = Math.max(this.opts.minRow ?? 0, rows) * height;
+    const px = this.viewport?this.viewport.extent(logical):logical;
     if (this.drawnPixels !== px) this.el.style.height = px + 'px';
     this.drawnRows = rows;
     this.drawnColumn = cols;
@@ -333,8 +344,9 @@ export class GridStack {
   // million-object input array. A failed validation leaves the grid empty.
   loadGenerated(count,make) {
     if(!this.viewport || this.engine.nodes.length || this.batch)throw new Error('Expected an empty virtual grid');
-    if(!Number.isInteger(count)||count<0||count>maxWidgets)throw new RangeError('Grid supports at most 1,000,000 widgets');
+    if(!Number.isInteger(count)||count<0||count>maxWidgets)throw new RangeError('Grid supports at most 5,000,000 widgets');
     const nodes=new Array(count), ids=count>=8192?new VirtualIds(count):new Set();
+    const Record=count>=65536 && this.getMode()==='top'?BlockNode:VirtualNode;
     for(let i=0;i<count;i++){
       const item=make(i);
       if(item.el||item.subGridOpts)throw new TypeError('Use load() for elements or nested grids');
@@ -343,7 +355,7 @@ export class GridStack {
         if(ids.has(id))throw new TypeError('Duplicate widget id '+id);
         ids.add(id);
       }
-      nodes[i]=new VirtualNode(this,item);
+      nodes[i]=new Record(this,item);
     }
     if(!this.engine.loadVirtual(nodes))return this;
     this.ids=ids;
@@ -378,10 +390,22 @@ export class GridStack {
   save(saveContent = true, saveGridOpt = false, callback, column) {
     const savedColumn = column ?? Math.max(this.getColumn(), ...this.layouts.keys());
     const cache = savedColumn === this.getColumn() ? null : this.layouts.get(savedColumn);
+    // Expose the projected layout during a drag without copying the board on
+    // pointermove. Cancelling discards the projection without an inverse solve.
+    const preview = cache ? null : this.drag?.preview();
+    const pending = preview && new Map(preview.changes);
+    for (const {lane,stop,dy} of preview?.tails??[]) {
+      if (!dy) continue;
+      for (let i=stop;i<lane.length;i++) {
+        const n=lane[i];
+        pending.set(n,{...geometry(n),y:n.y+dy});
+      }
+    }
     const children = this.engine.nodes.map(n => {
       const el=mountedElement(n);
       const {subGrid}=n;
       const item=el?withoutElement(n):withoutGrid(n);
+      if (pending?.has(n)) Object.assign(item,geometry(pending.get(n)));
       if (cache?.has(el)) Object.assign(item, cache.get(el));
       if (!saveContent) delete item.content;
       else if (!subGrid && !this.opts.renderCB) {
@@ -455,7 +479,7 @@ export class GridStack {
     const b = this.el.getBoundingClientRect();
     const x = left - (docRelative ? scrollX : 0);
     return {x:Math.floor((this.rtl ? b.right-x : x-b.left) * this.getColumn() / b.width),
-      y:Math.floor((top - b.top - (docRelative ? scrollY : 0)) / this.getCellHeight())};
+      y:Math.floor((top - b.top - (docRelative ? scrollY : 0) + (this.viewport?.offset??0)) / this.getCellHeight())};
   }
   get rtl() { return getComputedStyle(this.el).direction === 'rtl'; }
   cellHeight(value = 'auto') {
@@ -560,11 +584,12 @@ export class GridStack {
     const ghost = document.createElement('div');
     ghost.className = 'grid-stack-placeholder';
     const scroller=viewport?.host??this.el.parentElement;
-    const startScroll=scrollY+scroller.scrollTop;
+    const startScroll=scrollY+scroller.scrollTop+(viewport?.offset??0);
     const sign=rtl?-1:1;
     const offsetX=sign*(rtl?startBox.right-box.right: startBox.left-box.left)/scale-n.x*unitX;
-    const offsetY=(startBox.top-box.top)/scaleY-n.y*unitY;
+    const offsetY=(startBox.top-box.top)/scaleY-n.y*unitY+(viewport?.offset??0);
     const style=getComputedStyle(this.el);
+    const pauseLayout=this.opts.animate===true;
     const duration=this.opts.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches ?
       parseFloat(style.getPropertyValue('--motion-standard')) || 200 : 0;
     const easing=style.getPropertyValue('--motion-ease').trim()||'ease';
@@ -606,6 +631,7 @@ export class GridStack {
         const other=mountedElement(item);
         if(!other?.isConnected)continue;
         reset.delete(other);
+        if(duration&&!touched.has(other))other.classList.add('grid-displaced');
         displaced.add(other);
         touched.add(other);
         other.style.translate=sign*(r.x-item.x)*unitX+'px '+(r.y-item.y)*unitY+'px';
@@ -619,13 +645,13 @@ export class GridStack {
     const move=e=>{
       if(e.pointerId!==event.pointerId)return;
       const dx=sign*(e.clientX-event.clientX)/scale;
-      const dy=(e.clientY-event.clientY+scrollY+scroller.scrollTop-startScroll)/scaleY;
+      const dy=(e.clientY-event.clientY+scrollY+scroller.scrollTop+(viewport?.offset??0)-startScroll)/scaleY;
       if(!moving){
         if(Math.hypot(dx,dy)<3)return;
         moving=true;
         this.emit(kind+'start',el);
         document.body.classList.add('grid-interacting');
-        this.el.classList.add('grid-gesture');
+        if(pauseLayout)this.el.classList.add('grid-gesture');
         el.gridGlide?.cancel();
         el.classList.add('grid-moving');
         this.el.append(ghost);
@@ -667,12 +693,12 @@ export class GridStack {
       const rects=duration?movingEls.map(item=>item.getBoundingClientRect()):[];
       ghost.remove();
       preview.clear();
-      this.el.classList.remove('grid-gesture');
-      this.el.classList.add('grid-settling');
+      if(pauseLayout)this.el.classList.replace('grid-gesture','grid-settling');
       el.style.transform='';
       el.classList.remove('grid-moving');
       for(const other of movingEls){
         other.gridGlide?.cancel();
+        other.classList.remove('grid-displaced');
         other.style.translate='';
       }
       document.body.classList.remove('grid-interacting');
@@ -697,7 +723,9 @@ export class GridStack {
         this.engine.rows=plan.rows;
         if(before)this.syncLayouts(nodes,before,[],active);
       }
-      this.draw(changed.length ? (viewport?this.engine.nodes:changed) : [n]);
+      if(plan?.swap&&viewport && changed.every(item=>mountedElement(item)?.isConnected)) {
+        for(const item of changed)position(item.el,item,this,unitY);
+      }else this.draw(changed.length ? (viewport?this.engine.nodes:changed) : [n]);
       if(transfer&&preview.drop())this.removeWidget(el);
       if(duration){
         const ends=movingEls.map(item=>item.getBoundingClientRect());
@@ -719,11 +747,11 @@ export class GridStack {
           };
         }
       }
-      this.el.classList.remove('grid-settling');
-      if(changed.length)this.emit('change',changed);
+      if(pauseLayout)this.el.classList.remove('grid-settling');
+      if(changed.length)this.emitChanges(changed,plan.blocks);
       this.emit(kind+'stop',el);
     };
-    this.drag = {cancel:() => finish(null,true)};
+    this.drag = {cancel:() => finish(null,true),preview:()=>ghost.isConnected?solution:null};
     window.addEventListener('pointermove',move,{signal});
     window.addEventListener('pointerup',e => finish(e),{signal});
     window.addEventListener('pointercancel',e => finish(e,true),{signal});
@@ -759,7 +787,7 @@ class DropPreview {
     }
     const box = grid.el.getBoundingClientRect();
     const scaleY = box.height / grid.el.offsetHeight || 1;
-    const pos = grid.engine.drop(this.widget, event.clientX-this.x-box.left, event.clientY-this.y-box.top,
+    const pos = grid.engine.drop(this.widget, event.clientX-this.x-box.left, event.clientY-this.y-box.top+(grid.viewport?.offset??0)*scaleY,
       box.width / grid.getColumn(), grid.getCellHeight()*scaleY, grid.rtl);
     const {grid:source,el,subGrid,...item} = this.widget;
     this.item = {...item,...pos};

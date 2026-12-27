@@ -1,5 +1,8 @@
 namespace hemogrid
 
+priv const MAX_WIDGETS: u64 = 5000000
+priv const MAX_Y: i32 = 2000000
+
 @derive(Copy, Eq)
 pub enum Mode { Top, Float, Compact, List }
 
@@ -108,7 +111,7 @@ priv fn pack(mut items: Vec<Widget>, grid: Grid) {
         if n.locked { continue }
         let r = first_free(n.rect, mut taken, grid.columns, cursor)
         n.rect = r
-        if r.y > 1000000 { return }
+        if r.y > MAX_Y { return }
         mark(mut taken, r)
         if grid.mode == .List { cursor = r.y * grid.columns + r.x + r.w }
     }
@@ -117,12 +120,12 @@ priv fn pack(mut items: Vec<Widget>, grid: Grid) {
 /// Solve on a copy. Explicit obstacles and then the user's active widget
 /// have priority. Failure returns no partial layout to the caller.
 pub fn solve(move items: Vec<Widget>, grid: Grid, active: i32, origin: Option<Rect>) -> Option<Vec<Widget>> {
-    if grid.columns < 1 || grid.columns > 256 || grid.previous < 0 || grid.previous > 256 || items.len() > 1000000 { return .None }
+    if grid.columns < 1 || grid.columns > 256 || grid.previous < 0 || grid.previous > 256 || items.len() > MAX_WIDGETS { return .None }
     let target: Option<Rect> = .None
     for i in 0..items.len() {
         let n = items[i]
         n.index = i
-        if n.rect.y > 1000000 || n.rect.x > 1000000 || n.rect.x < -1000000 || n.rect.w > 1000000 || n.rect.w < -1000000 { return .None }
+        if n.rect.y > MAX_Y || n.rect.x > 1000000 || n.rect.x < -1000000 || n.rect.w > 1000000 || n.rect.w < -1000000 { return .None }
         normalize(mut n, grid)
         if i.to_i32() == active && !n.auto_place { target = .Some(n.rect) }
         items[i] = n
@@ -152,7 +155,7 @@ pub fn solve(move items: Vec<Widget>, grid: Grid, active: i32, origin: Option<Re
     }
     if grid.mode != .Float { pack(mut items, grid) }
     for n in items {
-        if n.rect.y > 1000000 || grid.max_row > 0 && n.rect.y + n.rect.h > grid.max_row { return .None }
+        if n.rect.y > MAX_Y || grid.max_row > 0 && n.rect.y + n.rect.h > grid.max_row { return .None }
     }
     .Some(move items)
 }
