@@ -79,8 +79,13 @@ await run(async({page,url,fixture})=>{
   });
   await drag(page,probe+' .a-card',unit,0);
   assert.equal(await page.getAttribute(probe,'gs-x'),'3');
+  const top=await page.locator(probe).evaluate(el=>el.getBoundingClientRect().top);
   await drag(page,probe+' .ui-resizable-se',0,48);
   assert.equal(await page.getAttribute(probe,'gs-h'),'2');
+  await page.locator(probe).evaluate(async el=>{
+    await Promise.all(el.getAnimations().map(anim=>anim.finished));
+  });
+  assert.equal(await page.locator(probe).evaluate(el=>el.getBoundingClientRect().top),top);
   await page.click('#jump');
   await page.waitForSelector('#scroll [gs-id="1"]');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),375);

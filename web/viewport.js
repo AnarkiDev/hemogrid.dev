@@ -67,7 +67,20 @@ export class GridViewport {
   // vertical coordinates, leaving visible cell sizes and pointer deltas 1:1.
   extent(px) {
     const physical=Math.min(px,16000000);
-    this.extra=px-physical;
+    const extra=px-physical;
+    if(extra!==this.extra){
+      this.anchor=null;
+      if(this.physical===physical && this.host.scrollTop>0){
+        // Resizing a widget changes the extent below it. Preserve the
+        // logical top pixel, even when the browser rounds scrollTop.
+        const range=physical-this.host.clientHeight;
+        const top=Math.min(range+extra,this.host.scrollTop+this.offset);
+        this.host.scrollTop=top*range/(range+extra);
+        const scroll=this.host.scrollTop;
+        this.anchor={scroll,offset:top-scroll};
+      }
+    }
+    this.extra=extra;
     this.physical=physical;
     if(!this.extra)this.offset=0;
     return physical;
@@ -113,7 +126,8 @@ export class GridViewport {
     if (!height) return;
     const {grid,host} = this;
     const scroll=host.scrollTop;
-    const offset=this.extra?Math.round(this.extra*scroll/(this.physical-host.clientHeight)):0;
+    if(this.anchor?.scroll!==scroll)this.anchor=null;
+    const offset=this.anchor?.offset??(this.extra?Math.round(this.extra*scroll/(this.physical-host.clientHeight)):0);
     const rebased=offset!==this.offset;
     this.offset=offset;
     const top = scroll+offset;

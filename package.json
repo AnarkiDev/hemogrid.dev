@@ -29,7 +29,8 @@
     "motion-report": "node scripts/motion-report.mjs",
     "glide": "node tests/glide.mjs",
     "benchmark-motion": "node tests/benchmark-motion.mjs",
-    "scale": "node tests/scale.mjs"
+    "scale": "node tests/scale.mjs",
+    "live": "sh scripts/live.sh"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",

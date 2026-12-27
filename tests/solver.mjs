@@ -16,7 +16,7 @@ function solver(path) {
 
 const old = '.reference/initial/hemogrid.wasm';
 const previous = existsSync(old) ? solver(old) : null;
-const current = solver('web/hemogrid.wasm');
+const current = solver(process.env.SOLVER_WASM || 'web/hemogrid.wasm');
 let seed = 41;
 function random(n) {
   seed = (Math.imul(seed,1664525)+1013904223)>>>0;
@@ -107,4 +107,4 @@ for (const n of quick?[100,500,1000]:[10,100,500,1000,2500,5000,10000,25000,5000
   }
   console.log(row);
 }
-if (!quick) writeFileSync('benchmarks/solver.json',JSON.stringify({cpu:cpus()[0].model,node:process.version,results},null,2)+'\n');
+if (!quick) writeFileSync((process.env.BENCH_DIR??(process.env.HEMOGRID_LIVE==='1'?'benchmarks/live':'benchmarks'))+'/solver.json',JSON.stringify({cpu:cpus()[0].model,node:process.version,results},null,2)+'\n');

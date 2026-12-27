@@ -98,11 +98,16 @@ await run(async({page,browser,url})=>{
           const n=nodes[row*10],other=nodes[mixed?(row+dy)*10+5:dy*grid.getColumn()+dx];
           const x=reverse?0:dx,y=reverse?0:dy;
           if(nodes.length!==size || (action==='resize'?n.w!==x+(mixed?2:1)||n.h!==y+1:n.x!==x||n.y!==row+y||other.x!==dx-x||other.y!==row+dy-y))throw Error('Invalid '+action);
-          const seen=new Uint8Array(grid.getRow()*grid.getColumn());
-          for(const node of nodes){
+          // Reuse the audit bitmap across trials so the harness doesn't
+          // allocate a new multi-megabyte backing store on every drop.
+          const cells=grid.getRow()*grid.getColumn();
+          if(!window.audit || window.audit.length<cells)window.audit=new Uint8Array(cells+grid.getColumn()*4);
+          const seen=window.audit.fill(0);
+          for(let index=0;index<nodes.length;index++){
+            const node=nodes[index];
             for(let y=node.y;y<node.y+node.h;y++)for(let x=node.x;x<node.x+node.w;x++){
               const i=y*grid.getColumn()+x;
-              if(x<0||x>=grid.getColumn()||i<0||i>=seen.length||seen[i]++)throw Error('Bad cell '+i);
+              if(x<0||x>=grid.getColumn()||i<0||i>=cells||seen[i]++)throw Error('Bad cell '+i);
             }
           }
           return {...window.trace,mounted:grid.el.childElementCount};
@@ -121,6 +126,7 @@ await run(async({page,browser,url})=>{
     }
     await page.click('#jump');
     await page.waitForSelector('[gs-id="'+size+'"]');
+    await page.evaluate(()=>delete window.audit);
     const after=await memory();
     const result={size,loaded:report.memory,after,rows};
     console.log(size,report.memory,after);

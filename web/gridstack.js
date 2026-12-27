@@ -650,7 +650,9 @@ export class GridStack {
         if(Math.hypot(dx,dy)<3)return;
         moving=true;
         this.emit(kind+'start',el);
-        document.body.classList.add('grid-interacting');
+        // An inherited user-select change on body forces style updates on
+        // every mounted widget. Cancel native selection for this drag only.
+        document.addEventListener('selectstart',e=>e.preventDefault(),{signal});
         if(pauseLayout)this.el.classList.add('grid-gesture');
         el.gridGlide?.cancel();
         el.classList.add('grid-moving');
@@ -701,7 +703,6 @@ export class GridStack {
         other.classList.remove('grid-displaced');
         other.style.translate='';
       }
-      document.body.classList.remove('grid-interacting');
       const changed=[];
       if(plan?.changes.length){
         const before=this.layouts.size?new Map(nodes.map(item=>[item.el,geometry(item)])):null;

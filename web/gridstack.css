@@ -17,5 +17,4 @@
 .grid-stack-item.grid-moving { z-index:100; pointer-events:none; opacity:.92; }
 .grid-stack-placeholder { pointer-events:none; position:absolute; box-sizing:border-box; padding:var(--gap); }
 .grid-stack-placeholder::before { content:''; display:block; height:100%; box-sizing:border-box; border:2px dashed var(--color-signal,currentColor); background:color-mix(in srgb,var(--color-signal,currentColor) 8%,transparent); border-radius:var(--shape-medium,0); }
-body.grid-interacting { cursor:grabbing; user-select:none; }
 @media(prefers-reduced-motion: reduce) { .grid-stack-animate > .grid-stack-item:not(.grid-moving) { transition:none!important; } }

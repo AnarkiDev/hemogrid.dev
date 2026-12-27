@@ -24,10 +24,11 @@ export async function run(test) {
     const args=[];
     if(live){
       console.log('Production target',url);
-      try{await lookup('hemogrid.dev');}
-      catch{
-        const [ip]=await resolve4('hemogrid.dev');
-        console.log('System lookup failed, using DNS A record',ip,'with HTTPS verification');
+      let ip=process.env.HEMOGRID_IP;
+      if(!ip)try{await lookup('hemogrid.dev');}
+      catch{[ip]=await resolve4('hemogrid.dev');}
+      if(ip){
+        console.log('Using DNS A record',ip,'with HTTPS verification');
         args.push('--host-resolver-rules=MAP hemogrid.dev '+ip);
       }
     }
