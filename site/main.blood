@@ -1,5 +1,41 @@
 namespace anarkiui;
 
+// Link crawlers read the initial response without running the grid.
+priv fn share_metadata(title: str, script: str) -> str {
+    let home = script == "product"
+    let path = if home { "" } else if script == "demo" { "editor.html" } else { "performance.html" }
+    let url = "https://hemogrid.dev/$path"
+    let headline = if home { "Hemogrid — A high-performance grid engine built with Blood" } else { "Hemogrid — $title" }
+    let description = if home {
+        "Drag, resize and reorder widgets in a live grid. Explore performance benchmarks with up to five million widgets."
+    } else if script == "demo" {
+        "Build a dashboard with Hemogrid. Move, resize and lock widgets, then export your layout as JSON."
+    } else {
+        "Try grids with up to five million widgets and compare frame timing, memory usage and browser benchmarks."
+    }
+    let image = "https://hemogrid.dev/hemogrid-share.png"
+    let alt = "Hemogrid — A high-performance grid engine built with Blood. Six red, white and black widgets form a grid beneath the wordmark."
+    """
+<meta name="description" content="${escape(description)}">
+<link rel="canonical" href="$url">
+<meta property="og:type" content="website">
+<meta property="og:url" content="$url">
+<meta property="og:site_name" content="Hemogrid">
+<meta property="og:title" content="${escape(headline)}">
+<meta property="og:description" content="${escape(description)}">
+<meta property="og:image" content="$image">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="$alt">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${escape(headline)}">
+<meta name="twitter:description" content="${escape(description)}">
+<meta name="twitter:image" content="$image">
+<meta name="twitter:image:alt" content="$alt">
+"""
+}
+
 // Anarki UI 0.5.0 draft. Only trusted application markup goes into body.
 priv fn page(title: str, script: str, body: str) -> str {
     let home = script == "product"
@@ -13,6 +49,7 @@ priv fn page(title: str, script: str, body: str) -> str {
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hemogrid · ${escape(title)}</title>
+${share_metadata(title, script)}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>

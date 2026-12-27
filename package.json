@@ -35,7 +35,9 @@
     "landing": "node tests/landing.mjs",
     "recorded": "node tests/recorded.mjs",
     "retained": "node tests/retained.mjs",
-    "header": "node tests/header.mjs"
+    "header": "node tests/header.mjs",
+    "share": "npm run site && node scripts/share.mjs",
+    "check-share": "node tests/share.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",

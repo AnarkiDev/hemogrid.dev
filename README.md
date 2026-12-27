@@ -117,3 +117,7 @@ npm run upstream -- --capture-log
 The unchanged suite passes 26 of 27 tests. The remaining [drag assertion](https://github.com/gridstack/gridstack.js/blob/b253a336ddc2b446cc58fcc61c76a9063ac5f36e/e2e/gridstack-e2e.spec.ts#L80-L85) fails on the published GridStack build as well. The [fixture](https://github.com/gridstack/gridstack.js/blob/b253a336ddc2b446cc58fcc61c76a9063ac5f36e/e2e/fixtures/gridstack-with-height.html#L79-L132) logs drag events through `console.log` while it only records warnings and errors. The optional `--capture-log` flag records those messages in the served fixture. All 27 tests pass with that instrumentation. The runner leaves the original checkout and assertions untouched.
 
 See [LICENSE](LICENSE) for GridStack's MIT notice.
+
+### Link previews
+
+Run `npm run share` to capture the homepage wordmark and grid in the same 1200 × 630 format as Hemograph and Hemolysis. Commit the generated `web/hemogrid-share.png` with the Blood-generated pages. Run `npm run check-share` locally and `npm run check-share -- --live` after deployment. The live check starts at the bare hostname, follows the HTTPS redirect and verifies the returned HTML and image for six crawler user agents.
