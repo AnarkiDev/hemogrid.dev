@@ -3,6 +3,26 @@ import {GridStackEngine,maxWidgets} from './engine.js';
 export {GridStackEngine};
 
 const grids = new Set();
+// Keep the accessor on the prototype. Chromium can retain a CustomEvent's
+// first property descriptor in a template cache for the lifetime of the page.
+// A per-event getter closure would pin every shifted block after grid teardown.
+class GroupedChangeEvent extends CustomEvent {
+  #changed;
+  #blocks;
+  #detail;
+  constructor(changed,blocks){
+    super('change');
+    this.#changed=changed;
+    this.#blocks=blocks;
+  }
+  get detail(){
+    if(!this.#detail){
+      this.#detail=this.#changed.concat(...this.#blocks);
+      this.#changed=this.#blocks=null;
+    }
+    return this.#detail;
+  }
+}
 const fields = ['x','y','w','h','minW','minH','maxW','maxH','id','locked','noMove','noResize'];
 const attrs = Object.fromEntries([...fields,'autoPosition'].map(key =>
   [key,'gs-' + key.replace(/[A-Z]/g, c => '-' + c.toLowerCase())]));
@@ -137,9 +157,7 @@ export class GridStack {
   // change list only when a consumer actually reads it, including after dispatch.
   emitChanges(changed,blocks){
     if(!blocks?.length)return this.emit('change',changed);
-    let detail;
-    const event=new CustomEvent('change');
-    Object.defineProperty(event,'detail',{get:()=>detail??=changed.concat(...blocks)});
+    const event=new GroupedChangeEvent(changed,blocks);
     this.el.dispatchEvent(event);
     this.handlers.get('change')?.forEach(fn=>fn(event,event.detail));
   }
