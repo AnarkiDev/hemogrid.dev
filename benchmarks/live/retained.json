@@ -1,0 +1,60 @@
+{
+  "url": "https://hemogrid.dev",
+  "chromium": "153.0.8010.12",
+  "results": [
+    {
+      "step": "Default 100k",
+      "usedSize": 9543576,
+      "embedderHeapUsedSize": 3768464,
+      "nodes": 1691
+    },
+    {
+      "step": "5M loaded",
+      "usedSize": 370595716,
+      "embedderHeapUsedSize": 3887064,
+      "nodes": 1702
+    },
+    {
+      "step": "5M resize 1",
+      "usedSize": 370742992,
+      "embedderHeapUsedSize": 3878680,
+      "nodes": 1703
+    },
+    {
+      "step": "5M resize 2",
+      "usedSize": 370811348,
+      "embedderHeapUsedSize": 3879144,
+      "nodes": 1703
+    },
+    {
+      "step": "5M resize 3",
+      "usedSize": 370839464,
+      "embedderHeapUsedSize": 3880024,
+      "nodes": 1703
+    },
+    {
+      "step": "5M resize 4",
+      "usedSize": 370843500,
+      "embedderHeapUsedSize": 3882040,
+      "nodes": 1703
+    },
+    {
+      "step": "5M end",
+      "usedSize": 370884132,
+      "embedderHeapUsedSize": 3470528,
+      "nodes": 2203
+    },
+    {
+      "step": "Back to 100k",
+      "usedSize": 9898084,
+      "embedderHeapUsedSize": 3926304,
+      "nodes": 1716
+    },
+    {
+      "step": "Cleared",
+      "usedSize": 2546716,
+      "embedderHeapUsedSize": 1471256,
+      "nodes": 756
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "origin": "https://hemogrid.dev",
+  "revision": "6342f0b",
+  "files": [
+    "hemogrid.wasm",
+    "engine.js",
+    "gridstack.js",
+    "gridstack.css",
+    "lanes.js",
+    "viewport.js",
+    "boards.js",
+    "wasm.js"
+  ]
+}

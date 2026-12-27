@@ -110,18 +110,19 @@ ${metric_strip()}
 </div>
 </section>
 <section class="chapter stack" id="motion">
-<div class="kicker">Recorded in Chromium</div>
+<div class="kicker">Recorded on hemogrid.dev</div>
 <div class="between"><h2 class="a-section">Motion benchmarks</h2><a href="#results">All results ↓</a></div>
 <div class="between">
 ${segments("Motion workload",["Uniform","Mixed","Repeated"])}
-${segments("Motion benchmark",["1M","500k","250k","100k","Before"])}
+${segments("Motion benchmark",["5M","3M","2M","1M","500k","250k","100k","Before"])}
 </div>
-<small id="sample"></small>
-<div class="table-scroll"><table class="matrix" aria-label="Recorded pointer gestures">
-<thead><tr><th>Gesture</th><th>FPS</th><th>p95 gap</th><th>Worst gap</th><th>p95 input</th></tr></thead>
+<small id="sample" aria-live="polite"></small>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Motion results"><table class="matrix" aria-label="Recorded pointer gestures, times in milliseconds">
+<thead><tr><th>Gesture</th><th>FPS</th><th>p95 gap</th><th>Worst gap</th><th>p95 input</th><th>Release</th><th>Late frames</th></tr></thead>
 <tbody id="traces"></tbody></table></div>
 <p id="memory"></p>
-${disclosure("How we measured motion","Playwright moved a real browser pointer in 36 steps per gesture, three times per case. Mixed starts halfway down a grid with two widget widths. Repeated runs three round trips per gesture without reloading. Drag swaps occupied cells in a row. Reorder crosses four rows. Resize expands across three columns and one row. FPS uses animation frame callbacks during input, including the first after release. Gaps measure time between callbacks. Input measures synchronous pointer-move handling. Memory shows the page after load and garbage collection. It excludes GPU and process overhead. Before uses the previous build at 100,000 widgets.")}
+<div class="between"><a download="hemogrid-motion.json" id="motion-download">Download motion results ↓</a><a href="landing.json" download="hemogrid-landings.json">Download landing traces ↓</a></div>
+${disclosure("How we measured motion","Playwright moved a real browser pointer in 36 steps per gesture, three times per case. Mixed starts halfway down a grid with two widget widths. Repeated runs three round trips per gesture without reloading. Drag swaps occupied cells in a row. Reorder crosses four rows. Resize expands across three columns and one row. FPS uses animation frame callbacks during input, including the first after release. Gaps measure time between callbacks. Input measures synchronous pointer-move handling. Release is the median time spent handling pointer-up. Late frames count callback gaps over 25 ms. Memory shows the page after load and garbage collection. It excludes GPU and process overhead. Before uses the previous production build at 1,000,000 widgets. Separate landing traces follow the 200 ms glide after releasing between cells.")}
 </section>
 <section class="chapter stack" id="results">
 <div class="between"><h2 class="a-section">Recorded results</h2>

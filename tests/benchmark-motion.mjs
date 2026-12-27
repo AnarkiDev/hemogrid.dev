@@ -36,12 +36,12 @@ await run(async({page,url})=>{
     });
     assert.ok(sample.running && sample.pending && sample.sync<.001,JSON.stringify(sample));
     assert.deepEqual(sample.durations,[550,810,1240]);
-    assert.match(sample.accessible,/12.423 ms/);
+    const move=measurements.matrix.find(r=>r.size===1000 && r.operation==='Move');
+    assert.equal(sample.accessible,'GridStack 14.1.2, '+move.baseline.median.toFixed(3)+' ms');
     await page.waitForSelector('#ratios .impact i',{state:'attached'});
     await page.screenshot({path:'verification/benchmark-motion-'+width+'.png'});
     await page.waitForSelector('#bars .primary .impact i',{state:'attached'});
     await finished();
-    const move=measurements.matrix.find(r=>r.size===1000 && r.operation==='Move');
     assert.deepEqual(await scores.locator('[data-ms]').allTextContents(),
       [move.baseline,move.initial,move.current].map(v=>v.median.toFixed(3)));
     assert.ok(await scores.evaluate(el=>document.documentElement.scrollWidth===innerWidth &&
@@ -55,7 +55,8 @@ await run(async({page,url})=>{
     await page.locator('#action button:text-is("Resize")').press('Enter');
     await page.emulateMedia({reducedMotion:'reduce'});
     await finished();
-    assert.match(await scores.textContent(),/0.235 ms/);
+    const resize=measurements.matrix.find(r=>r.size===1000 && r.operation==='Resize');
+    assert.equal(await scores.locator('[data-ms]').last().textContent(),resize.current.median.toFixed(3));
     await page.locator('#load button:last-child').click();
     assert.equal(await scores.locator('[data-ratio]').count(),0);
     assert.equal(await scores.locator('[data-ms]').count(),1);

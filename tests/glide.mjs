@@ -56,11 +56,11 @@ await run(async({page,url})=>{
   assert.equal(await grabbed.getAttribute('gs-x'),'2');
   assert.equal(await page.locator(root).evaluate(el=>el.getAnimations({subtree:true}).length),0);
   await page.locator('#motion button').last().press('Enter');
-  assert.match(await page.textContent('#sample'),/100,000 widgets · Previous/);
+  assert.match(await page.textContent('#sample'),/1,000,000 widgets · Previous/);
   await page.getByRole('button',{name:'Repeated',exact:true}).press('Space');
-  assert.ok(await page.locator('#motion button').last().isDisabled());
+  assert.ok(await page.locator('#motion button').last().isEnabled());
   assert.equal(await page.locator('#traces tr').count(),3);
-  assert.match(await page.textContent('#sample'),/1,000,000 widgets · Current/);
+  assert.match(await page.textContent('#sample'),/5,000,000 widgets · Current/);
   console.log('PASS Anarki glide, interruption, cancellation, live FPS, reduced motion and keyboard benchmark selection');
 
   await page.setViewportSize({width:375,height:812});

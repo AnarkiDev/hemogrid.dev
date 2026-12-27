@@ -18,7 +18,7 @@ export async function serve(port = 0) {
       let {pathname} = new URL(req.url,'http://localhost');
       if (pathname === '/') pathname = '/index.html';
       if (!/^\/[\w.-]+$/.test(pathname) || !types[extname(pathname)]) throw Error();
-      const path = pathname === '/matrix.json' ? 'benchmarks/matrix.json' : vendors[pathname] ? 'node_modules/' + vendors[pathname] : 'web'+pathname;
+      const path = ['/matrix.json','/landing.json'].includes(pathname) ? 'benchmarks/live'+pathname : vendors[pathname] ? 'node_modules/' + vendors[pathname] : 'web'+pathname;
       const body = await readFile(new URL(path, root));
       res.writeHead(200,{'Cross-Origin-Opener-Policy':'same-origin','Cross-Origin-Embedder-Policy':'require-corp','Content-Type':types[extname(pathname)], 'Cache-Control':'no-store'});
       res.end(body);

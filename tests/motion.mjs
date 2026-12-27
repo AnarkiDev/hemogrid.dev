@@ -6,9 +6,10 @@ import assert from 'node:assert/strict';
 const mixed=process.argv.includes('--mixed');
 const before=process.argv.includes('--before');
 const sustained=process.argv.includes('--sustained');
-const output=process.env.MOTION_FILE || outputDir+'/motion'+(before?'-before':mixed?'-mixed':sustained?'-sustained':'')+'.json';
-const sizes=process.env.SIZES?.split(',').map(Number)??(before?[100000]:mixed?[100000,1000000]:sustained?[500000,1000000]:[100000,250000,500000,1000000]);
-const repeats=Number(process.env.REPEATS??(sustained?6:3));
+const diagnose=process.argv.includes('--diagnose');
+const output=process.env.MOTION_FILE || outputDir+'/motion'+(diagnose?'-diagnostic':before?'-before':mixed?'-mixed':sustained?'-sustained':'')+'.json';
+const sizes=process.env.SIZES?.split(',').map(Number)??(diagnose?[1000000]:before?[100000]:mixed?[100000,1000000]:sustained?[500000,1000000]:[100000,250000,500000,1000000]);
+const repeats=Number(process.env.REPEATS??(diagnose?15:sustained?6:3));
 if(sustained && (mixed||before||repeats%2))throw Error('Use an even number of sustained trials on a uniform grid');
 const report={layout:mixed?'mixed, halfway down':sustained?'uniform, repeated round trips':'uniform, first row',cpu:cpus()[0].model,steps:36,repeats,results:[]};
 await run(async({page,browser,url})=>{
@@ -34,8 +35,18 @@ await run(async({page,browser,url})=>{
     await page.goto(url+'/performance.html');
     await page.waitForSelector('#scroll .a-card');
     report.isolated=await page.evaluate(()=>crossOriginIsolated);
+    if(diagnose)await page.evaluate(()=>{
+      window.longFrames=[];
+      const observer=new PerformanceObserver(list=>{
+        for(const entry of list.getEntries())window.longFrames.push({
+          start:entry.startTime,duration:entry.duration,blocking:entry.blockingDuration,
+          scripts:entry.scripts.map(s=>({url:s.sourceURL,fn:s.sourceFunctionName,duration:s.duration,layout:s.forcedStyleAndLayoutDuration}))
+        });
+      });
+      observer.observe({type:'long-animation-frame'});
+    });
     const rows=[];
-    for(const action of ['drag','reorder','resize']){
+    for(const action of diagnose?['drag']:['drag','reorder','resize']){
       const traces=[];
       for(let trial=0;trial<repeats;trial++){
         const info=await page.evaluate(async({size,action,mixed,reuse,reverse})=>{
@@ -67,7 +78,8 @@ await run(async({page,browser,url})=>{
             frames.push(time-t0);
             positions.push(action==='resize'?r.width:r.x);
             if(running)requestAnimationFrame(frame);
-            else window.trace={frames,positions,moves,handlers,commit,release:time-up,duration:time-t0};
+            else window.trace={frames,positions,moves,handlers,commit,release:time-up,duration:time-t0,
+              ...(window.longFrames?{start:t0,end:time}:{})};
           };
           const controller=new AbortController(), opts={capture:true,signal:controller.signal};
           window.addEventListener('pointerdown',()=>{
@@ -129,6 +141,10 @@ await run(async({page,browser,url})=>{
     await page.evaluate(()=>delete window.audit);
     const after=await memory();
     const result={size,loaded:report.memory,after,rows};
+    if(diagnose){
+      const frames=await page.evaluate(()=>window.longFrames);
+      for(const trace of rows[0].traces)trace.longFrames=frames.filter(f=>f.start<trace.end&&f.start+f.duration>trace.start);
+    }
     console.log(size,report.memory,after);
     report.results.push(result);
     delete report.memory;

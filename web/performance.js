@@ -93,26 +93,32 @@ document.querySelectorAll('#results .a-segments button').forEach((button,i)=>{
 $('#metric').onchange=render;
 choose(set);
 
-function showMotion(index){
-  const result=motion[index];
+function showMotion(result){
   const mib=bytes=>(bytes/1048576).toFixed(1)+' MiB';
   const {usedSize,embedderHeapUsedSize,wasmBytes,nodes}=result.loaded;
-  $('#sample').textContent=fmt(result.size)+' widgets · '+(index===4?'Previous build':'Current build')+' · '+measurements.system.cpu;
+  $('#sample').textContent=fmt(result.size)+' widgets · '+(result.previous?'Previous build':'Current build')+
+    ' · Times in ms · '+measurements.system.cpu+' · Chromium '+measurements.system.chromium;
   $('#traces').innerHTML=result.rows.map(row=>'<tr><td>'+row.action+'</td><td>'+row.fps.toFixed(1)+'</td>'+
-    [row.p95,row.max,row.handler95].map(v=>'<td>'+v.toFixed(2)+' ms</td>').join('')+'</tr>').join('');
+    [row.p95,row.max,row.handler95,row.commit].map(v=>'<td>'+v.toFixed(2)+'</td>').join('')+
+    '<td>'+row.over25+' / '+row.intervals+'</td></tr>').join('');
   $('#memory').textContent='After load · '+mib(usedSize)+' JS heap · '+mib(embedderHeapUsedSize)+' embedder heap · '+
     mib(wasmBytes)+' Wasm memory · '+fmt(nodes)+' DOM nodes across the page.';
 }
+$('#motion-download').href=URL.createObjectURL(new Blob([JSON.stringify(motion,null,2)],{type:'application/json'}));
 const [workloads,counts]=document.querySelectorAll('#motion .a-segments');
-const samples=[[0,1,2,3,4],[6,null,null,5,null],[8,7,null,null,null]];
-function workload(i){
-  counts.querySelectorAll('button').forEach((button,j)=>{
-    const index=samples[i][j];
-    button.disabled=index==null;
-    button.setAttribute('aria-pressed',String(j===0));
-    button.onclick=()=>showMotion(index);
+function workload(name){
+  const samples=motion.filter(r=>r.workload===name);
+  let selected;
+  counts.querySelectorAll('button').forEach(button=>{
+    const label=button.textContent.trim();
+    const size=parseInt(label,10)*(label.endsWith('M')?1000000:1000);
+    const sample=samples.find(r=>r.previous?label==='Before':r.size===size);
+    button.disabled=!sample;
+    selected??=sample;
+    button.setAttribute('aria-pressed',String(!!sample && sample===selected));
+    button.onclick=sample?()=>showMotion(sample):null;
   });
-  showMotion(samples[i][0]);
+  showMotion(selected);
 }
-workloads.querySelectorAll('button').forEach((button,i)=>button.onclick=()=>workload(i));
-workload(0);
+workloads.querySelectorAll('button').forEach(button=>button.onclick=()=>workload(button.textContent.trim()));
+workload('Uniform');

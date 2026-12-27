@@ -1,5 +1,6 @@
 import {run,drag,check} from './browser.mjs';
 import assert from 'node:assert/strict';
+import {measurements} from '../web/measurements.js';
 
 await run(async({page,url})=>{
   for(const [width,height] of [[1440,1000],[768,1024],[375,812]]){
@@ -102,7 +103,8 @@ await run(async({page,url})=>{
     await press('Enter');
     await focusColor('--color-ink');
     assert.equal(await page.textContent('#action [aria-pressed=true]'),'Resize');
-    assert.match(await page.textContent('#bars'),/0.235 ms/);
+    const resize=measurements.matrix.find(r=>r.size===1000 && r.operation==='Resize');
+    assert.ok((await page.textContent('#bars')).includes(resize.current.median.toFixed(3)+' ms'));
     await page.click('#load button:last-child');
     assert.equal(await page.textContent('#ratios strong:first-child >> nth=0'),'—');
     await page.click('#action button:text-is("Reorder")');
@@ -112,8 +114,7 @@ await run(async({page,url})=>{
     assert.equal(await download.failure(),null);
     const data=await import('node:fs/promises').then(async fs=>JSON.parse(await fs.readFile(await download.path(),'utf8')));
     assert.ok(data.matrix.length>100);
-    const raw=await page.request.get(url+await page.locator('#raw').evaluate(el=>el.pathname));
-    const {results}=await raw.json();
+    const {results}=await page.locator('#raw').evaluate(async el=>(await fetch(el.href)).json());
     assert.equal(results.length,data.matrix.length);
     assert.equal(results[0].current.values.length,45);
     await page.click('#markets button:text-is("100,000")');

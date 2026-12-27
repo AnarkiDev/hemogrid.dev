@@ -1,4 +1,17 @@
 /* Host layout for Hemogrid on the Anarki page templates. */
+.hg > header {
+  position:sticky;
+  top:0;
+  z-index:4;
+  background:var(--color-ink);
+}
+/* Keep dragged cards below the header. The expanded grid uses layer 5. */
+.hg :is(#charts,#engine) {isolation:isolate}
+/* Mirror the product template's header heights for anchors and keyboard focus. */
+:root:has(> .hg) {scroll-padding-top:clamp(76px,6.6vw,120px)}
+@media (min-width:950px) and (min-aspect-ratio:8/5) {
+  :root:has(> .hg) {scroll-padding-top:5.7vw}
+}
 .hg #plot, .hg #stage, #scroll {
   overflow:auto;
   touch-action:auto;

@@ -30,7 +30,12 @@
     "glide": "node tests/glide.mjs",
     "benchmark-motion": "node tests/benchmark-motion.mjs",
     "scale": "node tests/scale.mjs",
-    "live": "sh scripts/live.sh"
+    "live": "sh scripts/live.sh",
+    "live-report": "node scripts/live-report.mjs && node scripts/report.mjs --live",
+    "landing": "node tests/landing.mjs",
+    "recorded": "node tests/recorded.mjs",
+    "retained": "node tests/retained.mjs",
+    "header": "node tests/header.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",

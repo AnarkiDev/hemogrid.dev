@@ -56,18 +56,19 @@ try {
 </div>
 </section>
 <section class="chapter stack" id="motion">
-<div class="kicker">Recorded in Chromium</div>
+<div class="kicker">Recorded on hemogrid.dev</div>
 <div class="between"><h2 class="a-section">Motion benchmarks</h2><a href="#results">All results ↓</a></div>
 <div class="between">
 <div class='a-segments' role='group' aria-label='Motion workload'><button type='button' aria-pressed='true'>Uniform</button><button type='button' aria-pressed='false'>Mixed</button><button type='button' aria-pressed='false'>Repeated</button></div>
-<div class='a-segments' role='group' aria-label='Motion benchmark'><button type='button' aria-pressed='true'>1M</button><button type='button' aria-pressed='false'>500k</button><button type='button' aria-pressed='false'>250k</button><button type='button' aria-pressed='false'>100k</button><button type='button' aria-pressed='false'>Before</button></div>
+<div class='a-segments' role='group' aria-label='Motion benchmark'><button type='button' aria-pressed='true'>5M</button><button type='button' aria-pressed='false'>3M</button><button type='button' aria-pressed='false'>2M</button><button type='button' aria-pressed='false'>1M</button><button type='button' aria-pressed='false'>500k</button><button type='button' aria-pressed='false'>250k</button><button type='button' aria-pressed='false'>100k</button><button type='button' aria-pressed='false'>Before</button></div>
 </div>
-<small id="sample"></small>
-<div class="table-scroll"><table class="matrix" aria-label="Recorded pointer gestures">
-<thead><tr><th>Gesture</th><th>FPS</th><th>p95 gap</th><th>Worst gap</th><th>p95 input</th></tr></thead>
+<small id="sample" aria-live="polite"></small>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Motion results"><table class="matrix" aria-label="Recorded pointer gestures, times in milliseconds">
+<thead><tr><th>Gesture</th><th>FPS</th><th>p95 gap</th><th>Worst gap</th><th>p95 input</th><th>Release</th><th>Late frames</th></tr></thead>
 <tbody id="traces"></tbody></table></div>
 <p id="memory"></p>
-<details class='a-details'><summary>How we measured motion</summary><p>Playwright moved a real browser pointer in 36 steps per gesture, three times per case. Mixed starts halfway down a grid with two widget widths. Repeated runs three round trips per gesture without reloading. Drag swaps occupied cells in a row. Reorder crosses four rows. Resize expands across three columns and one row. FPS uses animation frame callbacks during input, including the first after release. Gaps measure time between callbacks. Input measures synchronous pointer-move handling. Memory shows the page after load and garbage collection. It excludes GPU and process overhead. Before uses the previous build at 100,000 widgets.</p></details>
+<div class="between"><a download="hemogrid-motion.json" id="motion-download">Download motion results ↓</a><a href="landing.json" download="hemogrid-landings.json">Download landing traces ↓</a></div>
+<details class='a-details'><summary>How we measured motion</summary><p>Playwright moved a real browser pointer in 36 steps per gesture, three times per case. Mixed starts halfway down a grid with two widget widths. Repeated runs three round trips per gesture without reloading. Drag swaps occupied cells in a row. Reorder crosses four rows. Resize expands across three columns and one row. FPS uses animation frame callbacks during input, including the first after release. Gaps measure time between callbacks. Input measures synchronous pointer-move handling. Release is the median time spent handling pointer-up. Late frames count callback gaps over 25 ms. Memory shows the page after load and garbage collection. It excludes GPU and process overhead. Before uses the previous production build at 1,000,000 widgets. Separate landing traces follow the 200 ms glide after releasing between cells.</p></details>
 </section>
 <section class="chapter stack" id="results">
 <div class="between"><h2 class="a-section">Recorded results</h2>
