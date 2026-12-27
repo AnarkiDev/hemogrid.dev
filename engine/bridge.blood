@@ -1,0 +1,134 @@
+namespace hemogrid
+
+// Flat ABI: x y w h minW minH maxW maxH locked autoPosition.
+// Only commit the four geometry fields after the whole transaction fits.
+priv const STRIDE: u64 = 10
+
+priv fn read_rect(data: [i32], pos: u64) -> Rect {
+    Rect { x: data[pos], y: data[pos + 1], w: data[pos + 2], h: data[pos + 3] }
+}
+
+@export("grid_layout")
+pub fn layout(mut data: [i32], columns: i32, max_row: i32, mode: i32, active: i32,
+              previous: i32, scale: i32, old_x: i32, old_y: i32, old_w: i32, old_h: i32) -> i32 {
+    if data.len() % STRIDE != 0 || data.len() / STRIDE > 1000000 { return -1 }
+    if columns < 1 || columns > 256 { return -1 }
+    if previous == 0 && (mode == 0 || mode == 1) {
+        let rows = settled(data, columns, mode == 1)
+        if rows >= 0 {
+            if max_row > 0 && rows > max_row { return -1 }
+            return rows
+        }
+    }
+    let grid = Grid {
+        columns, max_row, previous,
+        mode: match mode { 1 => .Float, 2 => .Compact, 3 => .List, _ => .Top },
+        scale_x: scale == 1 || scale == 3,
+        scale_w: scale == 2 || scale == 3
+    }
+    let items: Vec<Widget> = Vec.with_capacity(data.len() / STRIDE)
+    for i in 0..data.len() / STRIDE {
+        let p = i * STRIDE
+        items.push(Widget {
+            rect: read_rect(data, p),
+            min_w: data[p + 4], min_h: data[p + 5], max_w: data[p + 6], max_h: data[p + 7],
+            locked: data[p + 8] != 0, auto_place: data[p + 9] != 0
+        })
+    }
+    let origin: Option<Rect> = if old_w > 0 && old_h > 0 && old_x >= 0 && old_w <= columns - old_x && old_y >= 0 && old_y <= 1000000 {
+        .Some(Rect { x: old_x, y: old_y, w: old_w, h: old_h })
+    } else { .None }
+    let .Some(result) = solve(move items, grid, active, origin) else { return -1 }
+    let rows: i32 = 0
+    for item in result {
+        let p = item.index * STRIDE
+        let r = item.rect
+        data[p] = r.x
+        data[p + 1] = r.y
+        data[p + 2] = r.w
+        data[p + 3] = r.h
+        rows = std.num.max(rows, r.y + r.h)
+    }
+    rows
+}
+
+@export("grid_collide")
+pub fn collide(data: [i32], x: i32, y: i32, w: i32, h: i32, skip: i32, skip2: i32, start: i32) -> i32 {
+    let area = Rect { x, y, w, h }
+    for i in std.num.max(0, start).to_u64()..data.len() / STRIDE {
+        if i.to_i32() != skip && i.to_i32() != skip2 && area.intersects(read_rect(data, i * STRIDE)) {
+            return i.to_i32()
+        }
+    }
+    -1
+}
+
+// Snap a pointer displacement to the nearest grid line, symmetrically
+// around zero. The host supplies CSS pixels and the unmodified start box.
+priv fn cells(distance: f64, unit: f64) -> i32 {
+    if unit <= 0.0 { return 0 }
+    let raw = std.num.clamp(distance / unit, -100000.0, 100000.0)
+    if raw < 0.0 { (raw - 0.5).to_i32() } else { (raw + 0.5).to_i32() }
+}
+
+@export("grid_gesture")
+pub fn gesture(mut data: [i32], columns: i32, dx: f64, dy: f64, width: f64, height: f64, resize: bool) {
+    if data.len() < STRIDE || columns < 1 { return }
+    let x = cells(dx, width)
+    let y = cells(dy, height)
+    if resize {
+        data[2] = bound(data[2] + x, data[4], data[6], columns - data[0])
+        data[3] = bound(data[3] + y, data[5], data[7], 10000)
+    } else {
+        data[0] = std.num.clamp(data[0] + x, 0, columns - data[2])
+        data[1] = std.num.max(0, data[1] + y)
+    }
+}
+
+/// Transfer the physical top-left of a dragged box into the destination's
+/// coordinate system. Grid scale on each axis may be different.
+@export("grid_drop")
+pub fn drop_position(mut data: [i32], columns: i32, left: f64, top: f64, width: f64, height: f64, rtl: bool) {
+    if data.len() < STRIDE || columns < 1 { return }
+    let w = bound(data[2], data[4], data[6], columns)
+    let physical = std.num.clamp(cells(left, width), 0, columns - w)
+    data[0] = if rtl { columns - physical - w } else { physical }
+    data[1] = std.num.max(0, cells(top, height))
+    data[2] = w
+}
+
+// Prove an explicit stream already satisfies the requested packing.
+// Each column stores the bottom edge last seen there. A gap without
+// support, an inversion or a constraint violation needs the full solver.
+// No writes occur on this path, including transactions that don't fit.
+priv fn settled(data: [i32], columns: i32, floating: bool) -> i32 {
+    let floor: Vec<i32> = Vec.filled(columns.to_u64(), 0)
+    scan_rows(data, mut floor.items.slice_mut(0, columns.to_u64()), columns, floating)
+}
+
+// Preserve only the support height per column between chunks. The host
+// discards the entire scratch floor when any chunk fails verification.
+@export("grid_validate_chunk")
+pub fn validate_chunk(data: [i32], mut floor: [i32], columns: i32, floating: bool) -> i32 {
+    scan_rows(data, mut floor, columns, floating)
+}
+
+priv fn scan_rows(data: [i32], mut floor: [i32], columns: i32, floating: bool) -> i32 {
+    if columns < 1 || columns > 256 || floor.len() < columns.to_u64() || data.len() % STRIDE != 0 { return -1 }
+    let rows: i32 = 0
+    for i in 0..data.len() / STRIDE {
+        let p = i * STRIDE
+        let r = read_rect(data, p)
+        if data[p + 9] != 0 || r.w < 1 || r.w > columns || r.h < 1 || r.h > 10000 || r.x < 0 || r.x > columns - r.w || r.y < 0 || r.y > 1000000 { return -1 }
+        if r.w < data[p + 4] || r.h < data[p + 5] || data[p + 6] > 0 && r.w > data[p + 6] || data[p + 7] > 0 && r.h > data[p + 7] { return -1 }
+        let support: i32 = 0
+        let bottom = r.y + r.h
+        for x in r.x.to_u64()..(r.x + r.w).to_u64() {
+            support = std.num.max(support, floor[x])
+            floor[x] = bottom
+        }
+        if support > r.y || !floating && support < r.y && data[p + 8] == 0 { return -1 }
+        rows = std.num.max(rows, bottom)
+    }
+    rows
+}

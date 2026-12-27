@@ -1,0 +1,119 @@
+namespace hemogrid
+
+// Half-open occupied ranges, sorted and coalesced. The contiguous prefix
+// covers dense dashboards without allocating an interval for every widget.
+@derive(Copy)
+priv struct Span {
+    start: i32
+    end: i32
+}
+
+priv struct Lane {
+    prefix: i32 = 0
+    spans: Vec<Span> = []
+}
+
+// First interval ending strictly after y.
+priv fn search(lane: Lane, y: i32) -> u64 {
+    let lo: u64 = 0
+    let hi = lane.spans.len()
+    while lo < hi {
+        let mid = (lo + hi) / 2
+        if lane.spans[mid].end <= y { lo = mid + 1 } else { hi = mid }
+    }
+    lo
+}
+
+priv fn blocked(lane: Lane, y: i32, end: i32) -> i32 {
+    if y < lane.prefix { return lane.prefix }
+    if lane.spans.is_empty() { return 0 }
+    let i = search(lane, y)
+    if i < lane.spans.len() && lane.spans[i].start < end { return lane.spans[i].end }
+    0
+}
+
+// Called only after probing an empty range. At most one neighbor can
+// touch each end, so bridging two intervals needs just one removal.
+priv fn occupy(mut lane: Lane, y: i32, end: i32) {
+    if y == lane.prefix {
+        lane.prefix = end
+        if !lane.spans.is_empty() && lane.spans[0].start == end {
+            lane.prefix = lane.spans[0].end
+            let _ = lane.spans.remove_copy(0) ?? return
+        }
+        return
+    }
+    let i = search(lane, y)
+    let left = i > 0 && lane.spans[i - 1].end == y
+    let right = i < lane.spans.len() && lane.spans[i].start == end
+    if left {
+        let next = if right { lane.spans[i].end } else { end }
+        lane.spans[i - 1].end = next
+        if right { let _ = lane.spans.remove_copy(i) ?? return }
+    } else if right {
+        lane.spans[i].start = y
+    } else if i == lane.spans.len() {
+        lane.spans.push(Span { start: y, end })
+    } else {
+        lane.spans.insert_copy(i, Span { start: y, end }) ?? return
+    }
+}
+
+priv struct Board {
+    lanes: Vec<Lane>
+    // A previous failed start stays impossible until a fresh board is
+    // created. Cache the first possible cell per common shape.
+    cursors: Vec<i32>
+}
+
+priv fn board(columns: i32) -> Board {
+    Board { lanes: Vec.filled(columns.to_u64(), Lane {}), cursors: Vec.filled(64, 0) }
+}
+
+priv fn mark(mut b: Board, r: Rect) {
+    for x in r.x.to_u64()..(r.x + r.w).to_u64() {
+        occupy(mut b.lanes[x], r.y, r.y + r.h)
+    }
+}
+
+priv fn push_down(shape: Rect, b: Board) -> Rect {
+    let r = shape
+    loop {
+        let next = r.y
+        for x in r.x.to_u64()..(r.x + r.w).to_u64() {
+            next = std.num.max(next, blocked(b.lanes[x], r.y, r.y + r.h))
+        }
+        if next == r.y { return r }
+        r.y = next
+    }
+}
+
+priv fn first_free(shape: Rect, mut b: Board, columns: i32, start: i32) -> Rect {
+    let r = shape
+    let key = if r.w <= 8 && r.h <= 8 { ((r.w - 1) * 8 + r.h - 1).to_u64() } else { 64 }
+    let from = if key < 64 { std.num.max(b.cursors[key], start) } else { start }
+    r.x = from % columns
+    r.y = from / columns
+    loop {
+        // If a blocker is at x, every earlier candidate spanning x fails.
+        // On a whole-row miss jump to the earliest blocking interval end.
+        let free_at = if r.x == 0 { std.i32.MAX } else { r.y + 1 }
+        while r.x + r.w <= columns {
+            let next = r.x
+            for x in r.x.to_u64()..(r.x + r.w).to_u64() {
+                let end = blocked(b.lanes[x], r.y, r.y + r.h)
+                if end > 0 {
+                    next = x.to_i32() + 1
+                    free_at = std.num.min(free_at, end)
+                }
+            }
+            if next == r.x {
+                if key < 64 && r.y <= 1000000 { b.cursors[key] = r.y * columns + r.x + r.w }
+                return r
+            }
+            r.x = next
+        }
+        r.x = 0
+        r.y = free_at
+    }
+}

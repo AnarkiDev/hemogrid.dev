@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-anarki-ui="0.5.0-draft-f9eae53ab3912321">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hemogrid · Performance lab</title>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="templates.css">
+<link rel="stylesheet" href="gridstack.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="forms.css">
+<script defer src="ui.js"></script>
+<link rel="modulepreload" href="performance.js">
+<script type="module">
+const loading = document.getElementById("loading");
+const timer = setTimeout(() => loading.hidden = false, 500);
+try {
+  await import("./performance.js");
+  loading.remove();
+} catch (error) {
+  console.error(error);
+  loading.hidden = false;
+  loading.querySelector("span").textContent = "The grid could not start. Check your connection and try again.";
+  const retry = loading.querySelector("button");
+  retry.hidden = false;
+  retry.onclick = () => location.reload();
+} finally {
+  clearTimeout(timer);
+}
+</script>
+</head>
+<body class="a-page a-form-black ">
+<header class="wrap mast">
+<a class="wordmark" href="/"><svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true"><path fill="currentColor" d="M0 26 10 2h5L5 26zm8 0L18 2h5L13 26zm8 0L26 2h4L21 26z"/></svg>Hemogrid</a>
+<nav aria-label="Hemogrid"><a href="/#charts">Live grid</a><a href="/#benchmarks">Benchmarks</a><a href="performance.html">Performance lab</a></nav>
+<a class="a-button secondary" href="editor.html">Editor ↗</a>
+</header>
+<main class="wrap">
+<div id="loading" hidden><div role='status' class='a-notice'><svg aria-hidden='true' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8'><circle cx='12' cy='12' r='9'/><path d='M12 11v6M12 7v2'/></svg><span>Loading the grid engine…</span></div><button hidden type='button' class='a-button secondary'>Retry</button></div>
+<section class="analytics">
+<div class="kicker">Performance lab / Live demo</div>
+<div class="between head"><h1 class="a-display">Live grid<span>.</span></h1><a href="#motion">Motion benchmarks ↓</a></div>
+<div class="stack">
+<form class="actions" id="load-grid">
+<label class="a-field"><span class="a-select-label">Widget count</span><span class="a-select"><select name="amount" id="amount"><option value="1000">1,000</option><option value="10000">10,000</option><option value="50000">50,000</option><option selected value="100000">100,000</option><option value="250000">250,000</option><option value="500000">500,000</option><option value="1000000">1,000,000</option></select></span></label>
+<label class='a-field'><span class='a-select-label'>Widget layout</span><span class='a-select'><select id='shape' name='shape'><option>Uniform</option><option>Mixed widths</option></select></span></label>
+<button id='jump' type='button' class='a-button secondary'>Jump to end</button>
+<button class="a-button primary" id="reload" type="submit">Reload grid</button>
+</form>
+<div class="metrics" aria-live="polite"><div>Last gesture · FPS<strong>—</strong></div><div>p95 gap · ms<strong>—</strong></div><div>Frames<strong>—</strong></div></div>
+<div class="between"><div class="kicker">Windowing on</div><small id="mounted"></small><small id="row"></small><small id="action" role="status"></small></div>
+<div id="scroll" tabindex="0" aria-label="Scrollable grid"><div class="grid-stack"></div></div>
+<p id="gesture-hint">Drag a widget or resize it by the corner to measure frame pacing in this browser.</p>
+</div>
+</section>
+<section class="chapter stack" id="motion">
+<div class="kicker">Recorded in Chromium</div>
+<div class="between"><h2 class="a-section">Motion benchmarks</h2><a href="#results">All results ↓</a></div>
+<div class="between">
+<div class='a-segments' role='group' aria-label='Motion workload'><button type='button' aria-pressed='true'>Uniform</button><button type='button' aria-pressed='false'>Mixed</button><button type='button' aria-pressed='false'>Repeated</button></div>
+<div class='a-segments' role='group' aria-label='Motion benchmark'><button type='button' aria-pressed='true'>1M</button><button type='button' aria-pressed='false'>500k</button><button type='button' aria-pressed='false'>250k</button><button type='button' aria-pressed='false'>100k</button><button type='button' aria-pressed='false'>Before</button></div>
+</div>
+<small id="sample"></small>
+<div class="table-scroll"><table class="matrix" aria-label="Recorded pointer gestures">
+<thead><tr><th>Gesture</th><th>FPS</th><th>p95 gap</th><th>Worst gap</th><th>p95 input</th></tr></thead>
+<tbody id="traces"></tbody></table></div>
+<p id="memory"></p>
+<details class='a-details'><summary>How we measured motion</summary><p>Playwright moved a real browser pointer in 36 steps per gesture, three times per case. Mixed starts halfway down a grid with two widget widths. Repeated runs three round trips per gesture without reloading. Drag swaps occupied cells in a row. Reorder crosses four rows. Resize expands across three columns and one row. FPS uses animation frame callbacks during input, including the first after release. Gaps measure time between callbacks. Input measures synchronous pointer-move handling. Memory shows the page after load and garbage collection. It excludes GPU and process overhead. Before uses the previous build at 100,000 widgets.</p></details>
+</section>
+<section class="chapter stack" id="results">
+<div class="between"><h2 class="a-section">Recorded results</h2>
+<div class='a-segments' role='group' aria-label='Benchmark suite'><button type='button' aria-pressed='true'>Browser</button><button type='button' aria-pressed='false'>Stress</button><button type='button' aria-pressed='false'>Solver</button><button type='button' aria-pressed='false'>Gestures</button></div></div>
+<form class="actions"><div id="size-field"></div>
+<label class='a-field'><span class='a-select-label'>Statistic</span><span class='a-select'><select id='metric' name='metric'><option value='median'>Median</option><option>p95</option></select></span></label></form>
+<small id="system"></small>
+<div class="table-scroll"><table class="matrix" aria-label="Recorded timings"><thead></thead><tbody></tbody></table></div>
+<p id="method"></p>
+</section>
+</main>
+<footer class="wrap base"><span>Hemogrid &nbsp; / &nbsp; Blood + WebAssembly</span><a href="/">Overview</a><a href="/#benchmarks">Benchmarks</a><a href="performance.html">Performance lab</a><a href="editor.html">Editor ↗</a></footer>
+</body></html>

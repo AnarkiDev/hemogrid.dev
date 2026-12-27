@@ -1,0 +1,52 @@
+namespace anarkiui;
+
+pub fn escape(value: str) -> str {
+    value.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;").replace("'","&#39;").replace("\"","&quot;")
+}
+
+@derive(Copy) pub enum Variant { Primary, Secondary, Ghost }
+pub fn button(label: str, variant: Variant) -> str {
+    let kind = match variant { .Primary => "primary", .Secondary => "secondary", .Ghost => "ghost" }
+    "<button type='button' class='a-button $kind'>${escape(label)}</button>"
+}
+
+test "escape labels" {
+    assert button("<&", .Primary).contains("&lt;&amp;")
+}
+
+pub fn select_pair(label: str, name: str, first: str, second: str) -> str {
+    "<label class='a-field'><span class='a-select-label'>${escape(label)}</span><span class='a-select'><select name='${escape(name)}'><option>${escape(first)}</option><option>${escape(second)}</option></select></span></label>"
+}
+pub fn modal(id: str, action: str, title: str, detail: str) -> str {
+    let key = escape(id)
+    "<button class='a-button secondary' type='button' data-dialog='$key'>${escape(action)}</button><dialog class='a-modal' id='$key' aria-labelledby='$key-title' aria-describedby='$key-body'><form method='dialog'><button class='a-button ghost a-dismiss' aria-label='Close'><svg width='18' height='18' viewBox='0 0 18 18' stroke='currentColor' stroke-width='1.6' aria-hidden='true'><path d='M4 4l10 10M14 4 4 14'/></svg></button><h2 id='$key-title'>${escape(title)}</h2><p id='$key-body'>${escape(detail)}</p><button class='a-button secondary' autofocus>Done</button></form></dialog>"
+}
+
+test "dialog title matches its reference" {
+    let html = modal("info","Open","Title","Message")
+    assert html.contains("aria-labelledby='info-title'") && html.contains("id='info-title'")
+}
+
+pub fn segments(label: str, choices: [str]) -> str {
+    let html = "<div class='a-segments' role='group' aria-label='${escape(label)}'>"
+    for i in 0..choices.len() {
+        let pressed = if i == 0 { "true" } else { "false" }
+        html.push("<button type='button' aria-pressed='$pressed'>${escape(choices[i])}</button>")
+    }
+    html.push("</div>")
+    html
+}
+
+test "segments start with one active choice and escape their content" {
+    let group = segments("View", ["One","<Two>"])
+    assert group.split("aria-pressed='true'").len() == 2
+    assert group.contains("&lt;Two&gt;") && group.contains("aria-pressed='false'")
+}
+
+pub fn notice(message: str) -> str {
+    "<div role='status' class='a-notice'><svg aria-hidden='true' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8'><circle cx='12' cy='12' r='9'/><path d='M12 11v6M12 7v2'/></svg><span>${escape(message)}</span></div>"
+}
+
+pub fn disclosure(title: str, detail: str) -> str {
+    "<details class='a-details'><summary>${escape(title)}</summary><p>${escape(detail)}</p></details>"
+}

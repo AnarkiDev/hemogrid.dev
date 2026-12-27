@@ -1,0 +1,115 @@
+# Hemogrid
+
+A browser dashboard grid with a [Blood](https://github.com/anomalyco/blood) layout engine compiled to WebAssembly. [Try the grid](http://127.0.0.1:4719/) or [open the dashboard editor](http://127.0.0.1:4719/editor.html). The editor uses sample analytics data. You can drag, resize, lock, duplicate and delete widgets, add notes, switch layouts, undo changes and export JSON. Changes persist in local storage. The product demo is temporary and uses a separate grid.
+
+## Performance
+
+[Open the live grid and benchmark explorer](http://127.0.0.1:4719/performance.html) or read the [motion and memory report](benchmarks/MOTION.md). Choose 1,000 to 1,000,000 widgets, change widths, jump between ends and drag or resize. The live counters measure load, callback FPS and frame gaps locally. The tables show recorded runs. The [earlier study](benchmarks/STUDY.md) covers the original solver and GridStack comparisons.
+
+The Blood solver checks explicit layouts in chunks and uses occupied intervals per column for collision handling. Gravity uses the highest occupied edge in each column. First-fit searches remember a cursor per common widget size. A bounded cell index handles isolated edits. Packed virtual grids use local occupied swaps and solve sections of columns during pointer movement. The full solver handles cases where the remaining rows cannot safely move as a group. Committing a resize still updates all affected records.
+
+For large scrolling grids, set `virtual: true` and place the grid directly inside a dedicated scrolling parent with a fixed height. Use a numeric cell height and keep the grid as the first child of the scroller.
+
+```html
+<div style="height:600px;overflow:auto"><div id="board" class="grid-stack"></div></div>
+<script>
+  const board = GridStack.init({virtual:true, cellHeight:48, margin:3, animate:'gesture'}, '#board');
+  board.loadGenerated(100000, i => ({
+    id:String(i), x:i%12, y:Math.floor(i/12), w:1, h:1, content:String(i)
+  }));
+</script>
+```
+
+Windowing is opt-in. Use `loadGenerated(count, makeWidget)` on an empty virtual grid to avoid a second large input array. Regular `load(items)` still works. Hemogrid keeps the layout in memory and creates elements when first requested. It mounts nearby rows and detaches offscreen elements. Visited widgets keep their DOM identity and content, so memory grows with the number of widgets visited. `grid.save()` serializes the whole board without creating offscreen elements. `grid.getGridItems()` materializes every element.
+
+With `animate: 'gesture'`, the grabbed widget follows pointer movement in pixels. Neighbors and landings use Anarki's motion tokens. Reduced motion skips easing. The logical layout commits on release. Escape discards the preview. Use `animate: true` to also animate programmatic edits.
+
+## Run locally
+
+The public site at [hemogrid.dev](https://hemogrid.dev/) deploys from the private repository's main branch. After changing Blood code, run `npm run build` and commit the regenerated pages and `web/hemogrid.wasm` with the source. Render runs `sh scripts/publish.sh` and serves `.publish`.
+
+The package pins Blood 0.0.24. Use that [release](https://github.com/anomalyco/blood/releases/tag/v0.0.24) with its matching standard library, Clang 16+ with the wasm32 target, a WebAssembly linker, Node.js and npm. The build looks for `wasm-ld` and falls back to the linker in a local Rust toolchain. Set `BLOOD_WASM_LD` to choose another linker.
+
+```sh
+blood --version
+npm ci
+npm run dev
+```
+
+Open [the playground](http://127.0.0.1:4719). To change ports, use `PORT=4720 npm run dev`. Use `npm start` after building to serve without recompiling. The server binds to loopback. Fonts and scripts are local.
+
+## Interface
+
+The [Blood page sources](site/main.blood) use Anarki UI 0.5.0 draft revision `f9eae53ab3912321`. Run `npm run site` after editing them. The generated files are `web/index.html`, `web/performance.html` and `web/editor.html`. The workspace reference kit is separate in `.reference/anarki-ui/`. The build works without it.
+
+The product page follows the Hemograph template. Grid demos replace financial charts and the signal section reads the recorded browser results. The lab and editor use Dashboard and Settings patterns. Anarki's browser styles, behavior, Archivo font and [license](web/archivo-license.txt) are copied unchanged. Hemogrid owns widget placement, gestures, keyboard controls and responsive layout. Native multiline notes use the shared field tokens. The Dashboard utilization bars show the traffic shares.
+
+Focus a widget on the product grid or in the editor and use the arrow keys to move it. Hold Shift to resize. Escape cancels a drag or closes the expanded view. The windowed grids support native keyboard scrolling and a jump button. The editor keeps its original `hemogrid-v1` storage key.
+
+Run `npm run design` for responsive and accessibility checks and [screenshots](verification/). Run `npm run e2e` for engine and editor behavior. Run `(cd site && blood check && blood lint && blood test)` for the template package.
+
+## Use the library
+
+`npm run build` creates a standalone `dist/gridstack-all.js` with embedded Wasm plus `dist/gridstack.css`. The JavaScript global is available synchronously.
+
+```html
+<link rel="stylesheet" href="dist/gridstack.css">
+<div class="grid-stack"></div>
+<script src="dist/gridstack-all.js"></script>
+<script>
+  const grid = GridStack.init({
+    column: 12, cellHeight: 72, margin: 6,
+    columnOpts: {breakpoints: [{w: 600, c: 1}, {w: 900, c: 6}]}
+  });
+  const a = grid.addWidget({id: 'a', x: 0, y: 0, w: 4, h: 2, content: 'Drag me'});
+  grid.addWidget({id: 'b', w: 4, h: 2, content: 'Resize me'});
+  grid.on('change added removed', () => console.log(grid.save()));
+  grid.update(a, {minW: 2, maxW: 8});
+</script>
+```
+
+For ES modules, use `import {GridStack, GridStackEngine} from './gridstack.js'` with `web/gridstack.css`, `web/engine.js`, `web/wasm.js`, `web/viewport.js` and `web/hemogrid.wasm` served alongside the module. Serve the binary with the `application/wasm` MIME type. Default widget content is plain text. Supply `renderCB(element, node)` for custom DOM content. The demo uses widget type names in `content`, so its exported JSON needs the renderer in `web/widgets.js` to recreate the charts.
+
+### Implementation
+
+- [engine/grid.blood](engine/grid.blood) handles constraints, first-fit placement, locks, swaps, collision chains, row limits and top, float, list and compact packing. It scales coordinates for column changes. Transactions that exceed the row limit are rejected before committing any geometry.
+- [engine/bridge.blood](engine/bridge.blood) exports layout, collision, pointer snapping and drop coordinate functions. Records contain ten signed 32-bit words in the order `x y w h minW minH maxW maxH locked autoPosition`. A successful solve writes back the first four fields and returns the row count. Failure returns −1.
+- [web/engine.js](web/engine.js) manages Wasm memory and maps records back to widget objects. [web/gridstack.js](web/gridstack.js) provides DOM mounting, pointer events, responsive caches, batch changes, serialization, RTL support, sidebar drops and transfers across grids. The GridStack npm package is a development baseline. The demo and standalone build run without loading it.
+
+This is a core port of [GridStack 14.1.2](https://github.com/gridstack/gridstack.js/tree/b253a336ddc2b446cc58fcc61c76a9063ac5f36e). It does not implement every upstream option or internal method. The solver uses deterministic priority ordering, so some overlapping inputs and complex drags can settle differently. It supports southeast resizing, numeric pixel dimensions or automatic cell height, simple nested grids, up to 256 columns and up to 1,000,000 widgets per solve. Million-widget measurements use virtual packed boards. Full reflows, arbitrary layouts and materializing the entire DOM can be substantially slower and require more memory. Browser scroll height limits apply. Dynamic subgrid creation on hover, automatic content sizing, additional resize handles and framework wrappers are outside the current implementation. Browser verification covers Chromium only.
+
+## Verification
+
+```sh
+npm run build
+npm test
+(cd engine && blood check && blood lint && blood test --seeds 128)
+npx playwright install chromium
+npm run e2e
+npm run diff
+npm run performance
+npm run preview
+```
+
+Run `npm run motion`, `npm run motion -- --mixed`, `npm run motion -- --sustained` and `npm run motion-report` to refresh the recorded motion data and report. `npm run lanes` compares packed edits with the full solver. `npm run glide` checks gesture easing, interruption, cancellation and reduced motion.
+
+The performance command runs the isolated solver, browser operations, mixed layouts, pointer traces, occupied-cell swaps, scrolling checks and original benchmark serially, then refreshes the report. Use `npm run quick` for a single-cycle browser smoke test. `npm run diff` checks indexed edits against full solves. On this workspace `node tests/solver.mjs --diff` also compares randomized transactions with the previous Wasm module in `.reference/initial`.
+
+The local E2E suite checks real mouse gestures, cancellation, layout invariants, row limits, DOM events, cross-grid transfer, serialization, persistence, mobile edits and desktop restoration. Preview screenshots go in `.cache/`. See [benchmark timings and methodology](benchmarks/README.md) and [raw samples](benchmarks/results.json). Each browser command launches its own temporary server.
+
+### Upstream compatibility
+
+The separate compatibility runner needs the upstream checkout. Skip the first three commands if the pinned checkout is already in `.reference/gridstack`.
+
+```sh
+git init .reference/gridstack
+git -C .reference/gridstack fetch --depth 1 https://github.com/gridstack/gridstack.js.git b253a336ddc2b446cc58fcc61c76a9063ac5f36e
+git -C .reference/gridstack checkout --detach FETCH_HEAD
+npm run upstream
+npm run upstream -- --baseline -g 'drag and drop within grid'
+npm run upstream -- --capture-log
+```
+
+The unchanged suite passes 26 of 27 tests. The remaining [drag assertion](https://github.com/gridstack/gridstack.js/blob/b253a336ddc2b446cc58fcc61c76a9063ac5f36e/e2e/gridstack-e2e.spec.ts#L80-L85) fails on the published GridStack build as well. The [fixture](https://github.com/gridstack/gridstack.js/blob/b253a336ddc2b446cc58fcc61c76a9063ac5f36e/e2e/fixtures/gridstack-with-height.html#L79-L132) logs drag events through `console.log` while it only records warnings and errors. The optional `--capture-log` flag records those messages in the served fixture. All 27 tests pass with that instrumentation. The runner leaves the original checkout and assertions untouched.
+
+See [LICENSE](LICENSE) for GridStack's MIT notice.

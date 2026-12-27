@@ -1,0 +1,158 @@
+namespace hemogrid
+
+@derive(Copy, Eq)
+pub enum Mode { Top, Float, Compact, List }
+
+@derive(Copy)
+pub struct Grid {
+    columns: i32 = 12
+    max_row: i32 = 0
+    mode: Mode = .Top
+    // Set on column changes. Source order is preserved for narrow layouts.
+    previous: i32 = 0
+    scale_x: bool = true
+    scale_w: bool = true
+}
+
+@derive(Copy, Eq)
+pub struct Rect {
+    x: i32 = 0
+    y: i32 = 0
+    w: i32 = 1
+    h: i32 = 1
+}
+
+@derive(Copy)
+pub struct Widget {
+    rect: Rect = Rect {}
+    min_w: i32 = 1
+    min_h: i32 = 1
+    max_w: i32 = 0
+    max_h: i32 = 0
+    locked: bool = false
+    auto_place: bool = false
+    // Input index survives sorting, so a transaction never changes identity.
+    index: u64 = 0
+}
+
+pub fn Rect.intersects(a: Rect, b: Rect) -> bool {
+    a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
+}
+
+priv fn bound(size: i32, minimum: i32, maximum: i32, limit: i32) -> i32 {
+    let lo = std.num.clamp(minimum, 1, limit)
+    let hi = if maximum > 0 { std.num.clamp(maximum, lo, limit) } else { limit }
+    std.num.clamp(size, lo, hi)
+}
+
+priv fn normalize(mut item: Widget, grid: Grid) {
+    let r = item.rect
+    if grid.previous > 0 {
+        if grid.scale_x { r.x = (r.x * grid.columns + grid.previous / 2) / grid.previous }
+        if grid.scale_w { r.w = (r.w * grid.columns + grid.previous / 2) / grid.previous }
+    }
+    r.w = bound(r.w, item.min_w, item.max_w, grid.columns)
+    r.h = bound(r.h, item.min_h, item.max_h, 10000)
+    r.x = std.num.clamp(r.x, 0, grid.columns - r.w)
+    r.y = std.num.max(0, r.y)
+    item.rect = r
+}
+
+priv fn by_position(a: Widget, b: Widget) -> Ordering {
+    if a.rect.y < b.rect.y { return .Less }
+    if a.rect.y > b.rect.y { return .Greater }
+    if a.rect.x < b.rect.x { return .Less }
+    if a.rect.x > b.rect.x { return .Greater }
+    if a.index < b.index { return .Less }
+    if a.index > b.index { return .Greater }
+    .Equal
+}
+
+priv fn order(mut items: Vec<Widget>) {
+    for i in 1..items.len() {
+        if by_position(items[i - 1], items[i]) is .Greater {
+            items.sort_unstable_by(by_position)
+            return
+        }
+    }
+}
+
+// Sorted, non-intersecting rectangles need only the upper surface of
+// the packed rows. A locked rectangle contributes at its original height.
+priv fn gravity(mut items: Vec<Widget>, columns: i32) {
+    let heights: Vec<i32> = Vec.filled(columns.to_u64(), 0)
+    for n in mut items {
+        let left = n.rect.x.to_u64()
+        let right = (n.rect.x + n.rect.w).to_u64()
+        if !n.locked {
+            let top: i32 = 0
+            for x in left..right { top = std.num.max(top, heights[x]) }
+            n.rect.y = top
+        }
+        for x in left..right { heights[x] = n.rect.y + n.rect.h }
+    }
+}
+
+priv fn pack(mut items: Vec<Widget>, grid: Grid) {
+    order(mut items)
+    if grid.mode == .Top {
+        gravity(mut items, grid.columns)
+        return
+    }
+    let taken = board(grid.columns)
+    for n in items {
+        if n.locked { mark(mut taken, n.rect) }
+    }
+    let cursor: i32 = 0
+    for n in mut items {
+        if n.locked { continue }
+        let r = first_free(n.rect, mut taken, grid.columns, cursor)
+        n.rect = r
+        if r.y > 1000000 { return }
+        mark(mut taken, r)
+        if grid.mode == .List { cursor = r.y * grid.columns + r.x + r.w }
+    }
+}
+
+/// Solve on a copy. Explicit obstacles and then the user's active widget
+/// have priority. Failure returns no partial layout to the caller.
+pub fn solve(move items: Vec<Widget>, grid: Grid, active: i32, origin: Option<Rect>) -> Option<Vec<Widget>> {
+    if grid.columns < 1 || grid.columns > 256 || grid.previous < 0 || grid.previous > 256 || items.len() > 1000000 { return .None }
+    let target: Option<Rect> = .None
+    for i in 0..items.len() {
+        let n = items[i]
+        n.index = i
+        if n.rect.y > 1000000 || n.rect.x > 1000000 || n.rect.x < -1000000 || n.rect.w > 1000000 || n.rect.w < -1000000 { return .None }
+        normalize(mut n, grid)
+        if i.to_i32() == active && !n.auto_place { target = .Some(n.rect) }
+        items[i] = n
+    }
+    if origin is .Some(old) && target is .Some(dest) && grid.mode != .Float && old.w == dest.w && old.h == dest.h {
+        for n in mut items {
+            if n.index.to_i32() != active && !n.locked && !n.auto_place && n.rect == dest {
+                n.rect = old
+                break
+            }
+        }
+    }
+    order(mut items)
+    let taken = board(grid.columns)
+    for pass in 0..4 {
+        for item in mut items {
+            let phase: u64 = if item.auto_place { 3 } else if item.locked { 0 } else if item.index.to_i32() == active { 1 } else { 2 }
+            if phase != pass { continue }
+            if item.auto_place {
+                item.rect = first_free(item.rect, mut taken, grid.columns, 0)
+                item.auto_place = false
+            } else {
+                item.rect = push_down(item.rect, taken)
+            }
+            mark(mut taken, item.rect)
+        }
+    }
+    if grid.mode != .Float { pack(mut items, grid) }
+    for n in items {
+        if n.rect.y > 1000000 || grid.max_row > 0 && n.rect.y + n.rect.h > grid.max_row { return .None }
+    }
+    .Some(move items)
+}

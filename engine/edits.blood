@@ -1,0 +1,99 @@
+namespace hemogrid
+
+// An optional dense byte index covers small-to-medium bounding boxes.
+// Sparse/tall grids always have the interval solver as a fallback.
+priv fn paint(mut mask: [u8], columns: i32, r: Rect, value: u8) {
+    for y in r.y.to_u64()..(r.y + r.h).to_u64() {
+        let start = y * columns.to_u64() + r.x.to_u64()
+        for i in start..start + r.w.to_u64() { mask[i] = value }
+    }
+}
+
+@export("grid_index")
+pub fn build_index(mut mask: [u8], data: [i32], columns: i32, rows: i32) -> i32 {
+    let count = rows.to_u64() * columns.to_u64()
+    if count > mask.len() { return -1 }
+    for i in 0..count { mask[i] = 0 }
+    for i in 0..data.len() / STRIDE {
+        let r = read_rect(data, i * STRIDE)
+        if r.x < 0 || r.y < 0 || r.x + r.w > columns || r.y + r.h > rows { return -1 }
+        paint(mut mask, columns, r, 1)
+    }
+    for i in 0..count {
+        if mask[i] == 0 { return i.to_i32() }
+    }
+    count.to_i32()
+}
+
+priv fn taken(mask: [u8], columns: i32, x: i32, y: i32, except: Rect) -> bool {
+    if y >= except.y && y < except.y + except.h && x >= except.x && x < except.x + except.w { return false }
+    mask[(y * columns + x).to_u64()] != 0
+}
+
+@export("grid_empty")
+pub fn empty_area(mask: [u8], columns: i32, rows: i32, x: i32, y: i32, w: i32, h: i32) -> bool {
+    let right = std.num.min(columns, x + w)
+    let bottom = std.num.min(rows, y + h)
+    for row in std.num.max(y, 0).to_u64()..std.num.max(0, bottom).to_u64() {
+        for col in std.num.max(x, 0).to_u64()..std.num.max(0, right).to_u64() {
+            if mask[row * columns.to_u64() + col] != 0 { return false }
+        }
+    }
+    true
+}
+
+// A local edit is legal only when no other rectangle can move. Check the
+// old supporting edge and new footprint before touching a single cell.
+// Old width zero means insert, new width zero means remove. A negative
+// result asks the caller to use the general collision/packing transaction.
+@export("grid_patch")
+pub fn patch(mut mask: [u8], mut data: [i32], columns: i32, rows: i32, max_row: i32,
+             floating: bool, cursor: i32, old_x: i32, old_y: i32, old_w: i32, old_h: i32, preview: bool) -> i32 {
+    let old = Rect { x: old_x, y: old_y, w: old_w, h: old_h }
+    let r = read_rect(data, 0)
+    if r.w != 0 {
+        if data[9] != 0 {
+            if old.w != 0 { return -1 }
+            r.x = cursor % columns
+            r.y = cursor / columns
+        }
+        if r.w < 1 || r.h < 1 || r.h > 10000 || r.w > columns || r.x < 0 || r.x > columns - r.w || r.y < 0 || r.y > 1000000 { return -1 }
+        if r.w < data[4] || r.h < data[5] || data[6] > 0 && r.w > data[6] || data[7] > 0 && r.h > data[7] { return -1 }
+        if max_row > 0 && r.y + r.h > max_row { return -1 }
+        if (r.y + r.h).to_u64() * columns.to_u64() > mask.len() { return -1 }
+        let supported = floating || r.y == 0 || data[8] != 0
+        for x in r.x..r.x + r.w {
+            if !supported && r.y <= rows && taken(mask, columns, x, r.y - 1, old) { supported = true }
+            for y in r.y..std.num.min(rows, r.y + r.h) {
+                if taken(mask, columns, x, y, old) { return -1 }
+            }
+        }
+        if !supported { return -1 }
+    }
+    let below = old.y + old.h
+    if !floating && old.w > 0 && below < rows {
+        for x in old.x..old.x + old.w {
+            if below == r.y + r.h && x >= r.x && x < r.x + r.w { continue }
+            if mask[(below * columns + x).to_u64()] != 0 { return -1 }
+        }
+    }
+    // Pointer probes only validate. Keep the shared index intact until
+    // release, so cancelling a gesture never requires an index rebuild.
+    if preview { return rows }
+    let height = std.num.max(rows, r.y + r.h)
+    for i in (rows * columns).to_u64()..(height * columns).to_u64() { mask[i] = 0 }
+    if old.w > 0 { paint(mut mask, columns, old, 0) }
+    if r.w > 0 { paint(mut mask, columns, r, 1) }
+    let tail = height * columns
+    if below == rows && r.y + r.h < rows {
+        while tail > 0 && mask[(tail - 1).to_u64()] == 0 { tail -= 1 }
+        height = (tail + columns - 1) / columns
+    }
+    let free = if old.w > 0 { std.num.min(cursor, old.y * columns + old.x) } else { cursor }
+    free = std.num.min(free, height * columns)
+    while free < height * columns && mask[free.to_u64()] != 0 { free += 1 }
+    data[0] = r.x
+    data[1] = r.y
+    data[9] = free
+    height
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Grid layout fixture</title>
+<link rel="icon" href="data:,">
+<style>
+body { margin:20px; font:14px system-ui }
+.grid-stack { width:960px; min-height:40px; background:#eee }
+.grid-stack-item-content { background:#acf; }
+</style>
+<div id="grid" class="grid-stack"></div>
+<script type="module">
+const baseline = ['?baseline','?initial'].includes(location.search) ? location.search.slice(1) : '';
+const sheet = document.createElement('link');
+sheet.rel = 'stylesheet';
+sheet.href = baseline ? '/'+baseline+'.css' : '/gridstack.css';
+await new Promise(resolve => { sheet.onload = resolve; document.head.append(sheet); });
+if (baseline) {
+  const script = document.createElement('script');
+  script.src = '/'+baseline+'.js';
+  await new Promise(resolve => { script.onload = resolve; document.head.append(script); });
+} else {
+  window.GridStack = (await import('./gridstack.js')).GridStack;
+}
+window.ready = true;
+</script>

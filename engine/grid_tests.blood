@@ -1,0 +1,189 @@
+namespace hemogrid
+
+priv fn tile(x: i32, y: i32, w: i32, h: i32) -> Widget {
+    Widget { rect: Rect { x, y, w, h } }
+}
+
+priv fn at(items: Vec<Widget>, index: u64) -> Rect {
+    for n in items {
+        if n.index == index { return n.rect }
+    }
+    Rect { x: -1 }
+}
+
+test "half-open edges" {
+    let a = Rect { w: 2, h: 2 }
+    assert a.intersects(Rect { x: 1, y: 1 })
+    assert !a.intersects(Rect { x: 2 })
+    assert !a.intersects(Rect { y: 2 })
+}
+
+test "top gravity and float" {
+    let nodes: Vec<Widget> = [tile(0, 3, 2, 1), tile(1, 8, 2, 2)]
+    let top = solve(nodes.clone(), Grid {}, -1, .None).unwrap_or([])
+    let floating = solve(move nodes, Grid { mode: .Float }, -1, .None).unwrap_or([])
+    assert at(top, 0).y == 0
+    assert at(top, 1).y == 1
+    assert at(floating, 1).y == 8
+}
+
+test "active pushes chain and row limit rejects entire move" {
+    let nodes: Vec<Widget> = [tile(0, 0, 2, 1), tile(0, 1, 1, 1), tile(0, 0, 2, 2)]
+    assert solve(nodes.clone(), Grid { max_row: 3 }, 2, .None).is_none()
+    let out = solve(move nodes, Grid { max_row: 4 }, 2, .None).unwrap_or([])
+    assert at(out, 0).y == 2
+    assert at(out, 1).y == 3
+    assert at(out, 2).y == 0
+}
+
+test "locked priority and automatic placement" {
+    let nodes: Vec<Widget> = [Widget { locked: true }, tile(0, 0, 1, 1), Widget { auto_place: true }]
+    let out = solve(move nodes, Grid {}, 1, .None).unwrap_or([])
+    assert at(out, 0).y == 0
+    assert at(out, 1).y == 1
+    assert at(out, 2).x == 1
+}
+
+test "swap two equal tiles" {
+    let nodes: Vec<Widget> = [tile(2, 0, 2, 1), tile(2, 0, 2, 1)]
+    let out = solve(move nodes, Grid {}, 1, .Some(Rect { w: 2 })).unwrap_or([])
+    assert at(out, 0).x == 0
+    assert at(out, 1).x == 2
+}
+
+test "list preserves order while compact fills gaps" {
+    let nodes: Vec<Widget> = [tile(0, 0, 3, 1), tile(0, 1, 2, 1), tile(0, 2, 1, 1)]
+    let a = solve(nodes.clone(), Grid { columns: 4, mode: .Compact }, -1, .None).unwrap_or([])
+    let b = solve(move nodes, Grid { columns: 4, mode: .List }, -1, .None).unwrap_or([])
+    assert at(a, 2).x == 3
+    assert at(a, 2).y == 0
+    assert at(b, 2).x == 2
+    assert at(b, 2).y == 1
+}
+
+test "responsive scaling and limits" {
+    let nodes: Vec<Widget> = [tile(6, 0, 6, 3), Widget { min_w: 3, min_h: 2 }, Widget { rect: Rect { w: 9, h: 8 }, max_w: 2, max_h: 3 }]
+    let out = solve(move nodes, Grid { columns: 6, previous: 12 }, -1, .None).unwrap_or([])
+    assert at(out, 0).x == 3
+    assert at(out, 0).w == 3
+    assert at(out, 1).w == 3
+    assert at(out, 1).h == 2
+    assert at(out, 2).w == 2
+    assert at(out, 2).h == 3
+}
+
+test "mixed layouts stay disjoint and bounded" (seed: u64, mut t: std.Tape) {
+    let columns = 1 + t.pick(24).to_i32()
+    let nodes: Vec<Widget> = []
+    for i in 0..24 {
+        let n = tile(t.pick(24).to_i32(), t.pick(30).to_i32(), t.pick(9).to_i32(), t.pick(6).to_i32())
+        n.locked = i % 9 == 0
+        n.auto_place = i % 7 == 0
+        nodes.push(n)
+    }
+    let mode: Mode = match seed % 4 { 0 => .Float, 1 => .Top, 2 => .Compact, _ => .List }
+    let out = solve(move nodes, Grid { columns, mode }, 4, .None).unwrap_or([])
+    assert out.len() == 24
+    for a in out {
+        assert a.rect.x >= 0 && a.rect.y >= 0 && a.rect.w > 0 && a.rect.h > 0
+        assert a.rect.x + a.rect.w <= columns
+        for b in out {
+            if a.index != b.index { assert !a.rect.intersects(b.rect) }
+        }
+    }
+}
+
+test "failed wasm transaction leaves the request intact" {
+    let data: [i32; 10] = [0, 0, 3, 5, 1, 1, 0, 0, 0, 0]
+    assert layout(mut data, 2, 4, 0, -1, 0, 3, 0, 0, 0, 0) == -1
+    assert data[2] == 3
+    assert layout(mut data, 2, 5, 0, -1, 0, 3, 0, 0, 0, 0) == 5
+    assert data[2] == 2
+}
+
+test "gesture snap resize and rtl drop" {
+    let data: [i32; 10] = [3, 0, 2, 1, 1, 1, 3, 0, 0, 0]
+    gesture(mut data, 6, -50.0, 49.0, 100.0, 100.0, false)
+    assert data[0] == 2
+    assert data[1] == 0
+    gesture(mut data, 6, 250.0, 80.0, 100.0, 100.0, true)
+    assert data[2] == 3
+    assert data[3] == 2
+    drop_position(mut data, 6, 50.0, 200.0, 50.0, 100.0, true)
+    assert data[0] == 2
+    assert data[1] == 2
+}
+
+test "local edits preserve supporting edges and free cursor" {
+    let mask: [u8; 8] = [0,0,0,0,0,0,0,0]
+    let data: [i32; 10] = [0,0,2,1,1,1,0,0,0,0]
+    assert build_index(mut mask, data, 2, 1) == 2
+    data[9] = 1
+    assert patch(mut mask, mut data, 2, 1, 0, false, 2, 0,0,0,0,false) == 2
+    assert data[9] == 4
+    assert !empty_area(mask,2,2,1,1,1,1)
+    data[2] = 0
+    data[3] = 0
+    data[1] = 0
+    assert patch(mut mask, mut data, 2, 2, 0, false, 4, 0,0,2,1,false) == -1
+    assert mask[0] == 1
+    assert patch(mut mask, mut data, 2, 2, 0, false, 4, 0,1,2,1,false) == 1
+    assert data[9] == 2
+}
+
+test "first fit skips a tall occupied region without skipping a usable gap" {
+    let nodes: Vec<Widget> = [
+        tile(0, 0, 1, 10000), tile(1, 0, 2, 6000), tile(1, 7000, 2, 1000),
+        Widget { auto_place: true, rect: Rect { w: 2, h: 900 } },
+        Widget { auto_place: true, rect: Rect { w: 2, h: 900 } }
+    ]
+    let out = solve(move nodes, Grid { columns: 3, mode: .Float }, -1, .None).unwrap_or([])
+    assert at(out, 3).x == 1
+    assert at(out, 3).y == 6000
+    assert at(out, 4).y == 8000
+}
+
+test "packed validation rejects holes constraints and collisions" {
+    let gap: [i32; 20] = [0,0,1,1,0,0,0,0,0,0, 0,3,1,1,0,0,0,0,0,0]
+    assert settled(gap, 2, false) == -1
+    assert settled(gap, 2, true) == 4
+    gap[18] = 1
+    assert settled(gap, 2, false) == 4
+    gap[11] = 0
+    assert settled(gap, 2, true) == -1
+    gap[10] = 1
+    gap[14] = 2
+    assert settled(gap, 2, false) == -1
+}
+
+test "a bridge combines occupied spans and leaves other columns free" {
+    let taken = board(2)
+    mark(mut taken, Rect { y: 1, h: 2 })
+    mark(mut taken, Rect { y: 5, h: 2 })
+    mark(mut taken, Rect { y: 3, h: 2 })
+    mark(mut taken, Rect {})
+    assert push_down(Rect {}, taken).y == 7
+    assert push_down(Rect { x: 1 }, taken).y == 0
+}
+
+test "pointer probe checks occupancy without committing" {
+    let mask: [u8; 4] = [1,0,1,0]
+    let data: [i32; 10] = [1,0,1,1,0,0,0,0,0,0]
+    assert patch(mut mask, mut data, 2, 2, 0, true, 1, 0,0,1,1,true) == 2
+    assert mask[0] == 1 && mask[1] == 0
+    data[0] = 0
+    data[1] = 1
+    assert patch(mut mask, mut data, 2, 2, 0, true, 1, 0,0,1,1,true) == -1
+    assert mask[0] == 1 && mask[2] == 1
+}
+
+test "chunk validation keeps support across a split row" {
+    let floor: [i32; 2] = [0,0]
+    let left: [i32; 10] = [0,0,1,1,0,0,0,0,0,0]
+    let right: [i32; 10] = [1,0,1,2,0,0,0,0,0,0]
+    let bridge: [i32; 10] = [0,2,2,1,0,0,0,0,0,0]
+    assert validate_chunk(left, mut floor, 2, false) == 1
+    assert validate_chunk(right, mut floor, 2, false) == 2
+    assert validate_chunk(bridge, mut floor, 2, false) == 3
+    assert validate_chunk(bridge, mut floor, 2, false) == -1
+}

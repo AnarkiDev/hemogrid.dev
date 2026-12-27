@@ -1,0 +1,31 @@
+namespace anarkiui;
+
+pub fn site_header() -> str {
+    """
+<header class="wrap mast">
+<a class="wordmark" href="/"><svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true"><path fill="currentColor" d="M0 26 10 2h5L5 26zm8 0L18 2h5L13 26zm8 0L26 2h4L21 26z"/></svg>Hemogrid</a>
+${site_nav()}
+<a class="a-button secondary" href="editor.html">Editor ↗</a>
+</header>
+"""
+}
+
+pub fn site_footer() -> str {
+    """
+<footer class="wrap base"><span>Hemogrid &nbsp; / &nbsp; Blood + WebAssembly</span><a href="/">Overview</a><a href="/#benchmarks">Benchmarks</a><a href="performance.html">Performance lab</a><a href="editor.html">Editor ↗</a></footer>
+"""
+}
+
+pub fn site_nav() -> str {
+    """
+<nav aria-label="Hemogrid"><a href="/#charts">Live grid</a><a href="/#benchmarks">Benchmarks</a><a href="performance.html">Performance lab</a></nav>
+"""
+}
+
+
+pub fn metric_strip() -> str {
+    """
+<div class="metrics" aria-live="polite"><div>Last gesture · FPS<strong>—</strong></div><div>p95 gap · ms<strong>—</strong></div><div>Frames<strong>—</strong></div></div>
+"""
+}
+

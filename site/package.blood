@@ -1,0 +1,4 @@
+Package {
+    name: "anarkiui"
+    entry: "anarkiui.main"
+}

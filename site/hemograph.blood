@@ -1,0 +1,185 @@
+namespace anarkiui;
+
+// Hemogrid compositions share markup with the interactive catalog.
+
+pub fn product_mark() -> str {
+    """
+<header>
+  <a href="/" aria-label="Hemogrid home">
+    <svg viewBox="0 0 129 116" aria-hidden="true">
+      <path d="M20 0H51V41H99V0H129V84L99 86V63H51V90L20 92Z M0 101L31 99V116H0Z M79 95L109 93V116H79Z" />
+    </svg>
+  </a>
+  <a class="gallery-link" href="performance.html">Performance lab ↗</a>
+  <a class="gallery-link" href="editor.html">Editor ↗</a>
+</header>
+"""
+}
+
+pub fn split_wordmark() -> str {
+    """
+<h1 class="a-display" aria-label="Hemogrid">
+  <span>HEMOGRID</span><span aria-hidden="true">HEMOGRID</span>
+</h1>
+"""
+}
+
+pub fn product_intro() -> str {
+    """
+<div class="intro">
+  <p>
+    A high-performance grid engine built with
+    <a href="https://blood-lang.org/">Blood</a>
+  </p>
+  <a href="#benchmarks" class="jump">See benchmarks</a>
+</div>
+"""
+}
+
+pub fn icon_tabs() -> str {
+    """
+<div id="types" role="group" aria-label="Grid layout"></div>
+"""
+}
+
+pub fn inline_selector() -> str {
+    """
+<div id="ranges" role="group" aria-label="Grid actions"></div>
+"""
+}
+
+pub fn performance_indicator() -> str {
+    """
+<details id="performance">
+  <summary>
+    <span><b id="actual">–</b> widgets</span>
+    <span><b id="capacity">–</b> columns</span>
+  </summary>
+  <p>Drag a widget or pull its lower right corner to resize it. With a widget focused, use the arrow keys to move it and Shift with an arrow key to resize it. Escape cancels a drag.</p>
+</details>
+"""
+}
+
+pub fn expandable_viewport() -> str {
+    """
+<section id="charts" aria-label="Grid layouts">
+  <div class="tools">
+    ${icon_tabs()}
+    <div class="controls">
+      ${performance_indicator()}
+      <button id="expand" aria-label="Expand grid" aria-expanded="false" aria-controls="plot">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="plot"><div class="grid-stack" id="play"></div></div>
+  <div class="caption"><span>Drag to move · Pull a corner to resize</span>${inline_selector()}</div>
+</section>
+"""
+}
+
+pub fn inverse_controls() -> str {
+    """
+<div class="inverse-controls" id="action" role="group" aria-labelledby="action-label"></div>
+"""
+}
+
+pub fn benchmark_controls() -> str {
+    """
+<div class="pick">
+  <span id="load-label">Workload</span>
+  <div class="inverse-controls" id="load" role="group" aria-labelledby="load-label" aria-describedby="configuration"></div>
+  <span id="action-label">Action</span>
+  ${inverse_controls()}
+  <p id="configuration"></p>
+</div>
+"""
+}
+
+pub fn comparison_metrics() -> str {
+    """
+<div class="metrics" id="ratios"></div>
+"""
+}
+
+pub fn comparison_bars() -> str {
+    """
+<div id="bars"></div>
+"""
+}
+
+pub fn technical_disclosure() -> str {
+    """
+<details class="method">
+  <summary>Test setup and raw results</summary>
+  <p id="method"></p>
+  <p><a download="hemogrid-browser.json" href="matrix.json" id="raw">Download all browser samples ↓</a></p>
+  <a download="hemogrid-results.json" id="download">Download all suite summaries ↓</a>
+</details>
+"""
+}
+
+pub fn benchmark_panel() -> str {
+    """
+<section id="benchmarks" class="a-inverse" aria-labelledby="bench-title">
+  <h2 class="a-section" id="bench-title">Benchmarks</h2>
+  ${benchmark_controls()}
+  <div id="scores" aria-live="polite">
+    ${comparison_metrics()}
+    ${comparison_bars()}
+  </div>
+  ${technical_disclosure()}
+  <p><a href="performance.html#results">Explore all benchmarks ↗</a></p>
+</section>
+"""
+}
+
+pub fn chart_workspace() -> str {
+    """
+<section id="engine">
+  <h2 class="a-section">Inside the engine</h2>
+  <p>Blood compiles to WebAssembly to place widgets, resolve collisions and pack rows. Scroll through a large grid below. Hemogrid keeps the layout in memory and mounts only the rows near you.</p>
+  <div class="engineTools">
+    <div id="markets" role="group" aria-label="Widget count"></div>
+    <button id="reset">Jump to end</button>
+  </div>
+  <div id="stage" tabindex="0" aria-label="Scrollable grid"><div class="grid-stack"></div></div>
+  <p class="hint" id="live" role="status"></p>
+  <div class="engineTools"><a href="editor.html">Open dashboard editor ↗</a><a href="performance.html">Performance lab ↗</a></div>
+</section>
+"""
+}
+
+pub fn product_footer() -> str {
+    """
+<footer>
+  <a class="brand" href="https://anarki.dev/" aria-label="Anarki">
+    <svg viewBox="0 0 100.43 100" aria-hidden="true">
+      <defs>
+        <clipPath id="ht">
+          <path d="M-20 -10H140V65.2L-20 76.6Z" />
+        </clipPath>
+        <clipPath id="hb">
+          <path d="M-20 76.6L140 65.2V120H-20Z" />
+        </clipPath>
+      </defs>
+      <g id="anarki-mark">
+        <g class="t">
+          <path
+            clip-path="url(#ht)"
+            d="M100.43 64.41 26.04 69.73 49.88 0H78.36L100.43 64.41ZM52.39 57.91H74.99L68.89 37.51Q68.44 36.12 67.84 34.03Q67.24 31.94 66.6 29.5Q65.96 27.06 65.32 24.63Q64.68 22.2 64.15 20.29H63.24Q62.66 22.76 61.8 25.92Q60.94 29.08 60.07 32.16Q59.21 35.23 58.49 37.51ZM0 100 7.54 77.94 81.94 72.63 91.32 100H66.6L61.62 83.83H28.74L23.79 100Z"
+          />
+        </g>
+        <g class="b">
+          <path
+            clip-path="url(#hb)"
+            d="M100.43 64.41 26.04 69.73 49.88 0H78.36L100.43 64.41ZM52.39 57.91H74.99L68.89 37.51Q68.44 36.12 67.84 34.03Q67.24 31.94 66.6 29.5Q65.96 27.06 65.32 24.63Q64.68 22.2 64.15 20.29H63.24Q62.66 22.76 61.8 25.92Q60.94 29.08 60.07 32.16Q59.21 35.23 58.49 37.51ZM0 100 7.54 77.94 81.94 72.63 91.32 100H66.6L61.62 83.83H28.74L23.79 100Z"
+          />
+        </g>
+      </g>
+    </svg>
+  </a>
+  <p>Hemogrid · Built with <a href="https://blood-lang.org/">Blood</a></p>
+</footer>
+"""
+}

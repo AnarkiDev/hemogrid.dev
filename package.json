@@ -1,0 +1,39 @@
+{
+  "name": "hemogrid",
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "build": "sh scripts/build.sh && node scripts/bundle.mjs && npm run site",
+    "dev": "npm run build && node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "cd engine && BLOOD_DB=${TMPDIR:-/tmp}/hemogrid-blood-$(id -u) blood test",
+    "e2e": "node tests/e2e.mjs",
+    "bench": "node tests/bench.mjs",
+    "upstream": "node tests/upstream.mjs",
+    "preview": "node tests/preview.mjs",
+    "diff": "node tests/differential.mjs",
+    "matrix": "node tests/matrix.mjs",
+    "solver": "node tests/solver.mjs",
+    "quick": "node tests/matrix.mjs --quick",
+    "interactions": "node tests/interactions.mjs",
+    "touchcheck": "node tests/interactions.mjs --quick",
+    "windowed": "node tests/windowed.mjs",
+    "performance": "sh scripts/performance.sh",
+    "report": "node scripts/report.mjs",
+    "scenarios": "node tests/scenarios.mjs",
+    "dense": "node tests/dense.mjs",
+    "site": "cd site && BLOOD_DB=${TMPDIR:-/tmp}/hemogrid-site-$(id -u) blood run",
+    "design": "node tests/design.mjs",
+    "motion": "node tests/motion.mjs",
+    "lanes": "node tests/lanes.mjs",
+    "motion-report": "node scripts/motion-report.mjs",
+    "glide": "node tests/glide.mjs",
+    "benchmark-motion": "node tests/benchmark-motion.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "esbuild": "0.28.2",
+    "gridstack": "14.1.2",
+    "playwright": "1.63.0"
+  }
+}
