@@ -28,7 +28,7 @@
   padding:var(--space-3) var(--space-4);
   overflow:hidden;
 }
-#plot strong, .summary strong {font:var(--type-metric);letter-spacing:-.045em}
+#plot strong, .summary strong {font:var(--type-metric)}
 #plot small, #stage .a-card, #scroll .a-card {font:var(--type-compact);font-variant-numeric:tabular-nums}
 :is(#stage,#scroll) .a-card {display:grid;place-items:center;padding:0}
 .grid-stack-item:has(.a-form-red,.a-form-white) .ui-resizable-se {color:var(--color-ink)}

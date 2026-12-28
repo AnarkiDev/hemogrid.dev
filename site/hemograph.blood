@@ -2,13 +2,20 @@ namespace anarkiui;
 
 // Hemogrid compositions share markup with the interactive catalog.
 
+// Seven cells form the same H in the navigation, browser icons and link cards.
+pub fn grid_mark() -> str {
+    """
+<svg width="28" height="28" viewBox="0 0 16 16" aria-hidden="true">
+  <path fill="currentColor" d="M1 1h4v4H1z M11 1h4v4h-4z M1 6h4v4H1z M6 6h4v4H6z M11 6h4v4h-4z M1 11h4v4H1z M11 11h4v4h-4z"/>
+</svg>
+"""
+}
+
 pub fn product_mark() -> str {
     """
 <header>
   <a href="/" aria-label="Hemogrid home">
-    <svg viewBox="0 0 129 116" aria-hidden="true">
-      <path d="M20 0H51V41H99V0H129V84L99 86V63H51V90L20 92Z M0 101L31 99V116H0Z M79 95L109 93V116H79Z" />
-    </svg>
+    ${grid_mark()}
   </a>
   <a class="gallery-link" href="docs.html">Docs</a>
   <a class="gallery-link" href="performance.html" aria-label="Performance lab"><span>Performance lab ↗</span><span>Lab ↗</span></a>

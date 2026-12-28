@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
-  <!-- Hemograph product mark on Anarki's canvas, using the text color. -->
-  <rect width="144" height="144" fill="#0c0c0c"/>
-  <path fill="#ffffff" transform="translate(7.5 14)" d="M20 0H51V41H99V0H129V84L99 86V63H51V90L20 92Z M0 101L31 99V116H0Z M79 95L109 93V116H79Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="#ff3d1f" d="M1 1h4v4H1z M11 1h4v4h-4z M1 6h4v4H1z M6 6h4v4H6z M11 6h4v4h-4z M1 11h4v4H1z M11 11h4v4h-4z"/></svg>

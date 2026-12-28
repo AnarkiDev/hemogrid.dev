@@ -52,9 +52,16 @@ Open [the playground](http://127.0.0.1:4719). To change ports, use `PORT=4720 np
 
 ## Interface
 
-The [Blood page sources](site/main.blood) use Anarki UI 0.5.0 draft revision `f9eae53ab3912321`. Run `npm run site` after editing them. The generated files are `web/index.html`, `web/docs.html`, `web/performance.html` and `web/editor.html`. The workspace reference kit is separate in `.reference/anarki-ui/`. The build works without it.
+The [Blood page sources](site/main.blood) use **@anarkidev/design 0.7.1**, pinned in the application manifest and lockfile. Before a UI change read the [project skill](.agents/skills/anarki-design/SKILL.md) and `node_modules/@anarkidev/design/kit/AGENTS.md`. Run `npm run site` to sync the installed styles, controls, Archivo and license, then regenerate the four HTML files. Keep the generated pages and public assets in Git for the static deployment.
 
-The product page follows the Hemograph template. Grid demos replace financial charts and the signal section reads the recorded browser results. The lab and editor use Dashboard and Settings patterns. Anarki's browser styles, behavior, Archivo font and [license](web/archivo-license.txt) are copied unchanged. Hemogrid owns widget placement, gestures, keyboard controls and responsive layout. Native multiline notes use the shared field tokens. The Dashboard utilization bars show the traffic shares.
+| Screen | Kit templates | Catalog components and Hemogrid content |
+| --- | --- | --- |
+| [Home](https://hemogrid.dev/) | Hemograph | `product_mark`, `split_wordmark`, `product_intro`, `expandable_viewport` with `icon_tabs`, `performance_indicator` and `inline_selector`. The `benchmark_panel` groups `benchmark_controls`, `inverse_controls`, `comparison_metrics`, `comparison_bars` and `technical_disclosure`. The virtual grid uses `chart_workspace` before `product_footer`. |
+| [Performance lab](https://hemogrid.dev/performance.html) | Dashboard, Settings | `build_overview`, `metric_strip`, `select`, `buttons`, `segments`, `details` and the comparison matrix for recorded results. |
+| [Editor](https://hemogrid.dev/editor.html) | Dashboard, Settings | `build_chart`, `runner_utilization`, cards, segments and the `workspace_editor` form patterns for fields, selects, choices, notices and dialogs. |
+| [Developer guide](https://hemogrid.dev/docs.html) | Docs | `api_intro` and `api_schema` with the chapter index, copy controls, segments and disclosures. The interactive example mounts a Hemogrid grid. |
+
+The inner pages use `site_header`, `site_nav` and `site_footer`. Agent instructions use a secondary button and the shared dialog. The product supplies its tiled H, grids, chart data, notes and gesture handling. The kit supplies black, white and signal-red surfaces. See the [rendered checks](verification/) at 375, 768 and 1440 pixels.
 
 Focus a widget on the product grid or in the editor and use the arrow keys to move it. Hold Shift to resize. Escape cancels a drag or closes the expanded view. The windowed grids support native keyboard scrolling and a jump button. The editor keeps its original `hemogrid-v1` storage key.
 
@@ -136,4 +143,6 @@ See [LICENSE](LICENSE) for GridStack's MIT notice.
 
 ### Link previews
 
-Run `npm run share` to capture the homepage wordmark and grid in the same 1200 × 630 format as Hemograph and Hemolysis. Commit the generated `web/hemogrid-share.png` with the Blood-generated pages. Run `npm run check-share` locally and `npm run check-share -- --live` after deployment. The live check starts at the bare hostname, follows the HTTPS redirect and verifies the returned HTML and image for six crawler user agents.
+Run `npm run share` after identity changes. It renders [the wide link card](web/hemogrid-grid-v2.png) and [the square thumbnail](web/hemogrid-square.png) from the public grid demo and generates the browser, touch and manifest icons. Use fresh media URLs when changing cached artwork. Keep the previous card available for existing links.
+
+`npm test` checks the pinned assets, authored sources and the four page heads before the engine suite. `npm run design` also compares browser styles against the installed templates, exercises interaction states and checks the public images. Run `npm run check-share -- --live` after deployment to check anonymous HTTPS responses, icon sizes, safe areas and six preview crawlers.

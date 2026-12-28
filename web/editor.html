@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en" data-anarki-ui="0.5.0-draft-f9eae53ab3912321">
+<html lang="en" data-anarki-ui="0.7.1">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hemogrid · Dashboard editor</title>
+<title>Hemogrid — Dashboard editor</title>
+<meta name="theme-color" content="#0c0c0c">
 <meta name="description" content="Build a dashboard with Hemogrid. Move, resize and lock widgets, then export your layout as JSON.">
 <link rel="canonical" href="https://hemogrid.dev/editor.html">
 <meta property="og:type" content="website">
@@ -10,18 +11,23 @@
 <meta property="og:site_name" content="Hemogrid">
 <meta property="og:title" content="Hemogrid — Dashboard editor">
 <meta property="og:description" content="Build a dashboard with Hemogrid. Move, resize and lock widgets, then export your layout as JSON.">
-<meta property="og:image" content="https://hemogrid.dev/hemogrid-share.png">
+<meta property="og:image" content="https://hemogrid.dev/hemogrid-grid-v2.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hemogrid — A high-performance grid engine built with Blood. Six red, white and black widgets form a grid beneath the wordmark.">
+<meta property="og:image:alt" content="Hemogrid’s tiled H and wordmark above six red, white and black widgets in a dashboard grid.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hemogrid — Dashboard editor">
 <meta name="twitter:description" content="Build a dashboard with Hemogrid. Move, resize and lock widgets, then export your layout as JSON.">
-<meta name="twitter:image" content="https://hemogrid.dev/hemogrid-share.png">
-<meta name="twitter:image:alt" content="Hemogrid — A high-performance grid engine built with Blood. Six red, white and black widgets form a grid beneath the wordmark.">
+<meta name="twitter:image" content="https://hemogrid.dev/hemogrid-grid-v2.png">
+<meta name="twitter:image:alt" content="Hemogrid’s tiled H and wordmark above six red, white and black widgets in a dashboard grid.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/hemogrid-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/hemogrid-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/hemogrid.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/hemogrid-touch.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="image_src" href="https://hemogrid.dev/hemogrid-square.png">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="ui.css">
 <link rel="stylesheet" href="templates.css">
@@ -51,7 +57,9 @@ try {
 </head>
 <body class="a-page a-form-black ">
 <header class="wrap mast">
-<a class="wordmark" href="/"><svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true"><path fill="currentColor" d="M0 26 10 2h5L5 26zm8 0L18 2h5L13 26zm8 0L26 2h4L21 26z"/></svg>Hemogrid</a>
+<a class="wordmark" href="/"><svg width="28" height="28" viewBox="0 0 16 16" aria-hidden="true">
+  <path fill="currentColor" d="M1 1h4v4H1z M11 1h4v4h-4z M1 6h4v4H1z M6 6h4v4H6z M11 6h4v4h-4z M1 11h4v4H1z M11 11h4v4h-4z"/>
+</svg>Hemogrid</a>
 <nav aria-label="Hemogrid"><a href="/#charts">Live grid</a><a href="/#benchmarks">Benchmarks</a><a href="performance.html">Performance lab</a><a href="docs.html">Docs</a></nav>
 <div class="actions"><a class="a-button secondary" href="editor.html">Editor ↗</a>
 <button class='a-button secondary' type='button' id='copy-agent' data-dialog='agent' aria-label='Copy agent instructions' title='Copy agent instructions'><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" stroke="currentColor" stroke-width="1.6" fill="none">
@@ -65,18 +73,18 @@ npm install https://hemogrid.dev
 Read https://hemogrid.dev/docs.html. Use Hemogrid for every chart panel in the app. Keep the existing chart renderer, data, tooltips and controls. Create one grid per dashboard and one widget per chart with a stable ID. Import hemogrid/gridstack.css once. Drag by the panel title so the plot stays interactive. Resize charts when their containers change size. Stack panels on narrow screens. Clean up observers and grids on unmount. Test dragging, resizing, reordering and chart interactions on desktop and mobile. Update the app’s dependency manifest and lockfile.</p><button class='a-button secondary' autofocus>Done</button></form></dialog></div>
 </header>
 <main class="wrap">
-<div id="loading" hidden><div role='status' class='a-notice'><svg aria-hidden='true' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8'><circle cx='12' cy='12' r='9'/><path d='M12 11v6M12 7v2'/></svg><span>Loading the grid engine…</span></div><button hidden type='button' class='a-button secondary'>Retry</button></div>
+<div id="loading" hidden><div role='status' class='a-notice'><svg aria-hidden='true' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8'><circle cx='12' cy='12' r='9'/><path d='M12 11v6M12 7v2'/></svg><span>Loading the grid engine…</span></div><button type='button' hidden class='a-button secondary'>Retry</button></div>
 <section class="analytics">
 <div class="between"><div class="kicker">Dashboard editor / Sample data</div><small id="status" role="status"></small></div>
 <div class="between head"><h1 class="a-display">Grid editor<span>.</span></h1>
-<div class="actions"><button class='a-button secondary' type='button' data-dialog='shortcuts'>Shortcuts</button><dialog class='a-modal' id='shortcuts' aria-labelledby='shortcuts-title' aria-describedby='shortcuts-body'><form method='dialog'><button class='a-button ghost a-dismiss' aria-label='Close'><svg width='18' height='18' viewBox='0 0 18 18' stroke='currentColor' stroke-width='1.6' aria-hidden='true'><path d='M4 4l10 10M14 4 4 14'/></svg></button><h2 id='shortcuts-title'>Using Hemogrid</h2><p id='shortcuts-body'>Drag a widget or pull the lower right corner to resize it. Escape cancels a drag. Use the arrow keys on a focused card to move it. Hold Shift to resize. Use the menu to lock, duplicate or remove it. Press Ctrl or Command with Z to undo. Add Shift to redo. Layouts are saved in this browser.</p><button class='a-button secondary' autofocus>Done</button></form></dialog><button id='export' type='button' class='a-button secondary'>Export JSON</button></div></div>
+<div class="actions"><button class='a-button secondary' type='button' data-dialog='shortcuts'>Shortcuts</button><dialog class='a-modal' id='shortcuts' aria-labelledby='shortcuts-title' aria-describedby='shortcuts-body'><form method='dialog'><button class='a-button ghost a-dismiss' aria-label='Close'><svg width='18' height='18' viewBox='0 0 18 18' stroke='currentColor' stroke-width='1.6' aria-hidden='true'><path d='M4 4l10 10M14 4 4 14'/></svg></button><h2 id='shortcuts-title'>Using Hemogrid</h2><p id='shortcuts-body'>Drag a widget or pull the lower right corner to resize it. Escape cancels a drag. Use the arrow keys on a focused card to move it. Hold Shift to resize. Use the menu to lock, duplicate or remove it. Press Ctrl or Command with Z to undo. Add Shift to redo. Layouts are saved in this browser.</p><button class='a-button secondary' autofocus>Done</button></form></dialog><button type='button' id='export' class='a-button secondary'>Export JSON</button></div></div>
 <div class="stack">
 <div class="between">
 <button type="button" class="a-button secondary" aria-haspopup="dialog" id="presets"><span>Analytics dashboard</span> ↓</button>
-<div class="actions"><button id='undo' type='button' class='a-button ghost'>Undo</button><button id='redo' type='button' class='a-button ghost'>Redo</button><button id='settings' type='button' class='a-button secondary'>Grid settings</button><button id='add' type='button' class='a-button primary'>Add widget</button></div>
+<div class="actions"><button type='button' id='undo' class='a-button ghost'>Undo</button><button type='button' id='redo' class='a-button ghost'>Redo</button><button type='button' id='settings' class='a-button secondary'>Grid settings</button><button type='button' id='add' class='a-button primary'>Add widget</button></div>
 </div>
 <div class="grid-stack" aria-label="Dashboard widgets"></div>
-<div id="empty" hidden><h2 class="a-section">Your grid is empty</h2><button id='first' type='button' class='a-button primary'>Add widget</button></div>
+<div id="empty" hidden><h2 class="a-section">Your grid is empty</h2><button type='button' id='first' class='a-button primary'>Add widget</button></div>
 <small id="count"></small>
 </div>
 </section>

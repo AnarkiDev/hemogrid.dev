@@ -1,0 +1,27 @@
+{
+  "name": "Hemogrid",
+  "short_name": "Hemogrid",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "theme_color": "#0c0c0c",
+  "background_color": "#0c0c0c",
+  "icons": [
+    {
+      "src": "hemogrid-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "hemogrid-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "hemogrid-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

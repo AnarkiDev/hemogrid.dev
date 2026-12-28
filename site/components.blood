@@ -6,8 +6,13 @@ pub fn escape(value: str) -> str {
 
 @derive(Copy) pub enum Variant { Primary, Secondary, Ghost }
 pub fn button(label: str, variant: Variant) -> str {
-    let kind = match variant { .Primary => "primary", .Secondary => "secondary", .Ghost => "ghost" }
-    "<button type='button' class='a-button $kind'>${escape(label)}</button>"
+    // Keep the kit's three variants explicit for source validation.
+    let text = escape(label)
+    match variant {
+        .Primary => "<button type='button' class='a-button primary'>$text</button>",
+        .Secondary => "<button type='button' class='a-button secondary'>$text</button>",
+        .Ghost => "<button type='button' class='a-button ghost'>$text</button>"
+    }
 }
 
 test "escape labels" {

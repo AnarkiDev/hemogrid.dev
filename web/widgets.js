@@ -44,7 +44,7 @@ function trend(body) {
   const prior = [6,9,10,14,12,16,13,18,16,12,15,19,17,22,25,19,18,23,26,24,28,25,21,24,28,32,28,30,35,33];
   body.insertAdjacentHTML('beforeend',`<div class="between"><div class="a-segments" role="group" aria-label="Revenue period">
     <button aria-pressed="true">30 days</button><button aria-pressed="false">7 days</button></div><output></output></div>
-    <div class="timeline"><div></div><input type="range" min="0" aria-label="Inspect revenue by day"></div>
+    <div class="timeline"><div></div><label class="a-field"><input type="range" min="0" aria-label="Inspect revenue by day"></label></div>
     <div class="between dates"><span>Current</span><span>Dashed · Previous</span></div>`);
   const slider=body.querySelector('input'), output=body.querySelector('output');
   function select(count){

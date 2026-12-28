@@ -23,7 +23,7 @@
     "scenarios": "node tests/scenarios.mjs",
     "dense": "node tests/dense.mjs",
     "site": "cd site && BLOOD_DB=${TMPDIR:-/tmp}/hemogrid-site-$(id -u) blood run",
-    "design": "node tests/design.mjs",
+    "design": "npm run anarki && npm run identity && node tests/design.mjs && node tests/anarki.mjs && npm run docs && npm run header && npm run check-share",
     "motion": "node tests/motion.mjs",
     "lanes": "node tests/lanes.mjs",
     "motion-report": "node scripts/motion-report.mjs",
@@ -40,12 +40,19 @@
     "check-share": "node tests/share.mjs",
     "package": "node scripts/bundle.mjs && node scripts/pack.mjs",
     "check-install": "node tests/install.mjs",
-    "docs": "node tests/docs.mjs"
+    "docs": "node tests/docs.mjs",
+    "anarki": "node scripts/anarki.mjs && npm exec --offline -- anarki-design check site web/*.css web/*.js scripts/share.mjs scripts/anarki.mjs",
+    "identity": "npm exec --offline -- anarki-design identity web/index.html web/editor.html web/performance.html web/docs.html",
+    "pretest": "npm run anarki && npm run identity",
+    "presite": "node scripts/anarki.mjs --sync"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
     "esbuild": "0.28.2",
     "gridstack": "14.1.2",
     "playwright": "1.63.0"
+  },
+  "dependencies": {
+    "@anarkidev/design": "https://anarki.dev/design/anarkidev-design-0.7.1.tgz"
   }
 }

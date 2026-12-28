@@ -4,7 +4,7 @@ namespace anarkiui;
 priv fn snippets(id: str, labels: [str], samples: [str]) -> str {
     let html = "<div class='codebox' id='$id'><div class='between'>"
     html.push(segments(id,labels))
-    html.push(button("Copy",.Ghost).replace("<button ","<button aria-live='polite' "))
+    html.push(button("Copy",.Ghost).replace("type='button'","type='button' aria-live='polite'"))
     html.push("</div>")
     for i in 0..samples.len() {
         let hidden = if i == 0 { "" } else { " hidden" }
@@ -126,7 +126,7 @@ ${snippets("integration",["HTML","JS","Resize"],[markup,setup,resize])}
 <div class="lineitem"><code>grid.destroy(false)</code>Clean up</div>
 <p>Disconnect chart observers and dispose of chart instances on unmount. Then destroy the grid while keeping the host element.</p>
 </div></section>
-<section class="chapter split" id="help"><h2 class="a-section">Troubleshooting</h2><div>
+<section class="chapter split" id="help"><h2 class="a-section">Troubleshooting</h2><div class="a-accordion">
 ${disclosure("Which package should I install?","The domain installs the latest stable release as hemogrid. If a proxy returns HTML, run npm install https://hemogrid.dev/latest.tgz instead.")}
 ${disclosure("How do I upgrade?","Run the Latest command again and review the lockfile. A new release changes the archive checksum, so npm ci can fail with an older lockfile. For CI, install the Pinned URL and commit the updated lockfile.")}
 ${disclosure("Why are panels overlapping?","Import hemogrid/gridstack.css once through your bundler. Keep each grid-stack-item directly inside the grid and place the chart inside grid-stack-item-content.")}

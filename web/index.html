@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en" data-anarki-ui="0.5.0-draft-f9eae53ab3912321">
+<html lang="en" data-anarki-ui="0.7.1">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hemogrid · Grid engine</title>
+<title>Hemogrid — A high-performance grid engine built with Blood</title>
+<meta name="theme-color" content="#0c0c0c">
 <meta name="description" content="Drag, resize and reorder widgets in a live grid. Explore performance benchmarks with up to five million widgets.">
 <link rel="canonical" href="https://hemogrid.dev/">
 <meta property="og:type" content="website">
@@ -10,18 +11,23 @@
 <meta property="og:site_name" content="Hemogrid">
 <meta property="og:title" content="Hemogrid — A high-performance grid engine built with Blood">
 <meta property="og:description" content="Drag, resize and reorder widgets in a live grid. Explore performance benchmarks with up to five million widgets.">
-<meta property="og:image" content="https://hemogrid.dev/hemogrid-share.png">
+<meta property="og:image" content="https://hemogrid.dev/hemogrid-grid-v2.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hemogrid — A high-performance grid engine built with Blood. Six red, white and black widgets form a grid beneath the wordmark.">
+<meta property="og:image:alt" content="Hemogrid’s tiled H and wordmark above six red, white and black widgets in a dashboard grid.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hemogrid — A high-performance grid engine built with Blood">
 <meta name="twitter:description" content="Drag, resize and reorder widgets in a live grid. Explore performance benchmarks with up to five million widgets.">
-<meta name="twitter:image" content="https://hemogrid.dev/hemogrid-share.png">
-<meta name="twitter:image:alt" content="Hemogrid — A high-performance grid engine built with Blood. Six red, white and black widgets form a grid beneath the wordmark.">
+<meta name="twitter:image" content="https://hemogrid.dev/hemogrid-grid-v2.png">
+<meta name="twitter:image:alt" content="Hemogrid’s tiled H and wordmark above six red, white and black widgets in a dashboard grid.">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/hemogrid-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/hemogrid-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/hemogrid.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/hemogrid-touch.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="image_src" href="https://hemogrid.dev/hemogrid-square.png">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="ui.css">
 <link rel="stylesheet" href="product.css">
@@ -52,9 +58,9 @@ try {
 <body class="a-page a-form-black hg">
 <header>
   <a href="/" aria-label="Hemogrid home">
-    <svg viewBox="0 0 129 116" aria-hidden="true">
-      <path d="M20 0H51V41H99V0H129V84L99 86V63H51V90L20 92Z M0 101L31 99V116H0Z M79 95L109 93V116H79Z" />
-    </svg>
+    <svg width="28" height="28" viewBox="0 0 16 16" aria-hidden="true">
+  <path fill="currentColor" d="M1 1h4v4H1z M11 1h4v4h-4z M1 6h4v4H1z M6 6h4v4H6z M11 6h4v4h-4z M1 11h4v4H1z M11 11h4v4h-4z"/>
+</svg>
   </a>
   <a class="gallery-link" href="docs.html">Docs</a>
   <a class="gallery-link" href="performance.html" aria-label="Performance lab"><span>Performance lab ↗</span><span>Lab ↗</span></a>
@@ -70,7 +76,7 @@ npm install https://hemogrid.dev
 Read https://hemogrid.dev/docs.html. Use Hemogrid for every chart panel in the app. Keep the existing chart renderer, data, tooltips and controls. Create one grid per dashboard and one widget per chart with a stable ID. Import hemogrid/gridstack.css once. Drag by the panel title so the plot stays interactive. Resize charts when their containers change size. Stack panels on narrow screens. Clean up observers and grids on unmount. Test dragging, resizing, reordering and chart interactions on desktop and mobile. Update the app’s dependency manifest and lockfile.</p><button class='a-button secondary' autofocus>Done</button></form></dialog>
 </header>
 <main class="wrap">
-<div id="loading" hidden><div role='status' class='a-notice'><svg aria-hidden='true' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8'><circle cx='12' cy='12' r='9'/><path d='M12 11v6M12 7v2'/></svg><span>Loading the grid engine…</span></div><button hidden type='button' class='a-button secondary'>Retry</button></div>
+<div id="loading" hidden><div role='status' class='a-notice'><svg aria-hidden='true' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8'><circle cx='12' cy='12' r='9'/><path d='M12 11v6M12 7v2'/></svg><span>Loading the grid engine…</span></div><button type='button' hidden class='a-button secondary'>Retry</button></div>
 <section class="hero">
 <h1 class="a-display" aria-label="Hemogrid">
   <span>HEMOGRID</span><span aria-hidden="true">HEMOGRID</span>

@@ -15,9 +15,11 @@ priv fn share_metadata(title: str, script: str) -> str {
     } else {
         "Try grids with up to five million widgets and compare frame timing, memory usage and browser benchmarks."
     }
-    let image = "https://hemogrid.dev/hemogrid-share.png"
-    let alt = "Hemogrid — A high-performance grid engine built with Blood. Six red, white and black widgets form a grid beneath the wordmark."
+    let image = "https://hemogrid.dev/hemogrid-grid-v2.png"
+    let alt = "Hemogrid’s tiled H and wordmark above six red, white and black widgets in a dashboard grid."
     """
+<title>${escape(headline)}</title>
+<meta name="theme-color" content="#0c0c0c">
 <meta name="description" content="${escape(description)}">
 <link rel="canonical" href="$url">
 <meta property="og:type" content="website">
@@ -38,7 +40,7 @@ priv fn share_metadata(title: str, script: str) -> str {
 """
 }
 
-// Anarki UI 0.5.0 draft. Only trusted application markup goes into body.
+// Anarki UI 0.7.1 draft. Only trusted application markup goes into body.
 priv fn page(title: str, script: str, body: str) -> str {
     let home = script == "product"
     let style = if home { "product" } else { "templates" }
@@ -47,13 +49,17 @@ priv fn page(title: str, script: str, body: str) -> str {
     let foot = if home { product_footer() } else { site_footer() }
     """
 <!doctype html>
-<html lang="en" data-anarki-ui="0.5.0-draft-f9eae53ab3912321">
+<html lang="en" data-anarki-ui="0.7.1">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hemogrid · ${escape(title)}</title>
 ${share_metadata(title, script)}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/hemogrid-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/hemogrid-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/hemogrid.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/hemogrid-touch.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="image_src" href="https://hemogrid.dev/hemogrid-square.png">
 <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="ui.css">
 <link rel="stylesheet" href="${style}.css">
@@ -84,7 +90,7 @@ try {
 <body class="a-page a-form-black $kind">
 $mast
 <main class="wrap">
-<div id="loading" hidden>${notice("Loading the grid engine…")}${button("Retry",.Secondary).replace("<button ", "<button hidden ")}</div>
+<div id="loading" hidden>${notice("Loading the grid engine…")}${button("Retry",.Secondary).replace("type='button'", "type='button' hidden")}</div>
 $body
 </main>
 $foot
@@ -105,7 +111,7 @@ ${chart_workspace()}
 }
 
 priv fn control(id: str, label: str, kind: Variant) -> str {
-    button(label, kind).replace("<button ", "<button id='$id' ")
+    button(label, kind).replace("type='button'", "type='button' id='${escape(id)}'")
 }
 
 priv fn editor_page() -> str {
@@ -139,7 +145,7 @@ priv fn lab_page() -> str {
 <div class="stack">
 <form class="actions" id="load-grid">
 <label class="a-field"><span class="a-select-label">Widget count</span><span class="a-select"><select name="amount" id="amount"><option value="1000">1,000</option><option value="10000">10,000</option><option value="50000">50,000</option><option selected value="100000">100,000</option><option value="250000">250,000</option><option value="500000">500,000</option><option value="1000000">1,000,000</option><option value="2000000">2,000,000</option><option value="3000000">3,000,000</option><option value="5000000">5,000,000</option></select></span></label>
-${select_pair("Widget layout","shape","Uniform","Mixed widths").replace("<select ", "<select id='shape' ")}
+${select_pair("Widget layout","shape","Uniform","Mixed widths").replace("name='shape'", "name='shape' id='shape'")}
 ${control("jump","Jump to end",.Secondary)}
 <button class="a-button primary" id="reload" type="submit">Reload grid</button>
 </form>
@@ -168,7 +174,7 @@ ${disclosure("How we measured motion","Playwright moved a real browser pointer i
 <div class="between"><h2 class="a-section">Recorded results</h2>
 ${segments("Benchmark suite", ["Browser","Stress","Solver","Gestures"])}</div>
 <form class="actions"><div id="size-field"></div>
-${select_pair("Statistic","metric","Median","p95").replace("<select ", "<select id='metric' ").replace("<option>Median","<option value='median'>Median")}</form>
+${select_pair("Statistic","metric","Median","p95").replace("name='metric'", "name='metric' id='metric'").replace("<option>Median","<option value='median'>Median")}</form>
 <small id="system"></small>
 <div class="table-scroll"><table class="matrix" aria-label="Recorded timings"><thead></thead><tbody></tbody></table></div>
 <p id="method"></p>

@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 # outside the public directory and include the raw browser benchmark download.
 mkdir -p .publish
 cp web/docs.html web/hemogrid-*.tgz web/index.html web/editor.html web/performance.html web/hemogrid.wasm \
-  web/favicon.ico web/favicon.svg web/hemogrid-share.png web/archivo.woff2 web/archivo-license.txt \
+  web/favicon.ico web/favicon.svg web/hemogrid.svg web/hemogrid-*.png web/manifest.json web/archivo.woff2 web/archivo-license.txt \
   web/*.css web/*.js benchmarks/live/matrix.json benchmarks/live/landing.json .publish/
 
 # Keep immutable release URLs and select the moving alias from the manifest.

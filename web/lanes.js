@@ -94,7 +94,7 @@ export class PackedLanes {
     if(active<0 || !this.solver.apply(input,{active}))return null;
     const changes=[];
     let rows=this.solver.rows, barrier=0;
-    for(let i=0;i<input.length;i++){
+    for(let i=0; i < input.length; i++){
       const n=original[i], r=input[i];
       if(r.w!==this.widths[r.x] || r.h!==1)barrier=Math.max(barrier,r.y+r.h);
       if(r.y!==n.y || n===node)changes.push([n,r]);
