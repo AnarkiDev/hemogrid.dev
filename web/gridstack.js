@@ -591,6 +591,9 @@ export class GridStack {
     if (!resize && this.opts.handle && !event.target.closest(this.opts.handle)) return;
 
     const controller = new AbortController(), {signal} = controller;
+    // Native selection starts on mouse-down, before the drag threshold.
+    // Cancel only selection on this widget so the press still focuses it.
+    el.addEventListener('selectstart',e=>e.preventDefault(),{signal});
     const nodes = this.engine.nodes, rows = this.getRow(), viewport=this.viewport;
     const box = this.el.getBoundingClientRect();
     const scale = box.width / this.el.offsetWidth, rtl = this.rtl;
@@ -668,9 +671,6 @@ export class GridStack {
         if(Math.hypot(dx,dy)<3)return;
         moving=true;
         this.emit(kind+'start',el);
-        // An inherited user-select change on body forces style updates on
-        // every mounted widget. Cancel native selection for this drag only.
-        document.addEventListener('selectstart',e=>e.preventDefault(),{signal});
         if(pauseLayout)this.el.classList.add('grid-gesture');
         el.gridGlide?.cancel();
         el.classList.add('grid-moving');
