@@ -26,7 +26,10 @@ await run(async({page,url})=>{
     const copy=install.locator('.ghost');
     await copy.press('Enter');
     const command=await page.evaluate(()=>window.copied);
-    assert.match(command,/^npm install https:\/\/hemogrid\.dev\/hemogrid-[\d.]+\.tgz$/);
+    assert.equal(command,'npm install https://hemogrid.dev');
+    await install.getByRole('button',{name:'Pinned'}).click();
+    await copy.click();
+    assert.match(await page.evaluate(()=>window.copied),/^npm install https:\/\/hemogrid\.dev\/hemogrid-[\d.]+\.tgz$/);
     await install.getByRole('button',{name:'Agent'}).press('Space');
     assert.equal(await copy.textContent(),'Copy');
     await copy.press('Enter');

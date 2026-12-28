@@ -15,7 +15,7 @@ priv fn snippets(id: str, labels: [str], samples: [str]) -> str {
 }
 
 priv fn install_command() -> str {
-    "npm install https://hemogrid.dev/hemogrid-0.1.0.tgz"
+    "npm install https://hemogrid.dev"
 }
 
 priv fn agent_prompt() -> str {
@@ -100,8 +100,8 @@ const stop = watchChart(document.querySelector('#sales-chart'), salesChart);
 <h1 class="a-display">Install Hemogrid<span>.</span></h1>
 <p>Make every chart panel draggable and resizable. Hemogrid manages the layout while your chart library draws the data.</p>
 <div class="endpoint"><b>npm</b> / Browser applications</div>
-${snippets("installation",["Command","Agent"],[install_command(),agent_prompt()])}
-<p>Run the command in the folder with your app’s package.json, or copy the Agent prompt into your coding assistant. The package includes the Blood engine compiled to WebAssembly. Use a bundler that supports CSS imports. No GitHub login or compiler is required.</p>
+${snippets("installation",["Latest","Pinned","Agent"],[install_command(),"npm install https://hemogrid.dev/hemogrid-0.1.0.tgz",agent_prompt()])}
+<p>Run Latest in the folder with your app’s package.json, or paste the Agent prompt into your coding assistant. Choose Pinned for reproducible CI builds. Hemogrid includes the compiled Blood engine. Use a bundler that supports CSS imports.</p>
 <div class="between"><h2 class="a-section">Try the grid</h2>${button("Reset",.Secondary)}</div>
 <p>Drag a title to move a chart. Pull the lower right corner to resize it. With a panel focused, use the arrow keys to move or Shift and an arrow key to resize.</p>
 <div class="grid-stack" id="sample-grid" aria-label="Sample charts"></div>
@@ -127,7 +127,8 @@ ${snippets("integration",["HTML","JS","Resize"],[markup,setup,resize])}
 <p>Disconnect chart observers and dispose of chart instances on unmount. Then destroy the grid while keeping the host element.</p>
 </div></section>
 <section class="chapter split" id="help"><h2 class="a-section">Troubleshooting</h2><div>
-${disclosure("Which package should I install?","Use the full HTTPS command above. It downloads the versioned package directly from hemogrid.dev. Commit your lockfile so other installs use the same release.")}
+${disclosure("Which package should I install?","The domain installs the latest stable release as hemogrid. If a proxy returns HTML, run npm install https://hemogrid.dev/latest.tgz instead.")}
+${disclosure("How do I upgrade?","Run the Latest command again and review the lockfile. A new release changes the archive checksum, so npm ci can fail with an older lockfile. For CI, install the Pinned URL and commit the updated lockfile.")}
 ${disclosure("Why are panels overlapping?","Import hemogrid/gridstack.css once through your bundler. Keep each grid-stack-item directly inside the grid and place the chart inside grid-stack-item-content.")}
 ${disclosure("My chart does not resize","Check that the chart host has a nonzero height and follows its panel. Observe that host instead of the window, then call your chart library’s resize method.")}
 ${disclosure("Can I use a server-rendered app?","Initialize the grid in a client-side mount hook after the chart containers exist. Keep one grid instance per dashboard and clean it up when the view unmounts.")}

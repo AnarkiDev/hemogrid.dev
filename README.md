@@ -5,10 +5,14 @@ A browser dashboard grid with a [Blood](https://github.com/anomalyco/blood) layo
 ## Install in another app
 
 ```sh
-npm install https://hemogrid.dev/hemogrid-0.1.0.tgz
+npm install https://hemogrid.dev
 ```
 
 Use **Agent instructions** in the [site header](https://hemogrid.dev/) to copy the install command and chart integration prompt together. [Open the developer guide](https://hemogrid.dev/docs.html) for chart panel markup, resize example and live grid. Import `{ GridStack }` from `hemogrid` and import `hemogrid/gridstack.css` once. The ES module bundles the Blood solver and needs no separate Wasm file or compiler. Hemogrid arranges your panels. Keep your current chart renderer, data and controls.
+
+Run the command again to upgrade to the latest stable release. If a proxy returns HTML, use `npm install https://hemogrid.dev/latest.tgz`.
+
+For reproducible CI builds, use `npm install https://hemogrid.dev/hemogrid-0.1.0.tgz` and commit the lockfile. Both latest URLs can change when a release ships, which can cause an integrity mismatch with an older lockfile during `npm ci`.
 
 ## Performance
 
@@ -80,7 +84,7 @@ For ES modules, use `import {GridStack, GridStackEngine} from './gridstack.js'` 
 
 ### Distribution
 
-Run `npm run package` to bundle the checked-in Wasm and browser code into a dependency-free npm tarball. The versioned archives in `web/` are served directly from hemogrid.dev. Keep old versions available for lockfiles. Before releasing changed code, bump the package version, update the version in the docs and installation instructions, regenerate the pages and commit the new archive. Run `npm run check-install` to install into a fresh browser project and exercise the guide’s snippets. Use `npm run check-install -- --live` after deployment.
+Run `npm run package` to bundle the checked-in Wasm and browser code into a dependency-free npm tarball. The versioned archives in `web/` are served directly from hemogrid.dev. Keep old versions available for lockfiles. The publish script checks the selected archive against the root package.json and copies it to /latest.tgz. Cloudflare redirects GET and HEAD requests to the apex root with an npm/ user agent or a pacote-req-type header of tarball to that alias with HTTP 302. Browsers and link previews still receive the homepage. Before releasing changed code, bump the package version, update the version in the docs and installation instructions, regenerate the pages and commit the new archive. Run `npm run check-install` to install into a fresh browser project and exercise the guide’s snippets. Use `npm run check-install -- --live` after deployment.
 
 ### Implementation
 

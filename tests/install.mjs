@@ -1,4 +1,5 @@
 import {execFile} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {mkdtemp,readFile,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -24,12 +25,37 @@ try{
   const response=await page.goto(origin+'/docs.html');
   assert.equal(response.status(),200);
   assert.ok((await response.body()).equals(await readFile('web/docs.html')));
-  const command=await page.locator('#installation pre').first().textContent();
-  assert.equal(command,'npm install https://hemogrid.dev'+archive);
+  const [command,pinned,prompt]=await page.locator('#installation pre').allTextContents();
+  assert.equal(command,'npm install https://hemogrid.dev');
+  assert.equal(pinned,command+archive);
+  assert.ok(prompt.split('\n').includes(command));
+  assert.equal(prompt,await page.locator('#agent-body').textContent());
+  for(const headers of [{'user-agent':'npm/11'},{'pacote-req-type':'tarball'}]){
+    for(const method of ['GET','HEAD']){
+      const response=await fetch(origin+'/?check=install',{headers,method,redirect:'manual'});
+      assert.equal(response.status,302);
+      assert.equal(new URL(response.headers.get('location'),origin).href,origin+'/latest.tgz');
+      await response.body?.cancel();
+    }
+  }
+  for(const agent of ['Mozilla/5.0','Twitterbot/1.0']){
+    const home=await fetch(origin,{headers:{'user-agent':agent},redirect:'error'});
+    assert.equal(home.status,200);
+    assert.ok((await home.text()).includes('og:image'));
+  }
+  const expected=await readFile('web'+archive);
+  for(const suffix of ['/latest.tgz',archive]){
+    const response=await fetch(origin+suffix,{headers:{'user-agent':'npm/11'},redirect:'error'});
+    assert.equal(response.status,200);
+    assert.ok(Buffer.from(await response.arrayBuffer()).equals(expected),suffix+' must match the stable release');
+  }
+  console.log('PASS npm and pacote routing, browser, preview and both archive URLs');
   const [markup,setup,resize]=await page.locator('#integration pre').allTextContents();
   await writeFile(join(cwd,'package.json'),'{"name":"hemogrid-test","private":true,"type":"module"}');
-  const source=origin+archive;
-  const {stdout}=await promisify(execFile)('npm',['install',source],{cwd,env:{...process.env,
+  const source=origin;
+  const config=join(cwd,'empty.npmrc');
+  await writeFile(config,'');
+  const {stdout}=await promisify(execFile)('npm',['install',source,'--ignore-scripts'],{cwd,env:{...process.env,npm_config_userconfig:config,
     npm_config_cache:join(cwd,'.npm'),npm_config_audit:'false',npm_config_fund:'false'}});
   console.log('npm install',source,stdout.trim());
   const lock=JSON.parse(await readFile(join(cwd,'package-lock.json'),'utf8'));
@@ -37,8 +63,15 @@ try{
   assert.equal(pkg.version,version);
   assert.equal(pkg.resolved,source);
   assert.equal(lock.packages[''].dependencies.hemogrid,source);
-  const remote=await fetch(source);
-  assert.ok(Buffer.from(await remote.arrayBuffer()).equals(await readFile('web'+archive)));
+  // Some npm versions omit integrity for redirects. Check installed bytes independently.
+  if(pkg.integrity) assert.equal(pkg.integrity,'sha512-'+createHash('sha512').update(expected).digest('base64'));
+  for(const file of ['index.js','gridstack.css']){
+    const {stdout}=await promisify(execFile)('tar',['-xOzf','web'+archive,'package/'+file],{encoding:'buffer'});
+    assert.ok(stdout.equals(await readFile(join(cwd,'node_modules/hemogrid',file))),file);
+  }
+  const installed=JSON.parse(await readFile(join(cwd,'node_modules/hemogrid/package.json'),'utf8'));
+  assert.equal(installed.name,name);
+  assert.equal(installed.version,version);
   assert.equal(Object.keys(lock.packages).length,2);
   // Bundle exactly the snippets the user can copy, with a tiny chart adapter.
   const adapter=`

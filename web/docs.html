@@ -60,7 +60,7 @@ try {
 </svg>
 <span class="agent-label">Agent instructions</span><span role="status"></span></button><dialog class='a-modal' id='agent' aria-labelledby='agent-title' aria-describedby='agent-body'><form method='dialog'><button class='a-button ghost a-dismiss' aria-label='Close'><svg width='18' height='18' viewBox='0 0 18 18' stroke='currentColor' stroke-width='1.6' aria-hidden='true'><path d='M4 4l10 10M14 4 4 14'/></svg></button><h2 id='agent-title'>Copy the selected instructions</h2><p id='agent-body'>Run this in the application package that renders the dashboard.
 
-npm install https://hemogrid.dev/hemogrid-0.1.0.tgz
+npm install https://hemogrid.dev
 
 Read https://hemogrid.dev/docs.html. Use Hemogrid for every chart panel in the app. Keep the existing chart renderer, data, tooltips and controls. Create one grid per dashboard and one widget per chart with a stable ID. Import hemogrid/gridstack.css once. Drag by the panel title so the plot stays interactive. Resize charts when their containers change size. Stack panels on narrow screens. Clean up observers and grids on unmount. Test dragging, resizing, reordering and chart interactions on desktop and mobile. Update the app’s dependency manifest and lockfile.</p><button class='a-button secondary' autofocus>Done</button></form></dialog></div>
 </header>
@@ -73,12 +73,12 @@ Read https://hemogrid.dev/docs.html. Use Hemogrid for every chart panel in the a
 <h1 class="a-display">Install Hemogrid<span>.</span></h1>
 <p>Make every chart panel draggable and resizable. Hemogrid manages the layout while your chart library draws the data.</p>
 <div class="endpoint"><b>npm</b> / Browser applications</div>
-<div class='codebox' id='installation'><div class='between'><div class='a-segments' role='group' aria-label='installation'><button type='button' aria-pressed='true'>Command</button><button type='button' aria-pressed='false'>Agent</button></div><button aria-live='polite' type='button' class='a-button ghost'>Copy</button></div><pre tabindex='0'>npm install https://hemogrid.dev/hemogrid-0.1.0.tgz</pre><pre tabindex='0' hidden>Run this in the application package that renders the dashboard.
+<div class='codebox' id='installation'><div class='between'><div class='a-segments' role='group' aria-label='installation'><button type='button' aria-pressed='true'>Latest</button><button type='button' aria-pressed='false'>Pinned</button><button type='button' aria-pressed='false'>Agent</button></div><button aria-live='polite' type='button' class='a-button ghost'>Copy</button></div><pre tabindex='0'>npm install https://hemogrid.dev</pre><pre tabindex='0' hidden>npm install https://hemogrid.dev/hemogrid-0.1.0.tgz</pre><pre tabindex='0' hidden>Run this in the application package that renders the dashboard.
 
-npm install https://hemogrid.dev/hemogrid-0.1.0.tgz
+npm install https://hemogrid.dev
 
 Read https://hemogrid.dev/docs.html. Use Hemogrid for every chart panel in the app. Keep the existing chart renderer, data, tooltips and controls. Create one grid per dashboard and one widget per chart with a stable ID. Import hemogrid/gridstack.css once. Drag by the panel title so the plot stays interactive. Resize charts when their containers change size. Stack panels on narrow screens. Clean up observers and grids on unmount. Test dragging, resizing, reordering and chart interactions on desktop and mobile. Update the app’s dependency manifest and lockfile.</pre></div>
-<p>Run the command in the folder with your app’s package.json, or copy the Agent prompt into your coding assistant. The package includes the Blood engine compiled to WebAssembly. Use a bundler that supports CSS imports. No GitHub login or compiler is required.</p>
+<p>Run Latest in the folder with your app’s package.json, or paste the Agent prompt into your coding assistant. Choose Pinned for reproducible CI builds. Hemogrid includes the compiled Blood engine. Use a bundler that supports CSS imports.</p>
 <div class="between"><h2 class="a-section">Try the grid</h2><button type='button' class='a-button secondary'>Reset</button></div>
 <p>Drag a title to move a chart. Pull the lower right corner to resize it. With a panel focused, use the arrow keys to move or Shift and an arrow key to resize.</p>
 <div class="grid-stack" id="sample-grid" aria-label="Sample charts"></div>
@@ -144,7 +144,8 @@ const stop = watchChart(document.querySelector(&#39;#sales-chart&#39;), salesCha
 <p>Disconnect chart observers and dispose of chart instances on unmount. Then destroy the grid while keeping the host element.</p>
 </div></section>
 <section class="chapter split" id="help"><h2 class="a-section">Troubleshooting</h2><div>
-<details class='a-details'><summary>Which package should I install?</summary><p>Use the full HTTPS command above. It downloads the versioned package directly from hemogrid.dev. Commit your lockfile so other installs use the same release.</p></details>
+<details class='a-details'><summary>Which package should I install?</summary><p>The domain installs the latest stable release as hemogrid. If a proxy returns HTML, run npm install https://hemogrid.dev/latest.tgz instead.</p></details>
+<details class='a-details'><summary>How do I upgrade?</summary><p>Run the Latest command again and review the lockfile. A new release changes the archive checksum, so npm ci can fail with an older lockfile. For CI, install the Pinned URL and commit the updated lockfile.</p></details>
 <details class='a-details'><summary>Why are panels overlapping?</summary><p>Import hemogrid/gridstack.css once through your bundler. Keep each grid-stack-item directly inside the grid and place the chart inside grid-stack-item-content.</p></details>
 <details class='a-details'><summary>My chart does not resize</summary><p>Check that the chart host has a nonzero height and follows its panel. Observe that host instead of the window, then call your chart library’s resize method.</p></details>
 <details class='a-details'><summary>Can I use a server-rendered app?</summary><p>Initialize the grid in a client-side mount hook after the chart containers exist. Keep one grid instance per dashboard and clean it up when the view unmounts.</p></details>
