@@ -13,9 +13,17 @@ const vendors = {
 const types = {'.js':'text/javascript','.wasm':'application/wasm','.css':'text/css','.html':'text/html','.woff2':'font/woff2','.txt':'text/plain','.json':'application/json',
   '.ico':'image/x-icon','.svg':'image/svg+xml','.png':'image/png','.tgz':'application/gzip'};
 export async function serve(port = 0) {
+  const {version} = JSON.parse(await readFile(new URL('package.json',root),'utf8'));
   const server = http.createServer(async (req,res) => {
     try {
       let {pathname} = new URL(req.url,'http://localhost');
+      // Mirror the production Cloudflare redirect for local npm installs.
+      if (pathname === '/' && ['GET','HEAD'].includes(req.method) &&
+          (req.headers['user-agent']?.startsWith('npm/') || req.headers['pacote-req-type']==='tarball')) {
+        res.writeHead(302,{Location:'/latest.tgz','Cache-Control':'no-store'});
+        return res.end();
+      }
+      if (pathname === '/latest.tgz') pathname = '/hemogrid-'+version+'.tgz';
       if (pathname === '/') pathname = '/index.html';
       if (!/^\/[\w.-]+$/.test(pathname) || !types[extname(pathname)]) throw Error();
       const path = ['/matrix.json','/landing.json'].includes(pathname) ? 'benchmarks/live'+pathname : vendors[pathname] ? 'node_modules/' + vendors[pathname] : 'web'+pathname;
