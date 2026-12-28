@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="forms.css">
 <script defer src="ui.js"></script>
+<script defer src="agent.js"></script>
 <link rel="modulepreload" href="docs.js">
 <script type="module">
 const loading = document.getElementById("loading");
@@ -52,7 +53,16 @@ try {
 <header class="wrap mast">
 <a class="wordmark" href="/"><svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true"><path fill="currentColor" d="M0 26 10 2h5L5 26zm8 0L18 2h5L13 26zm8 0L26 2h4L21 26z"/></svg>Hemogrid</a>
 <nav aria-label="Hemogrid"><a href="/#charts">Live grid</a><a href="/#benchmarks">Benchmarks</a><a href="performance.html">Performance lab</a><a href="docs.html">Docs</a></nav>
-<a class="a-button secondary" href="editor.html">Editor ↗</a>
+<div class="actions"><a class="a-button secondary" href="editor.html">Editor ↗</a>
+<button class='a-button secondary' type='button' id='copy-agent' data-dialog='agent' aria-label='Copy agent instructions' title='Copy agent instructions'><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" stroke="currentColor" stroke-width="1.6" fill="none">
+  <path d="M5 5V2h11v11h-3M2 5h11v11H2z"/>
+  <path d="M2 9l5 5 9-10"/>
+</svg>
+<span class="agent-label">Agent instructions</span><span role="status"></span></button><dialog class='a-modal' id='agent' aria-labelledby='agent-title' aria-describedby='agent-body'><form method='dialog'><button class='a-button ghost a-dismiss' aria-label='Close'><svg width='18' height='18' viewBox='0 0 18 18' stroke='currentColor' stroke-width='1.6' aria-hidden='true'><path d='M4 4l10 10M14 4 4 14'/></svg></button><h2 id='agent-title'>Copy the selected instructions</h2><p id='agent-body'>Run this in the application package that renders the dashboard.
+
+npm install https://hemogrid.dev/hemogrid-0.1.0.tgz
+
+Read https://hemogrid.dev/docs.html. Use Hemogrid for every chart panel in the app. Keep the existing chart renderer, data, tooltips and controls. Create one grid per dashboard and one widget per chart with a stable ID. Import hemogrid/gridstack.css once. Drag by the panel title so the plot stays interactive. Resize charts when their containers change size. Stack panels on narrow screens. Clean up observers and grids on unmount. Test dragging, resizing, reordering and chart interactions on desktop and mobile. Update the app’s dependency manifest and lockfile.</p><button class='a-button secondary' autofocus>Done</button></form></dialog></div>
 </header>
 <main class="wrap">
 <div id="loading" hidden><div role='status' class='a-notice'><svg aria-hidden='true' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8'><circle cx='12' cy='12' r='9'/><path d='M12 11v6M12 7v2'/></svg><span>Loading the grid engine…</span></div><button hidden type='button' class='a-button secondary'>Retry</button></div>

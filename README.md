@@ -1,6 +1,6 @@
 # Hemogrid
 
-A browser dashboard grid with a [Blood](https://github.com/anomalyco/blood) layout engine compiled to WebAssembly. [Try the grid](http://127.0.0.1:4719/) or [open the dashboard editor](http://127.0.0.1:4719/editor.html). The editor uses sample analytics data. You can drag, resize, lock, duplicate and delete widgets, add notes, switch layouts, undo changes and export JSON. Changes persist in local storage. The product demo is temporary and uses a separate grid.
+A browser dashboard grid with a [Blood](https://github.com/anomalyco/blood) layout engine compiled to WebAssembly. [Try the grid](https://hemogrid.dev/) or [open the dashboard editor](https://hemogrid.dev/editor.html). The editor uses sample analytics data. You can drag, resize, lock, duplicate and delete widgets, add notes, switch layouts, undo changes and export JSON. Changes persist in local storage. The product demo is temporary and uses a separate grid.
 
 ## Install in another app
 
@@ -8,7 +8,7 @@ A browser dashboard grid with a [Blood](https://github.com/anomalyco/blood) layo
 npm install https://hemogrid.dev/hemogrid-0.1.0.tgz
 ```
 
-[Open the developer guide](https://hemogrid.dev/docs.html) for the copyable agent prompt, chart panel markup, resize example and live grid. Import `{ GridStack }` from `hemogrid` and import `hemogrid/gridstack.css` once. The ES module bundles the Blood solver and needs no separate Wasm file or compiler. Hemogrid arranges your panels. Keep your current chart renderer, data and controls.
+Use **Agent instructions** in the [site header](https://hemogrid.dev/) to copy the install command and chart integration prompt together. [Open the developer guide](https://hemogrid.dev/docs.html) for chart panel markup, resize example and live grid. Import `{ GridStack }` from `hemogrid` and import `hemogrid/gridstack.css` once. The ES module bundles the Blood solver and needs no separate Wasm file or compiler. Hemogrid arranges your panels. Keep your current chart renderer, data and controls.
 
 ## Performance
 
@@ -34,7 +34,7 @@ With `animate: 'gesture'`, the grabbed widget follows pointer movement in pixels
 
 ## Run locally
 
-The public site at [hemogrid.dev](https://hemogrid.dev/) deploys from the private repository's main branch. After changing Blood code, run `npm run build` and commit the regenerated pages and `web/hemogrid.wasm` with the source. Render runs `sh scripts/publish.sh` and serves `.publish`.
+The public site at [hemogrid.dev](https://hemogrid.dev/) deploys from [the main branch](https://github.com/AnarkiDev/hemogrid.dev). After changing Blood code, run `npm run build` and commit the regenerated pages and `web/hemogrid.wasm` with the source. Render runs `sh scripts/publish.sh` and serves `.publish`.
 
 The package pins Blood 0.0.24. Use that [release](https://github.com/anomalyco/blood/releases/tag/v0.0.24) with its matching standard library, Clang 16+ with the wasm32 target, a WebAssembly linker, Node.js and npm. The build looks for `wasm-ld` and falls back to the linker in a local Rust toolchain. Set `BLOOD_WASM_LD` to choose another linker.
 

@@ -11,8 +11,9 @@ pub fn product_mark() -> str {
     </svg>
   </a>
   <a class="gallery-link" href="docs.html">Docs</a>
-  <a class="gallery-link" href="performance.html">Performance lab ↗</a>
+  <a class="gallery-link" href="performance.html" aria-label="Performance lab"><span>Performance lab ↗</span><span>Lab ↗</span></a>
   <a class="gallery-link" href="editor.html">Editor ↗</a>
+  ${agent_action()}
 </header>
 """
 }

@@ -61,6 +61,7 @@ ${share_metadata(title, script)}
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="forms.css">
 <script defer src="ui.js"></script>
+<script defer src="agent.js"></script>
 <link rel="modulepreload" href="${script}.js">
 <script type="module">
 const loading = document.getElementById("loading");

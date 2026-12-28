@@ -95,7 +95,8 @@
   .analytics .actions:has(#add) .a-button {padding-inline:var(--space-2)}
 }
 :is(#stage,#scroll) .grid-stack-item:not([gs-no-move]) > .grid-stack-item-content {touch-action:pan-y}
-.hg header {gap:var(--space-5)}
+.hg header {gap:var(--space-5);container:product-header / inline-size}
+.hg header .gallery-link span:last-child {display:none}
 .hg header .gallery-link + .gallery-link {margin-left:0}
 @media(min-width:950px) and (min-aspect-ratio:8/5) {
   #plot strong {font:var(--type-section)}
@@ -109,3 +110,29 @@
 .hg #loading {padding-inline:var(--layout-product-gutter)}
 #loading button {margin-top:var(--space-3)}
 #loading button[hidden] {display:none}
+
+/* Keep the header width stable while the copy confirmation is visible. */
+#copy-agent {position:relative;white-space:nowrap;flex-shrink:0}
+#copy-agent svg {width:18px;height:18px;fill:none}
+#copy-agent [role=status] {position:absolute;margin-left:var(--space-6)}
+#copy-agent:has([role=status]:empty) path:last-child,
+#copy-agent:has([role=status]:not(:empty)) path:first-child {display:none}
+#copy-agent:has([role=status]:not(:empty)) .agent-label {visibility:hidden}
+@media(max-width:980px) {
+  .mast #copy-agent {width:44px;padding:0}
+  .mast .agent-label {display:none}
+  .mast #copy-agent [role=status] {clip-path:inset(50%);margin:0}
+  .mast nav {gap:var(--space-3)}
+}
+@media(max-width:740px) {
+  .hg header {gap:var(--space-2)}
+}
+@container product-header (max-width:530px) {
+  .hg #copy-agent {width:44px;padding:0}
+  .hg .agent-label {display:none}
+  .hg #copy-agent [role=status] {clip-path:inset(50%);margin:0}
+}
+@container product-header (max-width:360px) {
+  .hg header .gallery-link span:first-child {display:none}
+  .hg header .gallery-link span:last-child {display:inline}
+}
