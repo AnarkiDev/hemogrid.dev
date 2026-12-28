@@ -3,13 +3,15 @@ namespace anarkiui;
 // Link crawlers read the initial response without running the grid.
 priv fn share_metadata(title: str, script: str) -> str {
     let home = script == "product"
-    let path = if home { "" } else if script == "demo" { "editor.html" } else { "performance.html" }
+    let path = if home { "" } else if script == "demo" { "editor.html" } else if script == "docs" { "docs.html" } else { "performance.html" }
     let url = "https://hemogrid.dev/$path"
     let headline = if home { "Hemogrid — A high-performance grid engine built with Blood" } else { "Hemogrid — $title" }
     let description = if home {
         "Drag, resize and reorder widgets in a live grid. Explore performance benchmarks with up to five million widgets."
     } else if script == "demo" {
         "Build a dashboard with Hemogrid. Move, resize and lock widgets, then export your layout as JSON."
+    } else if script == "docs" {
+        "Install Hemogrid, connect your existing charts and build a responsive dashboard with draggable, resizable panels."
     } else {
         "Try grids with up to five million widgets and compare frame timing, memory usage and browser benchmarks."
     }
@@ -176,6 +178,7 @@ ${select_pair("Statistic","metric","Median","p95").replace("<select ", "<select 
 pub fn main() fails { std.sys.IoError } {
     provide { std.sys.Host } {
         std.sys.write_text("../web/index.html", home_page())?
+        std.sys.write_text("../web/docs.html", page("Developer guide","docs",docs_body()))?
         std.sys.write_text("../web/editor.html", editor_page())?
         std.sys.write_text("../web/performance.html", lab_page())?
     }

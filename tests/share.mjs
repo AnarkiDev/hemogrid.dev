@@ -67,7 +67,7 @@ try{
     assert.equal(png.readUInt32BE(0),0x89504e47);
     assert.equal(png.readUInt32BE(16),1200);
     assert.equal(png.readUInt32BE(20),630);
-    for(const path of ['/','/editor.html','/performance.html']){
+    for(const path of ['/','/editor.html','/performance.html','/docs.html']){
       const html=await check(path,'text/html',agent);
       const head=html.subarray(0,4096).toString().split(/<script|<body|<\/head>/)[0];
       const tags=new Map();
@@ -90,6 +90,6 @@ try{
         assert.equal(tags.get('og:'+key),tags.get('twitter:'+key));
       }
     }
-    console.log('PASS',agent,'homepage, editor, performance lab and 1200 × 630 PNG');
+    console.log('PASS',agent,'homepage, editor, performance lab, docs and 1200 × 630 PNG');
   }
 }finally{await browser?.close();server?.close();}

@@ -12,13 +12,13 @@ ${site_nav()}
 
 pub fn site_footer() -> str {
     """
-<footer class="wrap base"><span>Hemogrid &nbsp; / &nbsp; Blood + WebAssembly</span><a href="/">Overview</a><a href="/#benchmarks">Benchmarks</a><a href="performance.html">Performance lab</a><a href="editor.html">Editor ↗</a></footer>
+<footer class="wrap base"><span>Hemogrid &nbsp; / &nbsp; Blood + WebAssembly</span><a href="/">Overview</a><a href="/#benchmarks">Benchmarks</a><a href="performance.html">Performance lab</a><a href="docs.html">Docs</a><a href="editor.html">Editor ↗</a></footer>
 """
 }
 
 pub fn site_nav() -> str {
     """
-<nav aria-label="Hemogrid"><a href="/#charts">Live grid</a><a href="/#benchmarks">Benchmarks</a><a href="performance.html">Performance lab</a></nav>
+<nav aria-label="Hemogrid"><a href="/#charts">Live grid</a><a href="/#benchmarks">Benchmarks</a><a href="performance.html">Performance lab</a><a href="docs.html">Docs</a></nav>
 """
 }
 

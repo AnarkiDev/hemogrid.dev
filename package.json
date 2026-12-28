@@ -37,7 +37,10 @@
     "retained": "node tests/retained.mjs",
     "header": "node tests/header.mjs",
     "share": "npm run site && node scripts/share.mjs",
-    "check-share": "node tests/share.mjs"
+    "check-share": "node tests/share.mjs",
+    "package": "node scripts/bundle.mjs && node scripts/pack.mjs",
+    "check-install": "node tests/install.mjs",
+    "docs": "node tests/docs.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",

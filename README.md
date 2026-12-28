@@ -2,6 +2,14 @@
 
 A browser dashboard grid with a [Blood](https://github.com/anomalyco/blood) layout engine compiled to WebAssembly. [Try the grid](http://127.0.0.1:4719/) or [open the dashboard editor](http://127.0.0.1:4719/editor.html). The editor uses sample analytics data. You can drag, resize, lock, duplicate and delete widgets, add notes, switch layouts, undo changes and export JSON. Changes persist in local storage. The product demo is temporary and uses a separate grid.
 
+## Install in another app
+
+```sh
+npm install https://hemogrid.dev/hemogrid-0.1.0.tgz
+```
+
+[Open the developer guide](https://hemogrid.dev/docs.html) for the copyable agent prompt, chart panel markup, resize example and live grid. Import `{ GridStack }` from `hemogrid` and import `hemogrid/gridstack.css` once. The ES module bundles the Blood solver and needs no separate Wasm file or compiler. Hemogrid arranges your panels. Keep your current chart renderer, data and controls.
+
 ## Performance
 
 [Open the live grid and benchmark explorer](https://hemogrid.dev/performance.html) or read the [production motion and memory report](benchmarks/live/REPORT.md) and [full browser study](benchmarks/live/STUDY.md). Choose 1,000 to 5,000,000 widgets, change widths, jump between ends and drag or resize. The live counters measure load, callback FPS and frame gaps locally. The tables show recorded runs. The [earlier study](benchmarks/STUDY.md) covers the original solver and GridStack comparisons.
@@ -40,7 +48,7 @@ Open [the playground](http://127.0.0.1:4719). To change ports, use `PORT=4720 np
 
 ## Interface
 
-The [Blood page sources](site/main.blood) use Anarki UI 0.5.0 draft revision `f9eae53ab3912321`. Run `npm run site` after editing them. The generated files are `web/index.html`, `web/performance.html` and `web/editor.html`. The workspace reference kit is separate in `.reference/anarki-ui/`. The build works without it.
+The [Blood page sources](site/main.blood) use Anarki UI 0.5.0 draft revision `f9eae53ab3912321`. Run `npm run site` after editing them. The generated files are `web/index.html`, `web/docs.html`, `web/performance.html` and `web/editor.html`. The workspace reference kit is separate in `.reference/anarki-ui/`. The build works without it.
 
 The product page follows the Hemograph template. Grid demos replace financial charts and the signal section reads the recorded browser results. The lab and editor use Dashboard and Settings patterns. Anarki's browser styles, behavior, Archivo font and [license](web/archivo-license.txt) are copied unchanged. Hemogrid owns widget placement, gestures, keyboard controls and responsive layout. Native multiline notes use the shared field tokens. The Dashboard utilization bars show the traffic shares.
 
@@ -69,6 +77,10 @@ Run `npm run design` for responsive and accessibility checks and [screenshots](v
 ```
 
 For ES modules, use `import {GridStack, GridStackEngine} from './gridstack.js'` with `web/gridstack.css`, `web/engine.js`, `web/wasm.js`, `web/viewport.js` and `web/hemogrid.wasm` served alongside the module. Serve the binary with the `application/wasm` MIME type. Default widget content is plain text. Supply `renderCB(element, node)` for custom DOM content. The demo uses widget type names in `content`, so its exported JSON needs the renderer in `web/widgets.js` to recreate the charts.
+
+### Distribution
+
+Run `npm run package` to bundle the checked-in Wasm and browser code into a dependency-free npm tarball. The versioned archives in `web/` are served directly from hemogrid.dev. Keep old versions available for lockfiles. Before releasing changed code, bump the package version, update the version in the docs and installation instructions, regenerate the pages and commit the new archive. Run `npm run check-install` to install into a fresh browser project and exercise the guide’s snippets. Use `npm run check-install -- --live` after deployment.
 
 ### Implementation
 

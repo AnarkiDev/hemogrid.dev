@@ -11,7 +11,7 @@ const vendors = {
   '/baseline.css':'gridstack/dist/gridstack.min.css'
 };
 const types = {'.js':'text/javascript','.wasm':'application/wasm','.css':'text/css','.html':'text/html','.woff2':'font/woff2','.txt':'text/plain','.json':'application/json',
-  '.ico':'image/x-icon','.svg':'image/svg+xml','.png':'image/png'};
+  '.ico':'image/x-icon','.svg':'image/svg+xml','.png':'image/png','.tgz':'application/gzip'};
 export async function serve(port = 0) {
   const server = http.createServer(async (req,res) => {
     try {

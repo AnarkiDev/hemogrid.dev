@@ -35,7 +35,7 @@ function graph(series, color, previous) {
     <path d="${d}" fill="none" stroke-linecap="round" stroke="${color}" stroke-width="${previous?2.8:2.2}" vector-effect="non-scaling-stroke"/>
   </svg>`;
 }
-function metric(type) {
+export function metric(type) {
   const [value,delta,color,data] = metrics[type];
   return `<div class="between"><strong>${value}</strong><small>${type==='orders'?'−':'+'}${delta} vs last month</small></div>${graph(data,color)}`;
 }

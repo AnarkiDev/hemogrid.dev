@@ -1,14 +1,12 @@
 import {build} from 'esbuild';
-import {copyFile, readFile} from 'node:fs/promises';
+import {copyFile,readFile} from 'node:fs/promises';
 
-// A classic script for existing GridStack pages that call init synchronously.
-// The ESM version streams the separate Wasm file instead.
-const binary = await readFile('web/hemogrid.wasm','base64');
-await build({
+// Embed the compiled solver so both distributable builds work without a
+// separate Wasm URL, loader or top-level await in the consuming application.
+const binary=await readFile('web/hemogrid.wasm','base64');
+const options={
   entryPoints:['web/gridstack.js'],
-  bundle:true, minify:true, format:'iife', globalName:'Hemogrid',
-  outfile:'dist/gridstack-all.js',
-  footer:{js:'window.GridStack = Hemogrid.GridStack;'},
+  bundle:true, minify:true,
   plugins:[{
     name:'inline-blood',
     setup(build) {
@@ -18,5 +16,8 @@ await build({
       }));
     }
   }]
-});
+};
+await build({...options,format:'iife',globalName:'Hemogrid',outfile:'dist/gridstack-all.js',
+  footer:{js:'window.GridStack = Hemogrid.GridStack;'}});
+await build({...options,format:'esm',outfile:'dist/index.js'});
 await copyFile('web/gridstack.css','dist/gridstack.css');

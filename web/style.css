@@ -52,6 +52,8 @@
 .actions .a-field, #size-field {width:min(100%,14em)}
 #size-field .a-field {width:100%}
 .table-scroll, .codebox, .codebox pre {overflow:auto}
+/* Keep the manual template’s code wrapping in the split chapter, too. */
+#integration pre {margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .matrix {font-variant-numeric:tabular-nums}
 .matrix :is(td,th):not(:first-child) {text-align:right}
 .matrix td:not(:first-child) {white-space:nowrap}

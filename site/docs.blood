@@ -1,0 +1,116 @@
+namespace anarkiui;
+
+// The Anarki developer guide pairs a chapter index with copyable snippets.
+priv fn snippets(id: str, labels: [str], samples: [str]) -> str {
+    let html = "<div class='codebox' id='$id'><div class='between'>"
+    html.push(segments(id,labels))
+    html.push(button("Copy",.Ghost).replace("<button ","<button aria-live='polite' "))
+    html.push("</div>")
+    for i in 0..samples.len() {
+        let hidden = if i == 0 { "" } else { " hidden" }
+        html.push("<pre tabindex='0'$hidden>${escape(samples[i])}</pre>")
+    }
+    html.push("</div>")
+    html
+}
+
+pub fn docs_body() -> str {
+    let install = "npm install https://hemogrid.dev/hemogrid-0.1.0.tgz"
+    let prompt = """
+Run this in the application package that renders the dashboard.
+
+$install
+
+Read https://hemogrid.dev/docs.html. Use Hemogrid for every chart panel in the app. Keep the existing chart renderer, data, tooltips and controls. Create one grid per dashboard and one widget per chart with a stable ID. Import hemogrid/gridstack.css once. Drag by the panel title so the plot stays interactive. Resize charts when their containers change size. Stack panels on narrow screens. Clean up observers and grids on unmount. Test dragging, resizing, reordering and chart interactions on desktop and mobile. Update the app’s dependency manifest and lockfile.
+"""
+    let markup = """
+<style>
+  #dashboard .grid-stack-item-content {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+</style>
+<div id="dashboard" class="grid-stack">
+  <div class="grid-stack-item" gs-id="sales"
+       gs-x="0" gs-y="0" gs-w="6" gs-h="4">
+    <div class="grid-stack-item-content">
+      <h3>Sales</h3>
+      <div id="sales-chart"></div>
+    </div>
+  </div>
+  <div class="grid-stack-item" gs-id="orders"
+       gs-x="6" gs-y="0" gs-w="6" gs-h="4">
+    <div class="grid-stack-item-content">
+      <h3>Orders</h3>
+      <div id="orders-chart"></div>
+    </div>
+  </div>
+</div>
+"""
+    let setup = """
+import { GridStack } from 'hemogrid';
+import 'hemogrid/gridstack.css';
+
+const grid = GridStack.init({
+  column: 12,
+  cellHeight: 80,
+  handle: 'h3',
+  animate: 'gesture',
+  columnOpts: { breakpoints: [{ w: 640, c: 1 }] }
+}, '#dashboard');
+"""
+    let resize = """
+// Use this with chart instances that expose resize().
+function watchChart(host, chart) {
+  const observer = new ResizeObserver(() => chart.resize());
+  observer.observe(host);
+  return () => observer.disconnect();
+}
+
+// salesChart is your existing chart instance.
+const stop = watchChart(document.querySelector('#sales-chart'), salesChart);
+// Call stop() before removing this chart.
+"""
+    """
+<div class="manual">
+<div class="toc stack"><b>Hemogrid docs</b><a href="#install">Install</a><a href="#charts">Charts</a><a href="#layout">Layout</a><a href="#help">Troubleshooting</a></div>
+<div class="stack" id="install">
+<div class="kicker">Developer guide / v0.1.0</div>
+<h1 class="a-display">Install Hemogrid<span>.</span></h1>
+<p>Make every chart panel draggable and resizable. Hemogrid manages the layout while your chart library draws the data.</p>
+<div class="endpoint"><b>npm</b> / Browser applications</div>
+${snippets("installation",["Command","Agent"],[install,prompt])}
+<p>Run the command in the folder with your app’s package.json, or copy the Agent prompt into your coding assistant. The package includes the Blood engine compiled to WebAssembly. Use a bundler that supports CSS imports. No GitHub login or compiler is required.</p>
+<div class="between"><h2 class="a-section">Try the grid</h2>${button("Reset",.Secondary)}</div>
+<p>Drag a title to move a chart. Pull the lower right corner to resize it. With a panel focused, use the arrow keys to move or Shift and an arrow key to resize.</p>
+<div class="grid-stack" id="sample-grid" aria-label="Sample charts"></div>
+</div>
+</div>
+<section class="chapter split" id="charts">
+<h2 class="a-section">Connect your charts</h2>
+<div class="stack">
+<p>Wrap each chart in a grid item and give it a stable ID. These two panels each span six of twelve columns. Add the HTML first, then run the JavaScript once the dashboard exists in the browser.</p>
+${snippets("integration",["HTML","JS","Resize"],[markup,setup,resize])}
+<p>Mount your charts inside sales-chart and orders-chart. The included CSS gives each chart the space below its title. For more panels, repeat the item with a new ID and position.</p>
+<p>Drag by the title to leave the plot available for zoom and pan. If your charts need an explicit resize call, use the Resize example for each host and adapt it to your renderer.</p>
+</div>
+</section>
+<section class="chapter split" id="layout">
+<h2 class="a-section">Manage the layout</h2>
+<div class="stack">
+<div class="lineitem"><code>grid.save(false)</code>Save</div>
+<p>Store this array of widget positions and sizes per dashboard. Keep chart data in your application.</p>
+<div class="lineitem"><code>grid.load(layout, false)</code>Restore</div>
+<p>Restore a saved layout after mounting the same widget IDs. Passing false keeps your existing chart elements in place.</p>
+<div class="lineitem"><code>grid.destroy(false)</code>Clean up</div>
+<p>Disconnect chart observers and dispose of chart instances on unmount. Then destroy the grid while keeping the host element.</p>
+</div></section>
+<section class="chapter split" id="help"><h2 class="a-section">Troubleshooting</h2><div>
+${disclosure("Which package should I install?","Use the full HTTPS command above. It downloads the versioned package directly from hemogrid.dev. Commit your lockfile so other installs use the same release.")}
+${disclosure("Why are panels overlapping?","Import hemogrid/gridstack.css once through your bundler. Keep each grid-stack-item directly inside the grid and place the chart inside grid-stack-item-content.")}
+${disclosure("My chart does not resize","Check that the chart host has a nonzero height and follows its panel. Observe that host instead of the window, then call your chart library’s resize method.")}
+${disclosure("Can I use a server-rendered app?","Initialize the grid in a client-side mount hook after the chart containers exist. Keep one grid instance per dashboard and clean it up when the view unmounts.")}
+</div></section>
+"""
+}
