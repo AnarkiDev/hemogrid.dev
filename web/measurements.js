@@ -11,96 +11,96 @@ export const measurements = {
       "size": 10,
       "operation": "Load",
       "current": {
-        "median": 0.0950003,
-        "p95": 0.2449999
+        "median": 0.085,
+        "p95": 0.1749997
       },
       "baseline": {
-        "median": 0.2150002,
-        "p95": 0.46
+        "median": 0.1700001,
+        "p95": 0.3150001
       },
       "initial": {
-        "median": 0.1300001,
-        "p95": 0.3250003
+        "median": 0.0950003,
+        "p95": 0.2049999
       }
     },
     {
       "size": 10,
       "operation": "Move",
       "current": {
-        "median": 0.0083334,
-        "p95": 0.0194445
+        "median": 0.0072222,
+        "p95": 0.0111111
       },
       "baseline": {
-        "median": 0.0238889,
-        "p95": 0.0555556
+        "median": 0.0216667,
+        "p95": 0.0305555
       },
       "initial": {
-        "median": 0.0216667,
-        "p95": 0.0277778
+        "median": 0.0194444,
+        "p95": 0.0238889
       }
     },
     {
       "size": 10,
       "operation": "Resize",
       "current": {
-        "median": 0.0094444,
-        "p95": 0.0144445
+        "median": 0.0088889,
+        "p95": 0.0111111
       },
       "baseline": {
-        "median": 0.0238889,
-        "p95": 0.0394444
+        "median": 0.0227778,
+        "p95": 0.025
       },
       "initial": {
-        "median": 0.0227778,
-        "p95": 0.0572223
+        "median": 0.0211111,
+        "p95": 0.0288889
       }
     },
     {
       "size": 10,
       "operation": "Add at position",
       "current": {
-        "median": 0.0250001,
-        "p95": 0.0499997
+        "median": 0.02,
+        "p95": 0.0300002
       },
       "baseline": {
-        "median": 0.0450001,
-        "p95": 0.1949997
+        "median": 0.0349998,
+        "p95": 0.0500002
       },
       "initial": {
-        "median": 0.04,
-        "p95": 0.105
+        "median": 0.0300002,
+        "p95": 0.0450001
       }
     },
     {
       "size": 10,
       "operation": "Remove one",
       "current": {
-        "median": 0.0100002,
-        "p95": 0.0299997
+        "median": 0.0099998,
+        "p95": 0.0149999
       },
       "baseline": {
         "median": 0.0249996,
-        "p95": 0.0599999
+        "p95": 0.04
       },
       "initial": {
-        "median": 0.0250001,
-        "p95": 0.04
+        "median": 0.02,
+        "p95": 0.0300002
       }
     },
     {
       "size": 10,
       "operation": "Auto-place",
       "current": {
-        "median": 0.02,
-        "p95": 0.0349998
+        "median": 0.0149999,
+        "p95": 0.0250001
       },
       "baseline": {
-        "median": 0.04,
-        "p95": 0.0949998
+        "median": 0.0349998,
+        "p95": 0.0450001
       },
       "initial": {
-        "median": 0.0349998,
-        "p95": 0.105
+        "median": 0.0300002,
+        "p95": 0.0350003
       }
     },
     {
@@ -108,63 +108,63 @@ export const measurements = {
       "operation": "Area queries ×256",
       "current": {
         "median": 0.0099998,
-        "p95": 0.0300002
+        "p95": 0.02
       },
       "baseline": {
         "median": 0.0599999,
-        "p95": 0.1149998
+        "p95": 0.0700002
       },
       "initial": {
-        "median": 0.0900002,
-        "p95": 0.1849999
+        "median": 0.085,
+        "p95": 0.0949998
       }
     },
     {
       "size": 10,
       "operation": "Batch add 32",
       "current": {
-        "median": 0.2399998,
-        "p95": 0.4200001
+        "median": 0.2149997,
+        "p95": 0.2449999
       },
       "baseline": {
-        "median": 0.6049995,
-        "p95": 1.0999999
+        "median": 0.5450001,
+        "p95": 0.8500004
       },
       "initial": {
-        "median": 0.3049998,
-        "p95": 0.5250001
+        "median": 0.2650003,
+        "p95": 0.3000002
       }
     },
     {
       "size": 10,
       "operation": "Batch remove 32",
       "current": {
-        "median": 0.0500002,
-        "p95": 0.125
+        "median": 0.0450001,
+        "p95": 0.0599999
       },
       "baseline": {
-        "median": 0.1150002,
-        "p95": 0.4549999
+        "median": 0.0950003,
+        "p95": 0.2749996
       },
       "initial": {
-        "median": 0.0749998,
-        "p95": 0.1799998
+        "median": 0.0650001,
+        "p95": 0.0900002
       }
     },
     {
       "size": 10,
       "operation": "Reverse by ID",
       "current": {
-        "median": 0.0299997,
-        "p95": 0.0650001
+        "median": 0.0250001,
+        "p95": 0.04
       },
       "baseline": {
-        "median": 0.1749997,
-        "p95": 0.3400002
+        "median": 0.1500001,
+        "p95": 0.1900001
       },
       "initial": {
-        "median": 0.04,
-        "p95": 0.0799999
+        "median": 0.0349998,
+        "p95": 0.0450001
       }
     },
     {
@@ -172,15 +172,15 @@ export const measurements = {
       "operation": "Compact",
       "current": {
         "median": 0.0050001,
-        "p95": 0.0150003
+        "p95": 0.0100002
       },
       "baseline": {
-        "median": 0.0150003,
-        "p95": 0.0300002
+        "median": 0.0149999,
+        "p95": 0.0249996
       },
       "initial": {
-        "median": 0.02,
-        "p95": 0.0300002
+        "median": 0.0149999,
+        "p95": 0.02
       }
     },
     {
@@ -188,47 +188,47 @@ export const measurements = {
       "operation": "List reflow",
       "current": {
         "median": 0.0050001,
-        "p95": 0.0149999
+        "p95": 0.0100002
       },
       "baseline": {
         "median": 0.0100002,
-        "p95": 0.0250001
+        "p95": 0.0150003
       },
       "initial": {
         "median": 0.0149999,
-        "p95": 0.0349998
+        "p95": 0.02
       }
     },
     {
       "size": 10,
       "operation": "Cell height",
       "current": {
-        "median": 0.0300002,
-        "p95": 0.05
+        "median": 0.0274999,
+        "p95": 0.0350001
       },
       "baseline": {
-        "median": 0.0574999,
-        "p95": 0.0900002
+        "median": 0.05,
+        "p95": 0.0550001
       },
       "initial": {
-        "median": 0.0374999,
-        "p95": 0.0599999
+        "median": 0.0349998,
+        "p95": 0.0375001
       }
     },
     {
       "size": 10,
       "operation": "Narrow to 6",
       "current": {
-        "median": 0.0450001,
-        "p95": 0.0650001
+        "median": 0.04,
+        "p95": 0.0550003
       },
       "baseline": {
-        "median": 0.1799998,
-        "p95": 0.4200001
+        "median": 0.1599998,
+        "p95": 0.1850004
       },
       "initial": {
-        "median": 0.0550003,
-        "p95": 0.1150002
+        "median": 0.0500002,
+        "p95": 0.085
       }
     },
     {
@@ -236,14 +236,14 @@ export const measurements = {
       "operation": "Restore to 12",
       "current": {
         "median": 0.04,
-        "p95": 0.0549998
+        "p95": 0.0499997
       },
       "baseline": {
-        "median": 0.1199999,
-        "p95": 0.1700001
+        "median": 0.1100001,
+        "p95": 0.125
       },
       "initial": {
-        "median": 0.0549998,
+        "median": 0.0500002,
         "p95": 0.0700002
       }
     },
@@ -251,208 +251,208 @@ export const measurements = {
       "size": 10,
       "operation": "Serialize",
       "current": {
-        "median": 0.0019,
-        "p95": 0.0044
+        "median": 0.0017,
+        "p95": 0.0021
       },
       "baseline": {
-        "median": 0.0116,
-        "p95": 0.0168
+        "median": 0.0106,
+        "p95": 0.0153
       },
       "initial": {
-        "median": 0.002,
-        "p95": 0.0052
+        "median": 0.0018,
+        "p95": 0.0046
       }
     },
     {
       "size": 10,
       "operation": "Remove all",
       "current": {
-        "median": 0.02,
-        "p95": 0.0749998
+        "median": 0.0150003,
+        "p95": 0.0250001
       },
       "baseline": {
-        "median": 0.0500002,
-        "p95": 0.1899996
+        "median": 0.0349998,
+        "p95": 0.0650001
       },
       "initial": {
-        "median": 0.0249996,
-        "p95": 0.0549998
+        "median": 0.02,
+        "p95": 0.0350003
       }
     },
     {
       "size": 50,
       "operation": "Load",
       "current": {
-        "median": 0.395,
-        "p95": 0.6100001
+        "median": 0.375,
+        "p95": 0.5500002
       },
       "baseline": {
-        "median": 0.875,
-        "p95": 1.2350001
+        "median": 0.7950001,
+        "p95": 1.125
       },
       "initial": {
-        "median": 0.4650002,
-        "p95": 0.6749997
+        "median": 0.4299998,
+        "p95": 0.6699996
       }
     },
     {
       "size": 50,
       "operation": "Move",
       "current": {
-        "median": 0.0166667,
-        "p95": 0.0238889
+        "median": 0.0161111,
+        "p95": 0.0211111
       },
       "baseline": {
-        "median": 0.2338889,
-        "p95": 0.3327778
+        "median": 0.2222222,
+        "p95": 0.3044444
       },
       "initial": {
-        "median": 0.0794445,
-        "p95": 0.115
+        "median": 0.0766667,
+        "p95": 0.0933334
       }
     },
     {
       "size": 50,
       "operation": "Resize",
       "current": {
-        "median": 0.0172222,
-        "p95": 0.02
+        "median": 0.0166667,
+        "p95": 0.0188888
       },
       "baseline": {
-        "median": 0.06,
-        "p95": 0.0716667
+        "median": 0.0561111,
+        "p95": 0.0733333
       },
       "initial": {
-        "median": 0.0805555,
-        "p95": 0.1383333
+        "median": 0.0777778,
+        "p95": 0.1088889
       }
     },
     {
       "size": 50,
       "operation": "Add at position",
       "current": {
-        "median": 0.0349998,
-        "p95": 0.0599999
+        "median": 0.0300002,
+        "p95": 0.0450001
       },
       "baseline": {
-        "median": 0.29,
-        "p95": 0.4250002
+        "median": 0.2550001,
+        "p95": 0.3849998
       },
       "initial": {
-        "median": 0.1300001,
-        "p95": 0.1850004
+        "median": 0.0999999,
+        "p95": 0.145
       }
     },
     {
       "size": 50,
       "operation": "Remove one",
       "current": {
-        "median": 0.0200005,
-        "p95": 0.0350003
+        "median": 0.02,
+        "p95": 0.0250001
       },
       "baseline": {
-        "median": 0.0550003,
-        "p95": 0.0750003
+        "median": 0.0599999,
+        "p95": 0.1150002
       },
       "initial": {
-        "median": 0.0900002,
-        "p95": 0.1200004
+        "median": 0.0800004,
+        "p95": 0.1150002
       }
     },
     {
       "size": 50,
       "operation": "Auto-place",
       "current": {
-        "median": 0.0299997,
-        "p95": 0.0349998
+        "median": 0.0250001,
+        "p95": 0.0300002
       },
       "baseline": {
-        "median": 0.25,
-        "p95": 0.3499999
+        "median": 0.2350001,
+        "p95": 0.335
       },
       "initial": {
-        "median": 0.1000004,
-        "p95": 0.125
+        "median": 0.0900002,
+        "p95": 0.1100001
       }
     },
     {
       "size": 50,
       "operation": "Area queries ×256",
       "current": {
-        "median": 0.0099998,
+        "median": 0.0050001,
         "p95": 0.0149999
       },
       "baseline": {
-        "median": 0.165,
-        "p95": 0.2550001
+        "median": 0.1399999,
+        "p95": 0.1600003
       },
       "initial": {
-        "median": 0.3649998,
-        "p95": 0.4200001
+        "median": 0.3599997,
+        "p95": 0.4049997
       }
     },
     {
       "size": 50,
       "operation": "Batch add 32",
       "current": {
-        "median": 0.2600002,
-        "p95": 0.335
+        "median": 0.2400002,
+        "p95": 0.3849998
       },
       "baseline": {
-        "median": 0.8850002,
-        "p95": 1.3099999
+        "median": 0.8150001,
+        "p95": 1.0999999
       },
       "initial": {
-        "median": 0.4349999,
-        "p95": 0.7150002
+        "median": 0.395,
+        "p95": 0.6300001
       }
     },
     {
       "size": 50,
       "operation": "Batch remove 32",
       "current": {
-        "median": 0.0749998,
-        "p95": 0.0950003
+        "median": 0.0700002,
+        "p95": 0.0999999
       },
       "baseline": {
-        "median": 0.1599998,
-        "p95": 0.3200002
+        "median": 0.1500001,
+        "p95": 0.2050004
       },
       "initial": {
-        "median": 0.1850004,
-        "p95": 0.2600002
+        "median": 0.1700001,
+        "p95": 0.2350001
       }
     },
     {
       "size": 50,
       "operation": "Reverse by ID",
       "current": {
-        "median": 0.105,
-        "p95": 0.125
+        "median": 0.0999999,
+        "p95": 0.1199999
       },
       "baseline": {
-        "median": 0.8499999,
-        "p95": 1.1849999
+        "median": 0.7950001,
+        "p95": 1.0100002
       },
       "initial": {
-        "median": 0.1550002,
-        "p95": 0.3600001
+        "median": 0.145,
+        "p95": 0.2800002
       }
     },
     {
       "size": 50,
       "operation": "Compact",
       "current": {
-        "median": 0.0750003,
-        "p95": 0.0899997
+        "median": 0.0749998,
+        "p95": 0.085
       },
       "baseline": {
-        "median": 0.2749996,
-        "p95": 0.4049997
+        "median": 0.2600002,
+        "p95": 0.3150001
       },
       "initial": {
-        "median": 0.0949998,
-        "p95": 0.1100001
+        "median": 0.0900002,
+        "p95": 0.1000004
       }
     },
     {
@@ -463,108 +463,108 @@ export const measurements = {
         "p95": 0.0150003
       },
       "baseline": {
-        "median": 0.0700002,
-        "p95": 0.0999999
+        "median": 0.0699997,
+        "p95": 0.0750003
       },
       "initial": {
-        "median": 0.0650001,
-        "p95": 0.0750003
+        "median": 0.0599999,
+        "p95": 0.0749998
       }
     },
     {
       "size": 50,
       "operation": "Cell height",
       "current": {
-        "median": 0.125,
-        "p95": 0.1599998
+        "median": 0.1199999,
+        "p95": 0.175
       },
       "baseline": {
-        "median": 0.2350001,
-        "p95": 0.3025
+        "median": 0.22,
+        "p95": 0.3174999
       },
       "initial": {
-        "median": 0.165,
-        "p95": 0.2024999
+        "median": 0.1475,
+        "p95": 0.175
       }
     },
     {
       "size": 50,
       "operation": "Narrow to 6",
       "current": {
-        "median": 0.1799998,
-        "p95": 0.2350001
+        "median": 0.1700001,
+        "p95": 0.2150002
       },
       "baseline": {
-        "median": 1.7799997,
-        "p95": 2.0550003
+        "median": 1.6549997,
+        "p95": 2.1100001
       },
       "initial": {
-        "median": 0.23,
-        "p95": 0.2999997
+        "median": 0.2199998,
+        "p95": 0.2799997
       }
     },
     {
       "size": 50,
       "operation": "Restore to 12",
       "current": {
-        "median": 0.1650004,
-        "p95": 0.2349997
+        "median": 0.165,
+        "p95": 0.23
       },
       "baseline": {
-        "median": 0.6100001,
-        "p95": 0.7550001
+        "median": 0.5649996,
+        "p95": 0.75
       },
       "initial": {
-        "median": 0.2199998,
-        "p95": 0.29
+        "median": 0.21,
+        "p95": 0.2649999
       }
     },
     {
       "size": 50,
       "operation": "Serialize",
       "current": {
-        "median": 0.009,
-        "p95": 0.011
+        "median": 0.0085,
+        "p95": 0.013
       },
       "baseline": {
-        "median": 0.059,
-        "p95": 0.1245
+        "median": 0.056,
+        "p95": 0.106
       },
       "initial": {
-        "median": 0.01,
-        "p95": 0.0175
+        "median": 0.009,
+        "p95": 0.013
       }
     },
     {
       "size": 50,
       "operation": "Remove all",
       "current": {
-        "median": 0.0599999,
-        "p95": 0.0900002
+        "median": 0.0500002,
+        "p95": 0.105
       },
       "baseline": {
-        "median": 0.1950002,
-        "p95": 0.3049998
+        "median": 0.165,
+        "p95": 0.2400002
       },
       "initial": {
-        "median": 0.0749998,
-        "p95": 0.1350002
+        "median": 0.0600004,
+        "p95": 0.105
       }
     },
     {
       "size": 100,
       "operation": "Load",
       "current": {
-        "median": 0.7599998,
-        "p95": 1.145
+        "median": 0.77,
+        "p95": 1.0700002
       },
       "baseline": {
-        "median": 1.8199997,
-        "p95": 2.4050002
+        "median": 1.895,
+        "p95": 2.415
       },
       "initial": {
-        "median": 0.9300003,
-        "p95": 1.3000002
+        "median": 0.9350004,
+        "p95": 1.3400002
       }
     },
     {
@@ -572,47 +572,47 @@ export const measurements = {
       "operation": "Move",
       "current": {
         "median": 0.0305556,
-        "p95": 0.0394444
+        "p95": 0.0383334
       },
       "baseline": {
-        "median": 0.4883333,
-        "p95": 0.6194444
+        "median": 0.5233333,
+        "p95": 0.6505556
       },
       "initial": {
-        "median": 0.1611111,
-        "p95": 0.195
+        "median": 0.1705555,
+        "p95": 0.2088889
       }
     },
     {
       "size": 100,
       "operation": "Resize",
       "current": {
-        "median": 0.0294444,
-        "p95": 0.035
+        "median": 0.0294445,
+        "p95": 0.0344445
       },
       "baseline": {
-        "median": 0.1294444,
-        "p95": 0.1527778
+        "median": 0.1383333,
+        "p95": 0.1633333
       },
       "initial": {
-        "median": 0.1583333,
-        "p95": 0.1972222
+        "median": 0.1638889,
+        "p95": 0.2044445
       }
     },
     {
       "size": 100,
       "operation": "Add at position",
       "current": {
-        "median": 0.0550003,
-        "p95": 0.1300001
+        "median": 0.0599999,
+        "p95": 0.0949998
       },
       "baseline": {
-        "median": 0.585,
-        "p95": 0.895
+        "median": 0.6199999,
+        "p95": 0.7349997
       },
       "initial": {
-        "median": 0.2149997,
-        "p95": 0.2950001
+        "median": 0.2249999,
+        "p95": 0.2849998
       }
     },
     {
@@ -620,31 +620,31 @@ export const measurements = {
       "operation": "Remove one",
       "current": {
         "median": 0.04,
-        "p95": 0.0599999
+        "p95": 0.0500002
       },
       "baseline": {
-        "median": 0.1299996,
-        "p95": 0.21
+        "median": 0.1500001,
+        "p95": 0.1849999
       },
       "initial": {
-        "median": 0.1750002,
-        "p95": 0.2199998
+        "median": 0.1799998,
+        "p95": 0.2350001
       }
     },
     {
       "size": 100,
       "operation": "Auto-place",
       "current": {
-        "median": 0.0400004,
-        "p95": 0.0599999
+        "median": 0.0450001,
+        "p95": 0.0549998
       },
       "baseline": {
-        "median": 0.52,
-        "p95": 0.6950002
+        "median": 0.5450001,
+        "p95": 0.7149997
       },
       "initial": {
-        "median": 0.1849999,
-        "p95": 0.2399998
+        "median": 0.1900001,
+        "p95": 0.25
       }
     },
     {
@@ -652,303 +652,303 @@ export const measurements = {
       "operation": "Area queries ×256",
       "current": {
         "median": 0.0050001,
-        "p95": 0.0299997
+        "p95": 0.0250001
       },
       "baseline": {
-        "median": 0.2549996,
-        "p95": 0.415
+        "median": 0.27,
+        "p95": 0.3099999
       },
       "initial": {
-        "median": 0.7049999,
-        "p95": 0.8600001
+        "median": 0.7449999,
+        "p95": 0.835
       }
     },
     {
       "size": 100,
       "operation": "Batch add 32",
       "current": {
-        "median": 0.27,
-        "p95": 0.3850002
+        "median": 0.2850003,
+        "p95": 0.4350004
       },
       "baseline": {
-        "median": 1.3499999,
-        "p95": 1.6299996
+        "median": 1.3600001,
+        "p95": 1.6600003
       },
       "initial": {
-        "median": 0.6200004,
-        "p95": 1.0349998
+        "median": 0.6750002,
+        "p95": 1.0150003
       }
     },
     {
       "size": 100,
       "operation": "Batch remove 32",
       "current": {
-        "median": 0.1199999,
-        "p95": 0.1749997
+        "median": 0.125,
+        "p95": 0.1799998
       },
       "baseline": {
-        "median": 0.2649999,
-        "p95": 0.3850002
+        "median": 0.2949996,
+        "p95": 0.4200001
       },
       "initial": {
-        "median": 0.3449998,
-        "p95": 0.4850001
+        "median": 0.3699999,
+        "p95": 0.5050001
       }
     },
     {
       "size": 100,
       "operation": "Reverse by ID",
       "current": {
-        "median": 0.2049999,
-        "p95": 0.3099999
+        "median": 0.2199998,
+        "p95": 0.2950001
       },
       "baseline": {
-        "median": 1.9450002,
-        "p95": 2.3400002
+        "median": 2.0900002,
+        "p95": 2.71
       },
       "initial": {
-        "median": 0.3250003,
-        "p95": 0.415
+        "median": 0.3400002,
+        "p95": 0.4499998
       }
     },
     {
       "size": 100,
       "operation": "Compact",
       "current": {
-        "median": 0.1600003,
-        "p95": 0.2049999
+        "median": 0.165,
+        "p95": 0.2249999
       },
       "baseline": {
-        "median": 0.6700001,
-        "p95": 0.8450003
+        "median": 0.7199998,
+        "p95": 0.8800001
       },
       "initial": {
-        "median": 0.1999998,
-        "p95": 0.23
+        "median": 0.21,
+        "p95": 0.2750001
       }
     },
     {
       "size": 100,
       "operation": "List reflow",
       "current": {
-        "median": 0.0249996,
-        "p95": 0.0450001
+        "median": 0.0250001,
+        "p95": 0.0349998
       },
       "baseline": {
-        "median": 0.1750002,
-        "p95": 0.2049999
+        "median": 0.1950002,
+        "p95": 0.2199998
       },
       "initial": {
-        "median": 0.1300001,
-        "p95": 0.1699996
+        "median": 0.1350002,
+        "p95": 0.1700001
       }
     },
     {
       "size": 100,
       "operation": "Cell height",
       "current": {
-        "median": 0.2325001,
-        "p95": 0.3025
+        "median": 0.2449999,
+        "p95": 0.3074999
       },
       "baseline": {
-        "median": 0.4724998,
-        "p95": 0.615
+        "median": 0.5075002,
+        "p95": 0.655
       },
       "initial": {
-        "median": 0.3150001,
-        "p95": 0.3899999
+        "median": 0.3225,
+        "p95": 0.4225001
       }
     },
     {
       "size": 100,
       "operation": "Narrow to 6",
       "current": {
-        "median": 0.3400002,
-        "p95": 0.4749999
+        "median": 0.3449998,
+        "p95": 0.4550004
       },
       "baseline": {
-        "median": 6.4849997,
-        "p95": 7.585
+        "median": 6.79,
+        "p95": 7.4300003
       },
       "initial": {
-        "median": 0.5050001,
-        "p95": 0.73
+        "median": 0.5349998,
+        "p95": 0.7550001
       }
     },
     {
       "size": 100,
       "operation": "Restore to 12",
       "current": {
-        "median": 0.3250003,
-        "p95": 0.4549999
+        "median": 0.335,
+        "p95": 0.4349999
       },
       "baseline": {
-        "median": 1.4250002,
-        "p95": 1.9900002
+        "median": 1.5150003,
+        "p95": 1.8950005
       },
       "initial": {
-        "median": 0.46,
-        "p95": 0.7049999
+        "median": 0.48,
+        "p95": 0.6899996
       }
     },
     {
       "size": 100,
       "operation": "Serialize",
       "current": {
-        "median": 0.0190001,
+        "median": 0.021,
         "p95": 0.03
       },
       "baseline": {
-        "median": 0.122,
-        "p95": 0.163
+        "median": 0.128,
+        "p95": 0.147
       },
       "initial": {
-        "median": 0.023,
-        "p95": 0.033
+        "median": 0.024,
+        "p95": 0.032
       }
     },
     {
       "size": 100,
       "operation": "Remove all",
       "current": {
-        "median": 0.1199999,
-        "p95": 0.1849999
+        "median": 0.1200004,
+        "p95": 0.1900001
       },
       "baseline": {
-        "median": 0.3650002,
-        "p95": 0.6199999
+        "median": 0.3649998,
+        "p95": 0.5249996
       },
       "initial": {
-        "median": 0.1599998,
-        "p95": 0.2649999
+        "median": 0.165,
+        "p95": 0.2249999
       }
     },
     {
       "size": 250,
       "operation": "Load",
       "current": {
-        "median": 1.9900002,
-        "p95": 5.48
+        "median": 1.8800001,
+        "p95": 3.04
       },
       "baseline": {
-        "median": 5.5100002,
-        "p95": 7.4649997
+        "median": 5.75,
+        "p95": 7.8599997
       },
       "initial": {
-        "median": 2.4350004,
-        "p95": 5.6700001
+        "median": 2.2750001,
+        "p95": 3.27
       }
     },
     {
       "size": 250,
       "operation": "Move",
       "current": {
-        "median": 0.0833333,
-        "p95": 0.1700001
+        "median": 0.0799999,
+        "p95": 0.1033333
       },
       "baseline": {
-        "median": 1.625,
-        "p95": 2.88
+        "median": 1.7616666,
+        "p95": 2.57
       },
       "initial": {
         "median": 0.4666667,
-        "p95": 1.1416667
+        "p95": 0.6633333
       }
     },
     {
       "size": 250,
       "operation": "Resize",
       "current": {
-        "median": 0.0650001,
-        "p95": 0.105
+        "median": 0.0666666,
+        "p95": 0.0833333
       },
       "baseline": {
-        "median": 0.5583332,
-        "p95": 0.6550001
+        "median": 0.5800001,
+        "p95": 0.7583334
       },
       "initial": {
-        "median": 0.4400001,
-        "p95": 1.0216667
+        "median": 0.4366666,
+        "p95": 0.625
       }
     },
     {
       "size": 250,
       "operation": "Add at position",
       "current": {
-        "median": 0.1100001,
-        "p95": 0.2099996
+        "median": 0.0950003,
+        "p95": 0.1399999
       },
       "baseline": {
-        "median": 1.8600001,
-        "p95": 2.6350002
+        "median": 1.7999997,
+        "p95": 2.4250002
       },
       "initial": {
-        "median": 0.52,
-        "p95": 1.0499997
+        "median": 0.4900002,
+        "p95": 0.8299999
       }
     },
     {
       "size": 250,
       "operation": "Remove one",
       "current": {
-        "median": 0.0799999,
-        "p95": 0.125
+        "median": 0.0800004,
+        "p95": 0.105
       },
       "baseline": {
-        "median": 0.5749998,
+        "median": 0.5750003,
         "p95": 0.7950001
       },
       "initial": {
-        "median": 0.4500003,
-        "p95": 0.8699999
+        "median": 0.4449997,
+        "p95": 0.6700001
       }
     },
     {
       "size": 250,
       "operation": "Auto-place",
       "current": {
-        "median": 0.085,
-        "p95": 0.125
+        "median": 0.0800004,
+        "p95": 0.1149998
       },
       "baseline": {
-        "median": 1.6900001,
-        "p95": 3.125
+        "median": 1.7200003,
+        "p95": 2.2600002
       },
       "initial": {
-        "median": 0.4900002,
-        "p95": 1.2600002
+        "median": 0.4750004,
+        "p95": 0.6849999
       }
     },
     {
       "size": 250,
       "operation": "Area queries ×256",
       "current": {
-        "median": 0.0100002,
-        "p95": 0.0300002
+        "median": 0.0099998,
+        "p95": 0.0250001
       },
       "baseline": {
-        "median": 0.7449999,
-        "p95": 0.9200001
+        "median": 0.625,
+        "p95": 0.7750001
       },
       "initial": {
-        "median": 2.0650001,
-        "p95": 2.9099998
+        "median": 2.0999999,
+        "p95": 2.8150001
       }
     },
     {
       "size": 250,
       "operation": "Batch add 32",
       "current": {
-        "median": 0.3799996,
-        "p95": 0.855
+        "median": 0.3649998,
+        "p95": 0.5549998
       },
       "baseline": {
-        "median": 3.1399999,
-        "p95": 4.2049999
+        "median": 3.1700001,
+        "p95": 4.04
       },
       "initial": {
-        "median": 1.25,
-        "p95": 2.4549999
+        "median": 1.1849999,
+        "p95": 2.2350001
       }
     },
     {
@@ -956,47 +956,47 @@ export const measurements = {
       "operation": "Batch remove 32",
       "current": {
         "median": 0.2449999,
-        "p95": 0.4099998
+        "p95": 0.3800001
       },
       "baseline": {
-        "median": 0.79,
-        "p95": 1.1500001
+        "median": 0.8299999,
+        "p95": 1.1149998
       },
       "initial": {
-        "median": 0.8850002,
-        "p95": 1.4200001
+        "median": 0.875,
+        "p95": 1.2599998
       }
     },
     {
       "size": 250,
       "operation": "Reverse by ID",
       "current": {
-        "median": 0.5450001,
-        "p95": 1.3799996
+        "median": 0.5099998,
+        "p95": 0.6799998
       },
       "baseline": {
-        "median": 6.6150002,
-        "p95": 8.6149998
+        "median": 6.9399996,
+        "p95": 8.8600001
       },
       "initial": {
-        "median": 0.8649998,
-        "p95": 1.835
+        "median": 0.8600001,
+        "p95": 1.2750001
       }
     },
     {
       "size": 250,
       "operation": "Compact",
       "current": {
-        "median": 0.4099998,
-        "p95": 0.915
+        "median": 0.415,
+        "p95": 0.5050001
       },
       "baseline": {
-        "median": 2.4400001,
-        "p95": 3.6799998
+        "median": 2.48,
+        "p95": 3.2399998
       },
       "initial": {
-        "median": 0.5549998,
-        "p95": 1.2650003
+        "median": 0.5500002,
+        "p95": 0.7400002
       }
     },
     {
@@ -1004,895 +1004,895 @@ export const measurements = {
       "operation": "List reflow",
       "current": {
         "median": 0.0500002,
-        "p95": 0.1300001
+        "p95": 0.0950003
       },
       "baseline": {
-        "median": 0.9499998,
-        "p95": 1.2200003
+        "median": 0.9900002,
+        "p95": 1.27
       },
       "initial": {
-        "median": 0.3499999,
-        "p95": 0.7649999
+        "median": 0.3500004,
+        "p95": 0.5
       }
     },
     {
       "size": 250,
       "operation": "Cell height",
       "current": {
-        "median": 0.6824999,
-        "p95": 2.4275
+        "median": 0.6375,
+        "p95": 0.9725001
       },
       "baseline": {
-        "median": 1.48,
-        "p95": 2.5899999
+        "median": 1.4675,
+        "p95": 1.9725001
       },
       "initial": {
-        "median": 0.8924999,
-        "p95": 2.2850001
+        "median": 0.8400002,
+        "p95": 1.2275
       }
     },
     {
       "size": 250,
       "operation": "Narrow to 6",
       "current": {
-        "median": 0.875,
-        "p95": 2.5149999
+        "median": 0.8499999,
+        "p95": 1.2050004
       },
       "baseline": {
-        "median": 57.7999997,
-        "p95": 68.645
+        "median": 60.7950001,
+        "p95": 78.2449999
       },
       "initial": {
-        "median": 1.7150002,
-        "p95": 3.1349998
+        "median": 1.6499996,
+        "p95": 2.3699999
       }
     },
     {
       "size": 250,
       "operation": "Restore to 12",
       "current": {
-        "median": 0.9000001,
-        "p95": 2.6399999
+        "median": 0.8849998,
+        "p95": 1.2250004
       },
       "baseline": {
-        "median": 5.2149997,
-        "p95": 7.4100003
+        "median": 5.2799997,
+        "p95": 7.5250001
       },
       "initial": {
-        "median": 1.3249998,
-        "p95": 2.6999998
+        "median": 1.2550001,
+        "p95": 1.875
       }
     },
     {
       "size": 250,
       "operation": "Serialize",
       "current": {
-        "median": 0.0625,
-        "p95": 0.095
+        "median": 0.0550001,
+        "p95": 0.0874999
       },
       "baseline": {
-        "median": 0.335,
-        "p95": 0.6575
+        "median": 0.3400002,
+        "p95": 0.4475
       },
       "initial": {
-        "median": 0.0699999,
-        "p95": 0.105
+        "median": 0.0650001,
+        "p95": 0.0975001
       }
     },
     {
       "size": 250,
       "operation": "Remove all",
       "current": {
-        "median": 0.3000002,
-        "p95": 0.5999999
+        "median": 0.2599998,
+        "p95": 0.3649998
       },
       "baseline": {
-        "median": 0.835,
-        "p95": 1.1900001
+        "median": 0.7950001,
+        "p95": 1.0449996
       },
       "initial": {
-        "median": 0.3899999,
-        "p95": 0.8149996
+        "median": 0.395,
+        "p95": 0.6299996
       }
     },
     {
       "size": 500,
       "operation": "Load",
       "current": {
-        "median": 3.7849998,
-        "p95": 6.3200002
+        "median": 3.6800003,
+        "p95": 7.4549999
       },
       "baseline": {
-        "median": 14.8099999,
-        "p95": 18.6300001
+        "median": 13.7000003,
+        "p95": 15.75
       },
       "initial": {
-        "median": 4.6750002,
-        "p95": 7.7750001
+        "median": 4.3800001,
+        "p95": 5.8800001
       }
     },
     {
       "size": 500,
       "operation": "Move",
       "current": {
-        "median": 0.1499999,
-        "p95": 0.2383334
+        "median": 0.145,
+        "p95": 0.1816667
       },
       "baseline": {
-        "median": 4.6433333,
-        "p95": 6.4166667
+        "median": 4.1350001,
+        "p95": 5.8533333
       },
       "initial": {
-        "median": 1.0433334,
-        "p95": 1.7466666
+        "median": 0.9616667,
+        "p95": 1.2666667
       }
     },
     {
       "size": 500,
       "operation": "Resize",
       "current": {
-        "median": 0.125,
-        "p95": 0.16
+        "median": 0.1216666,
+        "p95": 0.1399999
       },
       "baseline": {
-        "median": 1.9050001,
-        "p95": 2.3366667
+        "median": 1.7749999,
+        "p95": 1.9383332
       },
       "initial": {
-        "median": 0.98,
-        "p95": 1.8250001
+        "median": 0.95,
+        "p95": 1.245
       }
     },
     {
       "size": 500,
       "operation": "Add at position",
       "current": {
-        "median": 0.1900001,
-        "p95": 0.3200002
+        "median": 0.1750002,
+        "p95": 0.2350001
       },
       "baseline": {
-        "median": 4.9450002,
-        "p95": 7.6349998
+        "median": 4.2700005,
+        "p95": 5.21
       },
       "initial": {
-        "median": 1.0899997,
-        "p95": 1.7149997
+        "median": 1.0100002,
+        "p95": 1.3099999
       }
     },
     {
       "size": 500,
       "operation": "Remove one",
       "current": {
-        "median": 0.1500001,
-        "p95": 0.2150002
+        "median": 0.1399999,
+        "p95": 0.2749996
       },
       "baseline": {
-        "median": 1.9099998,
-        "p95": 2.2400002
+        "median": 1.7799997,
+        "p95": 1.9850001
       },
       "initial": {
-        "median": 1.0050001,
-        "p95": 1.4349999
+        "median": 0.9400001,
+        "p95": 1.1849999
       }
     },
     {
       "size": 500,
       "operation": "Auto-place",
       "current": {
-        "median": 0.1549997,
-        "p95": 0.2150002
+        "median": 0.145,
+        "p95": 0.3500004
       },
       "baseline": {
-        "median": 4.7050004,
-        "p95": 6.1900001
+        "median": 4.0599999,
+        "p95": 4.7550001
       },
       "initial": {
-        "median": 1.0599999,
-        "p95": 1.4699998
+        "median": 0.96,
+        "p95": 1.2149997
       }
     },
     {
       "size": 500,
       "operation": "Area queries ×256",
       "current": {
-        "median": 0.02,
-        "p95": 0.0450001
+        "median": 0.0150003,
+        "p95": 0.0300002
       },
       "baseline": {
-        "median": 1.0700002,
-        "p95": 1.3349996
+        "median": 1.0350003,
+        "p95": 1.1149998
       },
       "initial": {
-        "median": 3.8099999,
-        "p95": 4.5349998
+        "median": 3.5999999,
+        "p95": 5
       }
     },
     {
       "size": 500,
       "operation": "Batch add 32",
       "current": {
-        "median": 0.5750003,
-        "p95": 1.355
+        "median": 0.5099998,
+        "p95": 0.7950001
       },
       "baseline": {
-        "median": 7.4949999,
-        "p95": 8.8299999
+        "median": 6.7050004,
+        "p95": 7.73
       },
       "initial": {
-        "median": 2.355,
-        "p95": 3.5650001
+        "median": 2.0900002,
+        "p95": 2.7049999
       }
     },
     {
       "size": 500,
       "operation": "Batch remove 32",
       "current": {
-        "median": 0.5149999,
-        "p95": 0.8699999
+        "median": 0.4949999,
+        "p95": 0.645
       },
       "baseline": {
-        "median": 2.375,
-        "p95": 2.71
+        "median": 2.1600003,
+        "p95": 2.5650001
       },
       "initial": {
-        "median": 1.79,
-        "p95": 2.6799998
+        "median": 1.6849999,
+        "p95": 2.0750003
       }
     },
     {
       "size": 500,
       "operation": "Reverse by ID",
       "current": {
-        "median": 1.0500002,
-        "p95": 1.3850002
+        "median": 0.9899998,
+        "p95": 1.5250001
       },
       "baseline": {
-        "median": 19.52,
-        "p95": 22.1899996
+        "median": 17.4949999,
+        "p95": 20.085
       },
       "initial": {
-        "median": 1.8100004,
-        "p95": 3.2549996
+        "median": 1.6700001,
+        "p95": 2.8249998
       }
     },
     {
       "size": 500,
       "operation": "Compact",
       "current": {
-        "median": 0.8099999,
-        "p95": 1.3249998
+        "median": 0.7950001,
+        "p95": 0.9749999
       },
       "baseline": {
-        "median": 6.9300003,
-        "p95": 8.3999996
+        "median": 6.2150002,
+        "p95": 7.29
       },
       "initial": {
-        "median": 1.2350001,
-        "p95": 1.9650002
+        "median": 1.145,
+        "p95": 1.8299999
       }
     },
     {
       "size": 500,
       "operation": "List reflow",
       "current": {
-        "median": 0.0950003,
+        "median": 0.0999999,
         "p95": 0.1600003
       },
       "baseline": {
-        "median": 3.48,
-        "p95": 3.9849997
+        "median": 3.27,
+        "p95": 3.5549998
       },
       "initial": {
-        "median": 0.75,
-        "p95": 1.0250001
+        "median": 0.7200003,
+        "p95": 0.9550004
       }
     },
     {
       "size": 500,
       "operation": "Cell height",
       "current": {
-        "median": 1.4649999,
-        "p95": 3.5799999
+        "median": 1.3225,
+        "p95": 3.5874999
       },
       "baseline": {
-        "median": 3.4525001,
-        "p95": 4.2349999
+        "median": 3.0674999,
+        "p95": 4.7049999
       },
       "initial": {
-        "median": 1.7024999,
-        "p95": 2.5350001
+        "median": 1.6424999,
+        "p95": 2.9025002
       }
     },
     {
       "size": 500,
       "operation": "Narrow to 6",
       "current": {
-        "median": 1.96,
-        "p95": 5.5700002
+        "median": 1.75,
+        "p95": 4.2599998
       },
       "baseline": {
-        "median": 385.4450002,
-        "p95": 429.3699999
+        "median": 362.5900002,
+        "p95": 384.835
       },
       "initial": {
-        "median": 5.46,
-        "p95": 7.0700002
+        "median": 5.1100001,
+        "p95": 6.1949997
       }
     },
     {
       "size": 500,
       "operation": "Restore to 12",
       "current": {
-        "median": 1.895,
-        "p95": 3.5949998
+        "median": 1.875,
+        "p95": 3.6599998
       },
       "baseline": {
-        "median": 14.6349998,
-        "p95": 17.7649999
+        "median": 13.085,
+        "p95": 15.1300001
       },
       "initial": {
-        "median": 2.8199997,
-        "p95": 4.5750003
+        "median": 2.5549998,
+        "p95": 3.6799998
       }
     },
     {
       "size": 500,
       "operation": "Serialize",
       "current": {
-        "median": 0.1700001,
-        "p95": 0.2750001
+        "median": 0.145,
+        "p95": 0.1999998
       },
       "baseline": {
-        "median": 0.7399998,
-        "p95": 0.8850002
+        "median": 0.6700001,
+        "p95": 0.73
       },
       "initial": {
-        "median": 0.1949997,
-        "p95": 0.3050003
+        "median": 0.1699996,
+        "p95": 0.2550001
       }
     },
     {
       "size": 500,
       "operation": "Remove all",
       "current": {
-        "median": 0.5450001,
-        "p95": 0.8099999
+        "median": 0.5099998,
+        "p95": 0.6549997
       },
       "baseline": {
-        "median": 1.7249999,
-        "p95": 2.2350001
+        "median": 1.4500003,
+        "p95": 1.6799998
       },
       "initial": {
-        "median": 0.98,
-        "p95": 1.4050002
+        "median": 0.9349999,
+        "p95": 1.1549997
       }
     },
     {
       "size": 1000,
       "operation": "Load",
       "current": {
-        "median": 8.1300001,
-        "p95": 12.375
+        "median": 7.2449999,
+        "p95": 9.4000001
       },
       "baseline": {
-        "median": 46.7349997,
-        "p95": 61.3899999
+        "median": 41.5500002,
+        "p95": 46.73
       },
       "initial": {
-        "median": 11.0500002,
-        "p95": 15.2750001
+        "median": 9.0050001,
+        "p95": 11.0149999
       }
     },
     {
       "size": 1000,
       "operation": "Move",
       "current": {
-        "median": 0.2983333,
-        "p95": 0.3616667
+        "median": 0.2483333,
+        "p95": 0.3016667
       },
       "baseline": {
-        "median": 14.4183332,
-        "p95": 18.6300001
+        "median": 12.4083335,
+        "p95": 15.1233333
       },
       "initial": {
-        "median": 2.93,
-        "p95": 3.9400001
+        "median": 2.3366666,
+        "p95": 3.1166666
       }
     },
     {
       "size": 1000,
       "operation": "Resize",
       "current": {
-        "median": 0.2616666,
-        "p95": 0.3166668
+        "median": 0.2316667,
+        "p95": 0.2600001
       },
       "baseline": {
-        "median": 6.9066666,
-        "p95": 8.0833333
+        "median": 6.3716666,
+        "p95": 7.0333333
       },
       "initial": {
-        "median": 2.735,
-        "p95": 4.1283334
+        "median": 2.235,
+        "p95": 3.11
       }
     },
     {
       "size": 1000,
       "operation": "Add at position",
       "current": {
-        "median": 0.3649998,
-        "p95": 0.5050001
+        "median": 0.2950001,
+        "p95": 0.3650002
       },
       "baseline": {
-        "median": 14.1000004,
-        "p95": 19.1300001
+        "median": 12.1999998,
+        "p95": 15.1700001
       },
       "initial": {
-        "median": 2.9100003,
-        "p95": 4.1149998
+        "median": 2.3249998,
+        "p95": 2.7599998
       }
     },
     {
       "size": 1000,
       "operation": "Remove one",
       "current": {
-        "median": 0.3099999,
-        "p95": 0.3800001
+        "median": 0.2649999,
+        "p95": 0.3000002
       },
       "baseline": {
-        "median": 7.1399999,
-        "p95": 8.4199996
+        "median": 6.4549999,
+        "p95": 7.0549998
       },
       "initial": {
-        "median": 2.7800002,
-        "p95": 4.5550003
+        "median": 2.23,
+        "p95": 2.6749997
       }
     },
     {
       "size": 1000,
       "operation": "Auto-place",
       "current": {
-        "median": 0.3099999,
-        "p95": 0.4300003
+        "median": 0.2649999,
+        "p95": 0.3000002
       },
       "baseline": {
-        "median": 13.915,
-        "p95": 18.2350001
+        "median": 12.0900002,
+        "p95": 15.375
       },
       "initial": {
-        "median": 2.9850001,
-        "p95": 4.4000001
+        "median": 2.2799997,
+        "p95": 2.7200003
       }
     },
     {
       "size": 1000,
       "operation": "Area queries ×256",
       "current": {
-        "median": 0.02,
-        "p95": 0.04
+        "median": 0.0150003,
+        "p95": 0.0300002
       },
       "baseline": {
-        "median": 2.0650001,
-        "p95": 2.21
+        "median": 1.9249997,
+        "p95": 2.0250001
       },
       "initial": {
-        "median": 7.6550002,
-        "p95": 9.9499998
+        "median": 6.6950002,
+        "p95": 7.9650002
       }
     },
     {
       "size": 1000,
       "operation": "Batch add 32",
       "current": {
-        "median": 0.9350004,
-        "p95": 1.46
+        "median": 0.7599998,
+        "p95": 1.0599999
       },
       "baseline": {
-        "median": 20.8300004,
-        "p95": 27.2599998
+        "median": 18.6550002,
+        "p95": 21.5450001
       },
       "initial": {
-        "median": 5.2049999,
-        "p95": 7.6999998
+        "median": 4.1949997,
+        "p95": 4.79
       }
     },
     {
       "size": 1000,
       "operation": "Batch remove 32",
       "current": {
-        "median": 1.0450001,
-        "p95": 1.5999999
+        "median": 0.8399997,
+        "p95": 1.0750003
       },
       "baseline": {
-        "median": 7.9099998,
-        "p95": 10.0749998
+        "median": 7.1799998,
+        "p95": 7.96
       },
       "initial": {
-        "median": 4.5949998,
-        "p95": 5.9700003
+        "median": 3.6350002,
+        "p95": 4.2950001
       }
     },
     {
       "size": 1000,
       "operation": "Reverse by ID",
       "current": {
-        "median": 2.1900001,
-        "p95": 2.9850001
+        "median": 1.8450003,
+        "p95": 2.3500004
       },
       "baseline": {
-        "median": 61.8449998,
-        "p95": 84.8599997
+        "median": 54.4300003,
+        "p95": 59.895
       },
       "initial": {
-        "median": 4.625,
-        "p95": 6.8400002
+        "median": 3.77,
+        "p95": 4.5949998
       }
     },
     {
       "size": 1000,
       "operation": "Compact",
       "current": {
-        "median": 1.77,
-        "p95": 2.21
+        "median": 1.4949999,
+        "p95": 1.7449999
       },
       "baseline": {
-        "median": 21.5750003,
-        "p95": 26.2649999
+        "median": 19.0300002,
+        "p95": 20.6900001
       },
       "initial": {
-        "median": 3.4200001,
-        "p95": 4.5450001
+        "median": 2.8049998,
+        "p95": 3.4700003
       }
     },
     {
       "size": 1000,
       "operation": "List reflow",
       "current": {
-        "median": 0.21,
-        "p95": 0.2950001
+        "median": 0.1799998,
+        "p95": 0.2799997
       },
       "baseline": {
-        "median": 14.1150002,
-        "p95": 15.4400001
+        "median": 12.7150002,
+        "p95": 13.8200002
       },
       "initial": {
-        "median": 2.085,
-        "p95": 2.7950001
+        "median": 1.6799998,
+        "p95": 1.895
       }
     },
     {
       "size": 1000,
       "operation": "Cell height",
       "current": {
-        "median": 3.5275002,
-        "p95": 4.9275
+        "median": 2.5625,
+        "p95": 3.9475
       },
       "baseline": {
-        "median": 7.6175001,
-        "p95": 10.115
+        "median": 6.3225,
+        "p95": 8.125
       },
       "initial": {
-        "median": 3.9649999,
-        "p95": 5.3724999
+        "median": 3.165,
+        "p95": 3.8025
       }
     },
     {
       "size": 1000,
       "operation": "Serialize",
       "current": {
-        "median": 0.3049998,
-        "p95": 0.46
+        "median": 0.2750001,
+        "p95": 0.355
       },
       "baseline": {
-        "median": 1.6500001,
-        "p95": 2.6900001
+        "median": 1.3800001,
+        "p95": 1.5749998
       },
       "initial": {
-        "median": 0.4899998,
-        "p95": 0.75
+        "median": 0.3799996,
+        "p95": 0.5149999
       }
     },
     {
       "size": 1000,
       "operation": "Remove all",
       "current": {
-        "median": 1.1349998,
-        "p95": 1.3399997
+        "median": 0.8850002,
+        "p95": 1.0450001
       },
       "baseline": {
-        "median": 3.2849998,
-        "p95": 5.6349998
+        "median": 2.7449999,
+        "p95": 3.9349999
       },
       "initial": {
-        "median": 3.2950001,
-        "p95": 3.8699999
+        "median": 2.6999998,
+        "p95": 3.1099997
       }
     },
     {
       "size": 2500,
       "operation": "Load",
       "current": {
-        "median": 20.75,
-        "p95": 31.1300001
+        "median": 18.6399999,
+        "p95": 26.73
       },
       "baseline": {
-        "median": 218.4200001,
-        "p95": 247.1849999
+        "median": 193.5349998,
+        "p95": 215.4549999
       },
       "initial": {
-        "median": 31.0349998,
-        "p95": 41.8499999
+        "median": 26.9049997,
+        "p95": 36.46
       }
     },
     {
       "size": 2500,
       "operation": "Move",
       "current": {
-        "median": 1.0100002,
-        "p95": 1.46
+        "median": 0.79,
+        "p95": 1.0900002
       },
       "baseline": {
-        "median": 69.7449999,
-        "p95": 81.25
+        "median": 62.27,
+        "p95": 73.4549999
       },
       "initial": {
-        "median": 11.0599999,
-        "p95": 12.7350001
+        "median": 9.7550001,
+        "p95": 11.9350004
       }
     },
     {
       "size": 2500,
       "operation": "Resize",
       "current": {
-        "median": 0.7200003,
-        "p95": 0.9550004
+        "median": 0.6399999,
+        "p95": 0.8499999
       },
       "baseline": {
-        "median": 41.1849999,
-        "p95": 44.6950002
+        "median": 38.0999999,
+        "p95": 41.8250003
       },
       "initial": {
-        "median": 10.9949999,
-        "p95": 12.5699997
+        "median": 9.3250003,
+        "p95": 11.9649997
       }
     },
     {
       "size": 2500,
       "operation": "Add at position",
       "current": {
-        "median": 0.8700004,
-        "p95": 1.6099997
+        "median": 0.7649999,
+        "p95": 0.9299998
       },
       "baseline": {
-        "median": 68.8800001,
-        "p95": 81.0749998
+        "median": 61.6950002,
+        "p95": 70.5250001
       },
       "initial": {
-        "median": 11.2749996,
-        "p95": 13.355
+        "median": 9.2800002,
+        "p95": 10.4549999
       }
     },
     {
       "size": 2500,
       "operation": "Remove one",
       "current": {
-        "median": 0.8099999,
-        "p95": 1.2850003
+        "median": 0.7249999,
+        "p95": 0.8850002
       },
       "baseline": {
-        "median": 41.7150002,
-        "p95": 45.585
+        "median": 38.0999999,
+        "p95": 41.5150003
       },
       "initial": {
-        "median": 10.8049998,
-        "p95": 13.105
+        "median": 9.1099997,
+        "p95": 10.4749999
       }
     },
     {
       "size": 2500,
       "operation": "Auto-place",
       "current": {
-        "median": 0.8049998,
-        "p95": 2.0750003
+        "median": 0.7150002,
+        "p95": 2.0949998
       },
       "baseline": {
-        "median": 69.75,
-        "p95": 86.96
+        "median": 62.21,
+        "p95": 70.3000002
       },
       "initial": {
-        "median": 11.0299997,
-        "p95": 13.3349996
+        "median": 9.3600001,
+        "p95": 10.8600001
       }
     },
     {
       "size": 2500,
+      "operation": "Area queries ×256",
+      "current": {
+        "median": 0.0150003,
+        "p95": 0.0349998
+      },
+      "baseline": {
+        "median": 3.875,
+        "p95": 4.1750002
+      },
+      "initial": {
+        "median": 16.5,
+        "p95": 17.8500004
+      }
+    },
+    {
+      "size": 2500,
+      "operation": "Serialize",
+      "current": {
+        "median": 0.5800004,
+        "p95": 0.8500004
+      },
+      "baseline": {
+        "median": 2.1799998,
+        "p95": 3.48
+      },
+      "initial": {
+        "median": 0.9200001,
+        "p95": 1.0699997
+      }
+    },
+    {
+      "size": 2500,
+      "operation": "Remove all",
+      "current": {
+        "median": 2.2799997,
+        "p95": 2.7049999
+      },
+      "baseline": {
+        "median": 7.5999999,
+        "p95": 14.4549999
+      },
+      "initial": {
+        "median": 2.9499998,
+        "p95": 3.375
+      }
+    },
+    {
+      "size": 5000,
+      "operation": "Load",
+      "current": {
+        "median": 38.3600001,
+        "p95": 46.4250002
+      }
+    },
+    {
+      "size": 5000,
+      "operation": "Move",
+      "current": {
+        "median": 1.8849998,
+        "p95": 2.835
+      }
+    },
+    {
+      "size": 5000,
+      "operation": "Resize",
+      "current": {
+        "median": 1.4699998,
+        "p95": 1.7599998
+      }
+    },
+    {
+      "size": 5000,
+      "operation": "Add at position",
+      "current": {
+        "median": 1.5650001,
+        "p95": 2.085
+      }
+    },
+    {
+      "size": 5000,
+      "operation": "Remove one",
+      "current": {
+        "median": 1.5650001,
+        "p95": 2.0450001
+      }
+    },
+    {
+      "size": 5000,
+      "operation": "Auto-place",
+      "current": {
+        "median": 1.5,
+        "p95": 2.2099996
+      }
+    },
+    {
+      "size": 5000,
+      "operation": "Area queries ×256",
+      "current": {
+        "median": 0.0149999,
+        "p95": 0.0349998
+      }
+    },
+    {
+      "size": 5000,
+      "operation": "Serialize",
+      "current": {
+        "median": 1.0749998,
+        "p95": 1.4549999
+      }
+    },
+    {
+      "size": 5000,
+      "operation": "Remove all",
+      "current": {
+        "median": 4.6500001,
+        "p95": 5.2400002
+      }
+    },
+    {
+      "size": 10000,
+      "operation": "Load",
+      "current": {
+        "median": 78.3050003,
+        "p95": 103.9749999
+      }
+    },
+    {
+      "size": 10000,
+      "operation": "Move",
+      "current": {
+        "median": 4.3249998,
+        "p95": 6.1300001
+      }
+    },
+    {
+      "size": 10000,
+      "operation": "Resize",
+      "current": {
+        "median": 3.3199997,
+        "p95": 4.46
+      }
+    },
+    {
+      "size": 10000,
+      "operation": "Add at position",
+      "current": {
+        "median": 3.8500004,
+        "p95": 5.875
+      }
+    },
+    {
+      "size": 10000,
+      "operation": "Remove one",
+      "current": {
+        "median": 3.9899998,
+        "p95": 5.7550001
+      }
+    },
+    {
+      "size": 10000,
+      "operation": "Auto-place",
+      "current": {
+        "median": 3.8799996,
+        "p95": 8.4649997
+      }
+    },
+    {
+      "size": 10000,
       "operation": "Area queries ×256",
       "current": {
         "median": 0.02,
-        "p95": 0.04
-      },
-      "baseline": {
-        "median": 4.375,
-        "p95": 5.0349998
-      },
-      "initial": {
-        "median": 18.4549999,
-        "p95": 21.6950002
-      }
-    },
-    {
-      "size": 2500,
-      "operation": "Serialize",
-      "current": {
-        "median": 0.6849999,
-        "p95": 1.145
-      },
-      "baseline": {
-        "median": 2.5450001,
-        "p95": 4.4499998
-      },
-      "initial": {
-        "median": 1.0599999,
-        "p95": 1.29
-      }
-    },
-    {
-      "size": 2500,
-      "operation": "Remove all",
-      "current": {
-        "median": 2.7350001,
-        "p95": 3.54
-      },
-      "baseline": {
-        "median": 8.6750002,
-        "p95": 13.8499999
-      },
-      "initial": {
-        "median": 3.1149998,
-        "p95": 3.665
-      }
-    },
-    {
-      "size": 5000,
-      "operation": "Load",
-      "current": {
-        "median": 39.0150003,
-        "p95": 52.4099998
-      }
-    },
-    {
-      "size": 5000,
-      "operation": "Move",
-      "current": {
-        "median": 1.915,
-        "p95": 3.2800002
-      }
-    },
-    {
-      "size": 5000,
-      "operation": "Resize",
-      "current": {
-        "median": 1.5200005,
-        "p95": 2.73
-      }
-    },
-    {
-      "size": 5000,
-      "operation": "Add at position",
-      "current": {
-        "median": 1.9000001,
-        "p95": 3.0599999
-      }
-    },
-    {
-      "size": 5000,
-      "operation": "Remove one",
-      "current": {
-        "median": 1.7549996,
-        "p95": 2.6149998
-      }
-    },
-    {
-      "size": 5000,
-      "operation": "Auto-place",
-      "current": {
-        "median": 1.6349998,
-        "p95": 2.5149999
-      }
-    },
-    {
-      "size": 5000,
-      "operation": "Area queries ×256",
-      "current": {
-        "median": 0.02,
-        "p95": 0.0350003
-      }
-    },
-    {
-      "size": 5000,
-      "operation": "Serialize",
-      "current": {
-        "median": 1.125,
-        "p95": 1.5700002
-      }
-    },
-    {
-      "size": 5000,
-      "operation": "Remove all",
-      "current": {
-        "median": 5.1349998,
-        "p95": 5.8200002
-      }
-    },
-    {
-      "size": 10000,
-      "operation": "Load",
-      "current": {
-        "median": 85.5349998,
-        "p95": 114.6700001
-      }
-    },
-    {
-      "size": 10000,
-      "operation": "Move",
-      "current": {
-        "median": 6.3800001,
-        "p95": 7.5799999
-      }
-    },
-    {
-      "size": 10000,
-      "operation": "Resize",
-      "current": {
-        "median": 5.4650002,
-        "p95": 18.0049996
-      }
-    },
-    {
-      "size": 10000,
-      "operation": "Add at position",
-      "current": {
-        "median": 6.2850003,
-        "p95": 8.5950003
-      }
-    },
-    {
-      "size": 10000,
-      "operation": "Remove one",
-      "current": {
-        "median": 7.21,
-        "p95": 12.6199999
-      }
-    },
-    {
-      "size": 10000,
-      "operation": "Auto-place",
-      "current": {
-        "median": 6.5549998,
-        "p95": 8.8399997
-      }
-    },
-    {
-      "size": 10000,
-      "operation": "Area queries ×256",
-      "current": {
-        "median": 0.0250001,
-        "p95": 0.04
+        "p95": 0.0349998
       }
     },
     {
       "size": 10000,
       "operation": "Serialize",
       "current": {
-        "median": 2.52,
-        "p95": 3.2950001
+        "median": 2.0949998,
+        "p95": 2.9349999
       }
     },
     {
       "size": 10000,
       "operation": "Remove all",
       "current": {
-        "median": 11.0349998,
-        "p95": 13.1699996
+        "median": 9.3450003,
+        "p95": 10.25
       }
     }
   ],
@@ -1901,1000 +1901,1000 @@ export const measurements = {
       "size": 10,
       "operation": "Packed grid",
       "current": {
-        "median": 0.0002266,
-        "p95": 0.0005044
+        "median": 0.0002047,
+        "p95": 0.0004061
       },
       "initial": {
-        "median": 0.0012589,
-        "p95": 0.0038287
+        "median": 0.0010095,
+        "p95": 0.0023191
       }
     },
     {
       "size": 10,
       "operation": "Sparse rows",
       "current": {
-        "median": 0.0001667,
-        "p95": 0.0002273
+        "median": 0.0001276,
+        "p95": 0.0001718
       },
       "initial": {
-        "median": 0.0005025,
-        "p95": 0.0007479
+        "median": 0.0003832,
+        "p95": 0.0004479
       }
     },
     {
       "size": 10,
       "operation": "Locked obstacles",
       "current": {
-        "median": 0.0001409,
-        "p95": 0.0001955
+        "median": 0.0001155,
+        "p95": 0.0001633
       },
       "initial": {
-        "median": 0.0006003,
-        "p95": 0.0006884
+        "median": 0.0004787,
+        "p95": 0.0005378
       }
     },
     {
       "size": 10,
       "operation": "Automatic placement",
       "current": {
-        "median": 0.0005664,
-        "p95": 0.0006725
+        "median": 0.000475,
+        "p95": 0.0005321
       },
       "initial": {
-        "median": 0.0006191,
-        "p95": 0.0007718
+        "median": 0.0004994,
+        "p95": 0.0005513
       }
     },
     {
       "size": 10,
       "operation": "Mixed-size auto-placement",
       "current": {
-        "median": 0.0008071,
-        "p95": 0.0008707
+        "median": 0.0006194,
+        "p95": 0.0006688
       },
       "initial": {
-        "median": 0.0007535,
-        "p95": 0.0008972
+        "median": 0.0006053,
+        "p95": 0.0007143
       }
     },
     {
       "size": 10,
       "operation": "Random sizes and locks",
       "current": {
-        "median": 0.0009673,
-        "p95": 0.001136
+        "median": 0.0008279,
+        "p95": 0.000932
       },
       "initial": {
-        "median": 0.0008499,
-        "p95": 0.0010003
+        "median": 0.0006513,
+        "p95": 0.0007286
       }
     },
     {
       "size": 10,
       "operation": "Compact",
       "current": {
-        "median": 0.0005174,
-        "p95": 0.0006042
+        "median": 0.0005516,
+        "p95": 0.0009062
       },
       "initial": {
-        "median": 0.0006057,
-        "p95": 0.0007672
+        "median": 0.0005028,
+        "p95": 0.00059
       }
     },
     {
       "size": 10,
       "operation": "List reflow",
       "current": {
-        "median": 0.0005178,
-        "p95": 0.0005926
+        "median": 0.0005965,
+        "p95": 0.000926
       },
       "initial": {
-        "median": 0.0004729,
-        "p95": 0.0006244
+        "median": 0.0004534,
+        "p95": 0.0008028
       }
     },
     {
       "size": 10,
       "operation": "Collision chain",
       "current": {
-        "median": 0.0004264,
-        "p95": 0.0005129
+        "median": 0.0004024,
+        "p95": 0.0009381
       },
       "initial": {
-        "median": 0.0005488,
-        "p95": 0.0006156
+        "median": 0.000545,
+        "p95": 0.0008313
       }
     },
     {
       "size": 10,
       "operation": "Identical origins",
       "current": {
-        "median": 0.000435,
-        "p95": 0.0005508
+        "median": 0.0003758,
+        "p95": 0.0004567
       },
       "initial": {
-        "median": 0.000857,
-        "p95": 0.0009667
+        "median": 0.0007327,
+        "p95": 0.0008558
       }
     },
     {
       "size": 10,
       "operation": "12 → 1 column",
       "current": {
-        "median": 0.0004087,
-        "p95": 0.000574
+        "median": 0.00035,
+        "p95": 0.0004112
       },
       "initial": {
-        "median": 0.0008732,
-        "p95": 0.0010134
+        "median": 0.0007461,
+        "p95": 0.0008209
       }
     },
     {
       "size": 100,
       "operation": "Packed grid",
       "current": {
-        "median": 0.0004541,
-        "p95": 0.0005597
+        "median": 0.0003696,
+        "p95": 0.0004555
       },
       "initial": {
-        "median": 0.0129341,
-        "p95": 0.0137727
+        "median": 0.0109372,
+        "p95": 0.0134583
       }
     },
     {
       "size": 100,
       "operation": "Sparse rows",
       "current": {
-        "median": 0.0033291,
-        "p95": 0.0038227
+        "median": 0.0025836,
+        "p95": 0.0027233
       },
       "initial": {
-        "median": 0.0140054,
-        "p95": 0.0153801
+        "median": 0.011116,
+        "p95": 0.0114172
       }
     },
     {
       "size": 100,
       "operation": "Locked obstacles",
       "current": {
-        "median": 0.0004515,
-        "p95": 0.0006273
+        "median": 0.0003624,
+        "p95": 0.000415
       },
       "initial": {
-        "median": 0.0143014,
-        "p95": 0.0158767
+        "median": 0.0115181,
+        "p95": 0.0119993
       }
     },
     {
       "size": 100,
       "operation": "Automatic placement",
       "current": {
-        "median": 0.0028461,
-        "p95": 0.0031244
+        "median": 0.0024515,
+        "p95": 0.0025159
       },
       "initial": {
-        "median": 0.0207708,
-        "p95": 0.0226866
+        "median": 0.0174212,
+        "p95": 0.0179289
       }
     },
     {
       "size": 100,
       "operation": "Mixed-size auto-placement",
       "current": {
-        "median": 0.0099876,
-        "p95": 0.0128581
+        "median": 0.0081811,
+        "p95": 0.0093481
       },
       "initial": {
-        "median": 0.1432222,
-        "p95": 0.1700417
+        "median": 0.1108483,
+        "p95": 0.1305179
       }
     },
     {
       "size": 100,
       "operation": "Random sizes and locks",
       "current": {
-        "median": 0.0099456,
-        "p95": 0.0122007
+        "median": 0.0077201,
+        "p95": 0.0078847
       },
       "initial": {
-        "median": 0.0534102,
-        "p95": 0.0659904
+        "median": 0.0424609,
+        "p95": 0.0471381
       }
     },
     {
       "size": 100,
       "operation": "Compact",
       "current": {
-        "median": 0.0033042,
-        "p95": 0.0038038
+        "median": 0.002695,
+        "p95": 0.0028377
       },
       "initial": {
-        "median": 0.0186336,
-        "p95": 0.0220371
+        "median": 0.015102,
+        "p95": 0.0154928
       }
     },
     {
       "size": 100,
       "operation": "List reflow",
       "current": {
-        "median": 0.0036152,
-        "p95": 0.0042286
+        "median": 0.0027476,
+        "p95": 0.0029122
       },
       "initial": {
-        "median": 0.0112125,
-        "p95": 0.0121083
+        "median": 0.0086932,
+        "p95": 0.0088856
       }
     },
     {
       "size": 100,
       "operation": "Collision chain",
       "current": {
-        "median": 0.0027859,
-        "p95": 0.0031671
+        "median": 0.002083,
+        "p95": 0.0021752
       },
       "initial": {
-        "median": 0.0243494,
-        "p95": 0.0278504
+        "median": 0.0180621,
+        "p95": 0.0183042
       }
     },
     {
       "size": 100,
       "operation": "Identical origins",
       "current": {
-        "median": 0.0028514,
-        "p95": 0.0032209
+        "median": 0.0020914,
+        "p95": 0.0022193
       },
       "initial": {
-        "median": 0.4984165,
-        "p95": 0.578917
+        "median": 0.3666665,
+        "p95": 0.377125
       }
     },
     {
       "size": 100,
       "operation": "12 → 1 column",
       "current": {
-        "median": 0.0027936,
-        "p95": 0.0031042
+        "median": 0.0022149,
+        "p95": 0.0023176
       },
       "initial": {
-        "median": 0.453604,
-        "p95": 0.5310835
+        "median": 0.3311668,
+        "p95": 0.34175
       }
     },
     {
       "size": 500,
       "operation": "Packed grid",
       "current": {
-        "median": 0.001789,
-        "p95": 0.0020747
+        "median": 0.0014366,
+        "p95": 0.0015236
       },
       "initial": {
-        "median": 0.275646,
-        "p95": 0.278153
+        "median": 0.2234114,
+        "p95": 0.2262707
       }
     },
     {
       "size": 500,
       "operation": "Sparse rows",
       "current": {
-        "median": 0.0163164,
-        "p95": 0.0176798
+        "median": 0.0135029,
+        "p95": 0.0138936
       },
       "initial": {
-        "median": 0.27725,
-        "p95": 0.28375
+        "median": 0.2202395,
+        "p95": 0.2230312
       }
     },
     {
       "size": 500,
       "operation": "Locked obstacles",
       "current": {
-        "median": 0.0017489,
-        "p95": 0.0019465
+        "median": 0.001427,
+        "p95": 0.0015234
       },
       "initial": {
-        "median": 0.291132,
-        "p95": 0.3058193
+        "median": 0.23925,
+        "p95": 0.2448887
       }
     },
     {
       "size": 500,
       "operation": "Automatic placement",
       "current": {
-        "median": 0.0146488,
-        "p95": 0.0160675
+        "median": 0.0111175,
+        "p95": 0.0114118
       },
       "initial": {
-        "median": 0.4770208,
-        "p95": 0.5333125
+        "median": 0.3641458,
+        "p95": 0.3731875
       }
     },
     {
       "size": 500,
       "operation": "Mixed-size auto-placement",
       "current": {
-        "median": 0.0570506,
-        "p95": 0.0915536
+        "median": 0.0440667,
+        "p95": 0.0452958
       },
       "initial": {
-        "median": 10.3097915,
-        "p95": 11.41325
+        "median": 7.7593955,
+        "p95": 7.948625
       }
     },
     {
       "size": 500,
       "operation": "Random sizes and locks",
       "current": {
-        "median": 0.1041708,
-        "p95": 0.1693
+        "median": 0.0795918,
+        "p95": 0.081475
       },
       "initial": {
-        "median": 5.23775,
-        "p95": 5.409333
+        "median": 4.2524165,
+        "p95": 4.355458
       }
     },
     {
       "size": 500,
       "operation": "Compact",
       "current": {
-        "median": 0.0165435,
-        "p95": 0.0198333
+        "median": 0.0126224,
+        "p95": 0.0129583
       },
       "initial": {
-        "median": 0.385802,
-        "p95": 0.424646
+        "median": 0.2981665,
+        "p95": 0.301764
       }
     },
     {
       "size": 500,
       "operation": "List reflow",
       "current": {
-        "median": 0.0154466,
-        "p95": 0.0169006
+        "median": 0.012857,
+        "p95": 0.0138271
       },
       "initial": {
-        "median": 0.1939916,
-        "p95": 0.217075
+        "median": 0.1531354,
+        "p95": 0.1574305
       }
     },
     {
       "size": 500,
       "operation": "Collision chain",
       "current": {
-        "median": 0.0114212,
-        "p95": 0.0119854
+        "median": 0.0097849,
+        "p95": 0.013549
       },
       "initial": {
-        "median": 0.4778125,
-        "p95": 0.584708
+        "median": 0.406302,
+        "p95": 0.421604
       }
     },
     {
       "size": 500,
       "operation": "Identical origins",
       "current": {
-        "median": 0.0145704,
-        "p95": 0.0220596
+        "median": 0.0095492,
+        "p95": 0.0098855
       },
       "initial": {
-        "median": 48.526042,
-        "p95": 55.529625
+        "median": 42.1034375,
+        "p95": 42.552667
       }
     },
     {
       "size": 500,
       "operation": "12 → 1 column",
       "current": {
-        "median": 0.0119551,
-        "p95": 0.0183449
+        "median": 0.0103993,
+        "p95": 0.0107149
       },
       "initial": {
-        "median": 46.146271,
-        "p95": 64.105958
+        "median": 38.867479,
+        "p95": 40.177875
       }
     },
     {
       "size": 1000,
       "operation": "Packed grid",
       "current": {
-        "median": 0.0039683,
-        "p95": 0.0116212
+        "median": 0.0027559,
+        "p95": 0.0029426
       },
       "initial": {
-        "median": 1.208938,
-        "p95": 1.651917
+        "median": 0.8682705,
+        "p95": 0.894125
       }
     },
     {
       "size": 1000,
       "operation": "Sparse rows",
       "current": {
-        "median": 0.029541,
-        "p95": 0.0414889
+        "median": 0.0266648,
+        "p95": 0.0285555
       },
       "initial": {
-        "median": 1.229646,
-        "p95": 1.634
+        "median": 0.868292,
+        "p95": 0.888125
       }
     },
     {
       "size": 1000,
       "operation": "Locked obstacles",
       "current": {
-        "median": 0.003336,
-        "p95": 0.0045265
+        "median": 0.0027577,
+        "p95": 0.0027908
       },
       "initial": {
-        "median": 1.0821045,
-        "p95": 1.431958
+        "median": 0.9335005,
+        "p95": 0.947416
       }
     },
     {
       "size": 1000,
       "operation": "Automatic placement",
       "current": {
-        "median": 0.0242661,
-        "p95": 0.0267097
+        "median": 0.0225785,
+        "p95": 0.0232461
       },
       "initial": {
-        "median": 1.539354,
-        "p95": 1.908458
+        "median": 1.419292,
+        "p95": 1.460708
       }
     },
     {
       "size": 1000,
       "operation": "Mixed-size auto-placement",
       "current": {
-        "median": 0.0933177,
-        "p95": 0.1821458
+        "median": 0.0912749,
+        "p95": 0.1204666
       },
       "initial": {
-        "median": 58.2868125,
-        "p95": 61.984291
+        "median": 55.7043955,
+        "p95": 56.563792
       }
     },
     {
       "size": 1000,
       "operation": "Random sizes and locks",
       "current": {
-        "median": 0.2713128,
-        "p95": 0.4357705
+        "median": 0.2455418,
+        "p95": 0.432896
       },
       "initial": {
-        "median": 41.0610835,
-        "p95": 41.771667
+        "median": 39.9099585,
+        "p95": 40.489125
       }
     },
     {
       "size": 1000,
       "operation": "Compact",
       "current": {
-        "median": 0.0251222,
-        "p95": 0.0288301
+        "median": 0.0249145,
+        "p95": 0.025648
       },
       "initial": {
-        "median": 1.0932505,
-        "p95": 1.164834
+        "median": 1.138646,
+        "p95": 1.158125
       }
     },
     {
       "size": 1000,
       "operation": "List reflow",
       "current": {
-        "median": 0.0257111,
-        "p95": 0.0324166
+        "median": 0.0254523,
+        "p95": 0.0260296
       },
       "initial": {
-        "median": 0.55225,
-        "p95": 0.557166
+        "median": 0.5728745,
+        "p95": 0.582833
       }
     },
     {
       "size": 1000,
       "operation": "Collision chain",
       "current": {
-        "median": 0.0192708,
-        "p95": 0.021808
+        "median": 0.0189067,
+        "p95": 0.0194343
       },
       "initial": {
-        "median": 1.587,
-        "p95": 1.795834
+        "median": 1.562375,
+        "p95": 1.601417
       }
     },
     {
       "size": 1000,
       "operation": "Identical origins",
       "current": {
-        "median": 0.0192163,
-        "p95": 0.0202996
+        "median": 0.0191189,
+        "p95": 0.0195286
       }
     },
     {
       "size": 1000,
       "operation": "12 → 1 column",
       "current": {
-        "median": 0.0209109,
-        "p95": 0.023836
+        "median": 0.0206999,
+        "p95": 0.0213546
       }
     },
     {
       "size": 2500,
       "operation": "Packed grid",
       "current": {
-        "median": 0.0073705,
-        "p95": 0.0095444
+        "median": 0.007483,
+        "p95": 0.0077734
       }
     },
     {
       "size": 2500,
       "operation": "Sparse rows",
       "current": {
-        "median": 0.0762388,
-        "p95": 0.0774262
+        "median": 0.0769792,
+        "p95": 0.078484
       }
     },
     {
       "size": 2500,
       "operation": "Locked obstacles",
       "current": {
-        "median": 0.0073723,
-        "p95": 0.0081142
+        "median": 0.0073762,
+        "p95": 0.0077514
       }
     },
     {
       "size": 2500,
       "operation": "Automatic placement",
       "current": {
-        "median": 0.0560257,
-        "p95": 0.0744779
+        "median": 0.0562414,
+        "p95": 0.0570416
       }
     },
     {
       "size": 2500,
       "operation": "Mixed-size auto-placement",
       "current": {
-        "median": 0.476209,
-        "p95": 0.52375
+        "median": 0.432437,
+        "p95": 0.541875
       }
     },
     {
       "size": 2500,
       "operation": "Random sizes and locks",
       "current": {
-        "median": 1.264854,
-        "p95": 1.424792
+        "median": 1.240042,
+        "p95": 1.336666
       }
     },
     {
       "size": 2500,
       "operation": "Compact",
       "current": {
-        "median": 0.0636972,
-        "p95": 0.0841139
+        "median": 0.0633841,
+        "p95": 0.0652213
       }
     },
     {
       "size": 2500,
       "operation": "List reflow",
       "current": {
-        "median": 0.0649194,
-        "p95": 0.0836111
+        "median": 0.0640986,
+        "p95": 0.0668555
       }
     },
     {
       "size": 2500,
       "operation": "Collision chain",
       "current": {
-        "median": 0.0487167,
-        "p95": 0.061925
+        "median": 0.0471854,
+        "p95": 0.0495146
       }
     },
     {
       "size": 2500,
       "operation": "Identical origins",
       "current": {
-        "median": 0.0487656,
-        "p95": 0.0515709
+        "median": 0.0477896,
+        "p95": 0.0486021
       }
     },
     {
       "size": 2500,
       "operation": "12 → 1 column",
       "current": {
-        "median": 0.0519942,
-        "p95": 0.0611157
+        "median": 0.0515055,
+        "p95": 0.053136
       }
     },
     {
       "size": 5000,
       "operation": "Packed grid",
       "current": {
-        "median": 0.0149511,
-        "p95": 0.0153617
+        "median": 0.0149184,
+        "p95": 0.015147
       }
     },
     {
       "size": 5000,
       "operation": "Sparse rows",
       "current": {
-        "median": 0.1640709,
-        "p95": 0.1685166
+        "median": 0.1582639,
+        "p95": 0.169514
       }
     },
     {
       "size": 5000,
       "operation": "Locked obstacles",
       "current": {
-        "median": 0.0149571,
-        "p95": 0.0152923
+        "median": 0.0149319,
+        "p95": 0.0152799
       }
     },
     {
       "size": 5000,
       "operation": "Automatic placement",
       "current": {
-        "median": 0.1125052,
-        "p95": 0.1349896
+        "median": 0.1137239,
+        "p95": 0.1171198
       }
     },
     {
       "size": 5000,
       "operation": "Mixed-size auto-placement",
       "current": {
-        "median": 1.0468125,
-        "p95": 1.164
+        "median": 1.009646,
+        "p95": 1.042792
       }
     },
     {
       "size": 5000,
       "operation": "Random sizes and locks",
       "current": {
-        "median": 3.2732495,
-        "p95": 3.484167
+        "median": 3.1908545,
+        "p95": 3.393333
       }
     },
     {
       "size": 5000,
       "operation": "Compact",
       "current": {
-        "median": 0.1272167,
-        "p95": 0.1707166
+        "median": 0.1272768,
+        "p95": 0.1296489
       }
     },
     {
       "size": 5000,
       "operation": "List reflow",
       "current": {
-        "median": 0.1346071,
-        "p95": 0.138631
+        "median": 0.1287798,
+        "p95": 0.1325893
       }
     },
     {
       "size": 5000,
       "operation": "Collision chain",
       "current": {
-        "median": 0.0996852,
-        "p95": 0.1095833
+        "median": 0.0946312,
+        "p95": 0.096675
       }
     },
     {
       "size": 5000,
       "operation": "Identical origins",
       "current": {
-        "median": 0.1023194,
-        "p95": 0.1061019
+        "median": 0.0955334,
+        "p95": 0.0970083
       }
     },
     {
       "size": 5000,
       "operation": "12 → 1 column",
       "current": {
-        "median": 0.1098518,
-        "p95": 0.1304538
+        "median": 0.1028032,
+        "p95": 0.1051759
       }
     },
     {
       "size": 10000,
       "operation": "Packed grid",
       "current": {
-        "median": 0.0293422,
-        "p95": 0.0297757
+        "median": 0.0289556,
+        "p95": 0.0301344
       }
     },
     {
       "size": 10000,
       "operation": "Sparse rows",
       "current": {
-        "median": 0.331229,
-        "p95": 0.3722085
+        "median": 0.3545622,
+        "p95": 0.363125
       }
     },
     {
       "size": 10000,
       "operation": "Locked obstacles",
       "current": {
-        "median": 0.0284773,
-        "p95": 0.0327386
+        "median": 0.0277942,
+        "p95": 0.0287071
       }
     },
     {
       "size": 10000,
       "operation": "Automatic placement",
       "current": {
-        "median": 0.2230416,
-        "p95": 0.2287603
+        "median": 0.2235938,
+        "p95": 0.2282813
       }
     },
     {
       "size": 10000,
       "operation": "Mixed-size auto-placement",
       "current": {
-        "median": 2.4973955,
-        "p95": 2.9175
+        "median": 2.449188,
+        "p95": 2.495708
       }
     },
     {
       "size": 10000,
       "operation": "Random sizes and locks",
       "current": {
-        "median": 7.598271,
-        "p95": 7.916416
+        "median": 7.372479,
+        "p95": 7.526083
       }
     },
     {
       "size": 10000,
       "operation": "Compact",
       "current": {
-        "median": 0.2513193,
-        "p95": 0.268278
+        "median": 0.2547152,
+        "p95": 0.2676667
       }
     },
     {
       "size": 10000,
       "operation": "List reflow",
       "current": {
-        "median": 0.2558542,
-        "p95": 0.3068887
+        "median": 0.253474,
+        "p95": 0.25825
       }
     },
     {
       "size": 10000,
       "operation": "Collision chain",
       "current": {
-        "median": 0.1882458,
-        "p95": 0.240275
+        "median": 0.1887125,
+        "p95": 0.1931916
       }
     },
     {
       "size": 10000,
       "operation": "Identical origins",
       "current": {
-        "median": 0.1913209,
-        "p95": 0.2330166
+        "median": 0.1905208,
+        "p95": 0.194525
       }
     },
     {
       "size": 10000,
       "operation": "12 → 1 column",
       "current": {
-        "median": 0.2052032,
-        "p95": 0.2176043
+        "median": 0.203698,
+        "p95": 0.2076457
       }
     },
     {
       "size": 25000,
       "operation": "Packed grid",
       "current": {
-        "median": 0.0712309,
-        "p95": 0.07375
+        "median": 0.0720945,
+        "p95": 0.1207532
       }
     },
     {
       "size": 25000,
       "operation": "Sparse rows",
+      "current": {
+        "median": 0.9835,
+        "p95": 1.0285
+      }
+    },
+    {
+      "size": 25000,
+      "operation": "Locked obstacles",
+      "current": {
+        "median": 0.0699824,
+        "p95": 0.0720065
+      }
+    },
+    {
+      "size": 25000,
+      "operation": "Automatic placement",
+      "current": {
+        "median": 0.553208,
+        "p95": 0.565542
+      }
+    },
+    {
+      "size": 25000,
+      "operation": "Compact",
+      "current": {
+        "median": 0.627833,
+        "p95": 0.646417
+      }
+    },
+    {
+      "size": 25000,
+      "operation": "List reflow",
+      "current": {
+        "median": 0.636708,
+        "p95": 0.647583
+      }
+    },
+    {
+      "size": 25000,
+      "operation": "Collision chain",
+      "current": {
+        "median": 0.4745,
+        "p95": 0.4835835
+      }
+    },
+    {
+      "size": 25000,
+      "operation": "Identical origins",
+      "current": {
+        "median": 0.4764478,
+        "p95": 0.48875
+      }
+    },
+    {
+      "size": 25000,
+      "operation": "12 → 1 column",
+      "current": {
+        "median": 0.5088125,
+        "p95": 0.517834
+      }
+    },
+    {
+      "size": 50000,
+      "operation": "Packed grid",
+      "current": {
+        "median": 0.1428958,
+        "p95": 0.1474445
+      }
+    },
+    {
+      "size": 50000,
+      "operation": "Sparse rows",
+      "current": {
+        "median": 2.1311455,
+        "p95": 2.171167
+      }
+    },
+    {
+      "size": 50000,
+      "operation": "Locked obstacles",
+      "current": {
+        "median": 0.1406489,
+        "p95": 0.1438513
+      }
+    },
+    {
+      "size": 50000,
+      "operation": "Automatic placement",
+      "current": {
+        "median": 1.119208,
+        "p95": 1.142291
+      }
+    },
+    {
+      "size": 50000,
+      "operation": "Compact",
+      "current": {
+        "median": 1.260208,
+        "p95": 1.327042
+      }
+    },
+    {
+      "size": 50000,
+      "operation": "List reflow",
+      "current": {
+        "median": 1.283042,
+        "p95": 1.318542
+      }
+    },
+    {
+      "size": 50000,
+      "operation": "Collision chain",
       "current": {
         "median": 0.9498335,
-        "p95": 1.026583
-      }
-    },
-    {
-      "size": 25000,
-      "operation": "Locked obstacles",
-      "current": {
-        "median": 0.0721545,
-        "p95": 0.0798611
-      }
-    },
-    {
-      "size": 25000,
-      "operation": "Automatic placement",
-      "current": {
-        "median": 0.5574585,
-        "p95": 0.57975
-      }
-    },
-    {
-      "size": 25000,
-      "operation": "Compact",
-      "current": {
-        "median": 0.6279585,
-        "p95": 0.645292
-      }
-    },
-    {
-      "size": 25000,
-      "operation": "List reflow",
-      "current": {
-        "median": 0.637083,
-        "p95": 0.919375
-      }
-    },
-    {
-      "size": 25000,
-      "operation": "Collision chain",
-      "current": {
-        "median": 0.4853125,
-        "p95": 0.630729
-      }
-    },
-    {
-      "size": 25000,
-      "operation": "Identical origins",
-      "current": {
-        "median": 0.5108545,
-        "p95": 0.590542
-      }
-    },
-    {
-      "size": 25000,
-      "operation": "12 → 1 column",
-      "current": {
-        "median": 0.5455,
-        "p95": 0.726667
-      }
-    },
-    {
-      "size": 50000,
-      "operation": "Packed grid",
-      "current": {
-        "median": 0.1558209,
-        "p95": 0.2002166
-      }
-    },
-    {
-      "size": 50000,
-      "operation": "Sparse rows",
-      "current": {
-        "median": 1.921833,
-        "p95": 2.53325
-      }
-    },
-    {
-      "size": 50000,
-      "operation": "Locked obstacles",
-      "current": {
-        "median": 0.1541492,
-        "p95": 0.2079723
-      }
-    },
-    {
-      "size": 50000,
-      "operation": "Automatic placement",
-      "current": {
-        "median": 1.1849375,
-        "p95": 1.240083
-      }
-    },
-    {
-      "size": 50000,
-      "operation": "Compact",
-      "current": {
-        "median": 1.340813,
-        "p95": 1.393583
-      }
-    },
-    {
-      "size": 50000,
-      "operation": "List reflow",
-      "current": {
-        "median": 1.380708,
-        "p95": 1.511958
-      }
-    },
-    {
-      "size": 50000,
-      "operation": "Collision chain",
-      "current": {
-        "median": 1.0042915,
-        "p95": 1.119666
+        "p95": 0.960084
       }
     },
     {
       "size": 50000,
       "operation": "Identical origins",
       "current": {
-        "median": 0.9937705,
-        "p95": 1.210375
+        "median": 0.9631665,
+        "p95": 0.982458
       }
     },
     {
       "size": 50000,
       "operation": "12 → 1 column",
       "current": {
-        "median": 1.118708,
-        "p95": 1.397666
+        "median": 1.0811255,
+        "p95": 1.111792
       }
     },
     {
       "size": 100000,
       "operation": "Packed grid",
       "current": {
-        "median": 0.3099165,
-        "p95": 0.328417
+        "median": 0.3083855,
+        "p95": 0.323083
       }
     },
     {
       "size": 100000,
       "operation": "Sparse rows",
       "current": {
-        "median": 4.2885215,
-        "p95": 4.929375
+        "median": 3.6283965,
+        "p95": 5.010833
       }
     },
     {
       "size": 100000,
       "operation": "Locked obstacles",
       "current": {
-        "median": 0.3031875,
-        "p95": 0.3837637
+        "median": 0.287118,
+        "p95": 0.2941667
       }
     },
     {
       "size": 100000,
       "operation": "Automatic placement",
       "current": {
-        "median": 2.449625,
-        "p95": 2.785166
+        "median": 2.242,
+        "p95": 2.2635
       }
     },
     {
       "size": 100000,
       "operation": "Compact",
       "current": {
-        "median": 2.813708,
-        "p95": 3.6585
+        "median": 2.504104,
+        "p95": 2.557167
       }
     },
     {
       "size": 100000,
       "operation": "List reflow",
       "current": {
-        "median": 2.807708,
-        "p95": 3.060083
+        "median": 2.5762705,
+        "p95": 2.594375
       }
     },
     {
       "size": 100000,
       "operation": "Collision chain",
       "current": {
-        "median": 2.159729,
-        "p95": 2.476167
+        "median": 1.936271,
+        "p95": 2.020708
       }
     },
     {
       "size": 100000,
       "operation": "Identical origins",
       "current": {
-        "median": 2.0926875,
-        "p95": 2.446125
+        "median": 1.9801245,
+        "p95": 2.041292
       }
     },
     {
       "size": 100000,
       "operation": "12 → 1 column",
       "current": {
-        "median": 2.261229,
-        "p95": 2.546583
+        "median": 2.0909785,
+        "p95": 2.109666
       }
     }
   ],
@@ -2903,12 +2903,12 @@ export const measurements = {
       "size": 20,
       "operation": "RTL mixed load",
       "current": {
-        "median": 0.1825001,
-        "p95": 0.2449999
+        "median": 0.1950002,
+        "p95": 0.3199997
       },
       "baseline": {
-        "median": 0.3250003,
-        "p95": 0.6849999
+        "median": 0.3425,
+        "p95": 0.6750002
       }
     },
     {
@@ -2927,228 +2927,228 @@ export const measurements = {
       "size": 20,
       "operation": "Reload serialized state",
       "current": {
-        "median": 0.02,
-        "p95": 0.0300002
-      },
-      "baseline": {
-        "median": 0.21,
-        "p95": 0.2449999
-      }
-    },
-    {
-      "size": 20,
-      "operation": "Resize through stack",
-      "current": {
-        "median": 0.0525,
-        "p95": 0.085
-      },
-      "baseline": {
-        "median": 0.1775,
-        "p95": 0.2049999
-      }
-    },
-    {
-      "size": 20,
-      "operation": "Remove stack head",
-      "current": {
-        "median": 0.0500002,
-        "p95": 0.0750003
-      },
-      "baseline": {
-        "median": 0.135,
-        "p95": 0.1500001
-      }
-    },
-    {
-      "size": 20,
-      "operation": "Sparse float load",
-      "current": {
-        "median": 0.145,
-        "p95": 0.2049999
-      },
-      "baseline": {
-        "median": 0.29,
-        "p95": 0.3499999
-      }
-    },
-    {
-      "size": 20,
-      "operation": "Enable gravity",
-      "current": {
-        "median": 0.0300002,
+        "median": 0.0250001,
         "p95": 0.04
       },
       "baseline": {
-        "median": 0.0700002,
-        "p95": 0.1100001
+        "median": 0.2225001,
+        "p95": 0.2800002
       }
     },
     {
-      "size": 100,
-      "operation": "RTL mixed load",
-      "current": {
-        "median": 0.7674999,
-        "p95": 0.9549999
-      },
-      "baseline": {
-        "median": 1.6074998,
-        "p95": 1.7800002
-      }
-    },
-    {
-      "size": 100,
-      "operation": "Reject over capacity",
-      "current": {
-        "median": 0.0149999,
-        "p95": 0.0250001
-      },
-      "baseline": {
-        "median": 0.3299999,
-        "p95": 0.3650002
-      }
-    },
-    {
-      "size": 100,
-      "operation": "Reload serialized state",
-      "current": {
-        "median": 0.0650001,
-        "p95": 0.085
-      },
-      "baseline": {
-        "median": 3.5424998,
-        "p95": 4.4850001
-      }
-    },
-    {
-      "size": 100,
+      "size": 20,
       "operation": "Resize through stack",
       "current": {
-        "median": 0.1925001,
+        "median": 0.0650001,
+        "p95": 0.0949998
+      },
+      "baseline": {
+        "median": 0.1825001,
+        "p95": 0.2249999
+      }
+    },
+    {
+      "size": 20,
+      "operation": "Remove stack head",
+      "current": {
+        "median": 0.0599999,
+        "p95": 0.0899997
+      },
+      "baseline": {
+        "median": 0.1349998,
+        "p95": 0.1599998
+      }
+    },
+    {
+      "size": 20,
+      "operation": "Sparse float load",
+      "current": {
+        "median": 0.1674998,
         "p95": 0.25
       },
       "baseline": {
-        "median": 1.2125001,
-        "p95": 1.355
+        "median": 0.3000002,
+        "p95": 0.3500004
+      }
+    },
+    {
+      "size": 20,
+      "operation": "Enable gravity",
+      "current": {
+        "median": 0.0350001,
+        "p95": 0.0549998
+      },
+      "baseline": {
+        "median": 0.0699999,
+        "p95": 0.4000001
+      }
+    },
+    {
+      "size": 100,
+      "operation": "RTL mixed load",
+      "current": {
+        "median": 0.9075003,
+        "p95": 1.2150002
+      },
+      "baseline": {
+        "median": 1.7449999,
+        "p95": 2.7349997
+      }
+    },
+    {
+      "size": 100,
+      "operation": "Reject over capacity",
+      "current": {
+        "median": 0.0225003,
+        "p95": 0.0300002
+      },
+      "baseline": {
+        "median": 0.3375001,
+        "p95": 0.46
+      }
+    },
+    {
+      "size": 100,
+      "operation": "Reload serialized state",
+      "current": {
+        "median": 0.0775001,
+        "p95": 0.1149998
+      },
+      "baseline": {
+        "median": 3.7225001,
+        "p95": 5.2399998
+      }
+    },
+    {
+      "size": 100,
+      "operation": "Resize through stack",
+      "current": {
+        "median": 0.2275,
+        "p95": 0.3099999
+      },
+      "baseline": {
+        "median": 1.355,
+        "p95": 2.3500004
       }
     },
     {
       "size": 100,
       "operation": "Remove stack head",
       "current": {
-        "median": 0.1900001,
-        "p95": 0.23
+        "median": 0.2124999,
+        "p95": 0.3600001
       },
       "baseline": {
-        "median": 0.9100001,
-        "p95": 1.02
+        "median": 0.9825001,
+        "p95": 1.1999998
       }
     },
     {
       "size": 100,
       "operation": "Sparse float load",
       "current": {
-        "median": 0.635,
-        "p95": 0.7149997
+        "median": 0.7125001,
+        "p95": 1.165
       },
       "baseline": {
-        "median": 1.52,
-        "p95": 1.8150001
+        "median": 1.6800003,
+        "p95": 2.46
       }
     },
     {
       "size": 100,
       "operation": "Enable gravity",
       "current": {
-        "median": 0.1600003,
-        "p95": 0.2049999
+        "median": 0.1750002,
+        "p95": 0.2750001
       },
       "baseline": {
-        "median": 2.0925,
-        "p95": 2.8549995
+        "median": 2.1475,
+        "p95": 2.4499998
       }
     },
     {
       "size": 200,
       "operation": "RTL mixed load",
       "current": {
-        "median": 1.5674999,
-        "p95": 1.875
+        "median": 1.7125001,
+        "p95": 2.1749997
       },
       "baseline": {
-        "median": 3.9750001,
-        "p95": 5.335
+        "median": 3.6249998,
+        "p95": 4.7400002
       }
     },
     {
       "size": 200,
       "operation": "Reject over capacity",
       "current": {
-        "median": 0.0450001,
-        "p95": 0.0599999
+        "median": 0.0300002,
+        "p95": 0.0450001
       },
       "baseline": {
-        "median": 0.8899999,
-        "p95": 1.0599999
+        "median": 0.8325,
+        "p95": 1.1899996
       }
     },
     {
       "size": 200,
       "operation": "Reload serialized state",
       "current": {
-        "median": 0.1275001,
-        "p95": 0.1850004
+        "median": 0.125,
+        "p95": 0.1950002
       },
       "baseline": {
-        "median": 13.9000001,
-        "p95": 15.8000002
+        "median": 12.645,
+        "p95": 13.9200001
       }
     },
     {
       "size": 200,
       "operation": "Resize through stack",
       "current": {
-        "median": 0.3825002,
-        "p95": 0.4850001
+        "median": 0.3925002,
+        "p95": 0.4900002
       },
       "baseline": {
-        "median": 3.9375002,
-        "p95": 4.3699999
+        "median": 3.5899999,
+        "p95": 5.0450001
       }
     },
     {
       "size": 200,
       "operation": "Remove stack head",
       "current": {
-        "median": 0.3500001,
-        "p95": 0.46
+        "median": 0.375,
+        "p95": 0.48
       },
       "baseline": {
-        "median": 2.635,
-        "p95": 5.3400002
+        "median": 2.4325001,
+        "p95": 2.9250002
       }
     },
     {
       "size": 200,
       "operation": "Sparse float load",
       "current": {
-        "median": 1.1799998,
-        "p95": 1.4349999
+        "median": 1.3125,
+        "p95": 1.5799999
       },
       "baseline": {
-        "median": 3.7224998,
-        "p95": 4.3300004
+        "median": 3.4275,
+        "p95": 4.1349998
       }
     },
     {
       "size": 200,
       "operation": "Enable gravity",
       "current": {
-        "median": 0.3275001,
-        "p95": 0.4899998
+        "median": 0.3399999,
+        "p95": 0.4200001
       },
       "baseline": {
-        "median": 11.8574998,
-        "p95": 16.4949999
+        "median": 11.1025002,
+        "p95": 13.9299998
       }
     }
   ],
@@ -3157,232 +3157,232 @@ export const measurements = {
       "size": 100,
       "operation": "Drag",
       "baseline": {
-        "median": 149.4625001,
-        "p95": 149.6350002
+        "median": 149.3125,
+        "p95": 149.9499998
       },
       "initial": {
-        "median": 149.2975001,
-        "p95": 182.48
+        "median": 149.0599999,
+        "p95": 150.4400001
       },
       "current": {
-        "median": 149.6775,
-        "p95": 150.0700002
+        "median": 149.0550001,
+        "p95": 150.1400003
       }
     },
     {
       "size": 100,
       "operation": "Drag release to frame",
       "baseline": {
-        "median": 15.5075002,
-        "p95": 15.79
+        "median": 14.4425001,
+        "p95": 15.9799995
       },
       "initial": {
-        "median": 14.905,
-        "p95": 16.21
+        "median": 13.6849999,
+        "p95": 15.4850001
       },
       "current": {
-        "median": 15.9100001,
-        "p95": 16.375
+        "median": 15.6275001,
+        "p95": 16.3699999
       }
     },
     {
       "size": 100,
       "operation": "Resize",
       "baseline": {
-        "median": 149.6874998,
-        "p95": 150.145
+        "median": 149.3325,
+        "p95": 150.25
       },
       "initial": {
-        "median": 149.3600001,
-        "p95": 150.085
+        "median": 149.6100001,
+        "p95": 150.2649999
       },
       "current": {
-        "median": 149.4375,
-        "p95": 150.2449999
+        "median": 149.0774999,
+        "p95": 150.645
       }
     },
     {
       "size": 100,
       "operation": "Resize release to frame",
       "baseline": {
-        "median": 15.2450001,
-        "p95": 16.0550003
+        "median": 14.3449998,
+        "p95": 15.0300002
       },
       "initial": {
-        "median": 14.5174999,
-        "p95": 15.2049999
+        "median": 15.1200001,
+        "p95": 15.8850002
       },
       "current": {
-        "median": 15.1999998,
-        "p95": 16.605
+        "median": 13.7674999,
+        "p95": 16.0549998
       }
     },
     {
       "size": 1000,
       "operation": "Drag",
       "initial": {
-        "median": 149.625,
-        "p95": 150.6400003
+        "median": 149.6624999,
+        "p95": 150.3400002
       },
       "current": {
-        "median": 149.3999999,
-        "p95": 150.0549998
+        "median": 149.6174998,
+        "p95": 150.4299998
       },
       "baseline": {
-        "median": 148.8399999,
-        "p95": 149.6750002
+        "median": 148.9324996,
+        "p95": 149.5300002
       }
     },
     {
       "size": 1000,
       "operation": "Drag release to frame",
       "initial": {
-        "median": 12.0275002,
-        "p95": 13.1599998
+        "median": 12.1475,
+        "p95": 12.415
       },
       "current": {
-        "median": 13.365,
-        "p95": 15.0749998
+        "median": 11.9949999,
+        "p95": 12.3400002
       },
       "baseline": {
-        "median": 14.655,
-        "p95": 15.415
+        "median": 14.8599999,
+        "p95": 15.8500004
       }
     },
     {
       "size": 1000,
       "operation": "Resize",
       "initial": {
-        "median": 149.5150001,
-        "p95": 150.2550001
+        "median": 158.0824997,
+        "p95": 166.6349998
       },
       "current": {
-        "median": 149.1149998,
-        "p95": 149.6500001
+        "median": 149.5325,
+        "p95": 150.0250001
       },
       "baseline": {
-        "median": 149.4450002,
-        "p95": 150.0900002
+        "median": 149.3724997,
+        "p95": 149.9300003
       }
     },
     {
       "size": 1000,
       "operation": "Resize release to frame",
       "initial": {
-        "median": 13.6775,
-        "p95": 14.3450003
+        "median": 13.6300001,
+        "p95": 13.9499998
       },
       "current": {
-        "median": 11.6700001,
-        "p95": 12.2950001
+        "median": 11.6824996,
+        "p95": 12.5349998
       },
       "baseline": {
-        "median": 13.4550002,
-        "p95": 13.8000002
+        "median": 13.7925003,
+        "p95": 14.4400001
       }
     },
     {
       "size": 10000,
       "operation": "Drag",
       "current": {
-        "median": 349.5350001,
-        "p95": 369.415
+        "median": 323.5725,
+        "p95": 336.3850002
       },
       "windowed": {
-        "median": 149.9575,
-        "p95": 150.4949999
+        "median": 149.6399999,
+        "p95": 150.3299999
       }
     },
     {
       "size": 10000,
       "operation": "Drag release to frame",
       "current": {
-        "median": 24.7974999,
-        "p95": 28.0749998
+        "median": 14.9649999,
+        "p95": 17.29
       },
       "windowed": {
-        "median": 15.5225,
-        "p95": 16.0550003
+        "median": 13.45,
+        "p95": 15.25
       }
     },
     {
       "size": 10000,
       "operation": "Resize",
       "current": {
-        "median": 351.5174999,
-        "p95": 487.96
+        "median": 302.4349999,
+        "p95": 366.4750004
       },
       "windowed": {
-        "median": 149.3974998,
-        "p95": 150.2700005
+        "median": 149.5674999,
+        "p95": 149.7199998
       }
     },
     {
       "size": 10000,
       "operation": "Resize release to frame",
       "current": {
-        "median": 17.4899998,
-        "p95": 19.73
+        "median": 7.6824999,
+        "p95": 16.9700003
       },
       "windowed": {
-        "median": 14.7774999,
-        "p95": 16.0050001
+        "median": 12.2449999,
+        "p95": 13
       }
     },
     {
       "size": 100000,
       "operation": "Drag",
       "windowed": {
-        "median": 149.4425001,
-        "p95": 150.5549998
+        "median": 149.6575,
+        "p95": 150.1900001
       }
     },
     {
       "size": 100000,
       "operation": "Drag release to frame",
       "windowed": {
-        "median": 15.71,
-        "p95": 16.335
+        "median": 13.4925001,
+        "p95": 15.3850002
       }
     },
     {
       "size": 100000,
       "operation": "Resize",
       "windowed": {
-        "median": 149.6075001,
-        "p95": 150.3349996
+        "median": 149.7499998,
+        "p95": 150.7249999
       }
     },
     {
       "size": 100000,
       "operation": "Resize release to frame",
       "windowed": {
-        "median": 14.8225,
-        "p95": 15.98
+        "median": 12.7125001,
+        "p95": 13.4749999
       }
     },
     {
       "size": 1000,
       "operation": "Swap occupied cells",
       "windowed": {
-        "median": 149.41499996185303,
-        "p95": 149.71499967575073
+        "median": 149.54749989509583,
+        "p95": 150.31500005722046
       }
     },
     {
       "size": 10000,
       "operation": "Swap occupied cells",
       "windowed": {
-        "median": 149.57750010490417,
-        "p95": 150.29500007629395
+        "median": 149.4024999141693,
+        "p95": 149.6599998474121
       }
     },
     {
       "size": 100000,
       "operation": "Swap occupied cells",
       "windowed": {
-        "median": 149.1474997997284,
-        "p95": 149.76500034332275
+        "median": 149.5275001525879,
+        "p95": 149.8899998664856
       }
     }
   ]

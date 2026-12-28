@@ -4,57 +4,57 @@
   "results": [
     {
       "step": "Default 100k",
-      "usedSize": 9543576,
-      "embedderHeapUsedSize": 3768464,
-      "nodes": 1691
+      "usedSize": 9579152,
+      "embedderHeapUsedSize": 4120304,
+      "nodes": 1797
     },
     {
       "step": "5M loaded",
-      "usedSize": 370595716,
-      "embedderHeapUsedSize": 3887064,
-      "nodes": 1702
+      "usedSize": 370619544,
+      "embedderHeapUsedSize": 4167312,
+      "nodes": 1808
     },
     {
       "step": "5M resize 1",
-      "usedSize": 370742992,
-      "embedderHeapUsedSize": 3878680,
-      "nodes": 1703
+      "usedSize": 370775828,
+      "embedderHeapUsedSize": 4182184,
+      "nodes": 1809
     },
     {
       "step": "5M resize 2",
-      "usedSize": 370811348,
-      "embedderHeapUsedSize": 3879144,
-      "nodes": 1703
+      "usedSize": 370843032,
+      "embedderHeapUsedSize": 4144400,
+      "nodes": 1809
     },
     {
       "step": "5M resize 3",
-      "usedSize": 370839464,
-      "embedderHeapUsedSize": 3880024,
-      "nodes": 1703
+      "usedSize": 370872116,
+      "embedderHeapUsedSize": 4178032,
+      "nodes": 1809
     },
     {
       "step": "5M resize 4",
-      "usedSize": 370843500,
-      "embedderHeapUsedSize": 3882040,
-      "nodes": 1703
+      "usedSize": 370875804,
+      "embedderHeapUsedSize": 4147296,
+      "nodes": 1809
     },
     {
       "step": "5M end",
-      "usedSize": 370884132,
-      "embedderHeapUsedSize": 3470528,
-      "nodes": 2203
+      "usedSize": 370916384,
+      "embedderHeapUsedSize": 3691016,
+      "nodes": 2309
     },
     {
       "step": "Back to 100k",
-      "usedSize": 9898084,
-      "embedderHeapUsedSize": 3926304,
-      "nodes": 1716
+      "usedSize": 9930336,
+      "embedderHeapUsedSize": 4233360,
+      "nodes": 1822
     },
     {
       "step": "Cleared",
-      "usedSize": 2546716,
-      "embedderHeapUsedSize": 1471256,
-      "nodes": 756
+      "usedSize": 2578968,
+      "embedderHeapUsedSize": 1482336,
+      "nodes": 862
     }
   ]
 }

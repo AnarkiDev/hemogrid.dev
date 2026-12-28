@@ -4,7 +4,35 @@
 
 Apple M5 Pro · Chromium 153.0.8010.12 · 1440 × 1000 · Playwright mouse input
 
-The production run on 2b91ec9 recorded 198 gestures and 7,128 pointer moves. 6 of 7,159 animation callback intervals exceeded 25 ms. All gestures passed input-count, final geometry, bounds and overlap checks. Each size also mounted its last widget.
+The production run on 0c44e2d recorded 198 gestures and 7,128 pointer moves. 0 of 7,146 animation callback intervals exceeded 25 ms. All gestures passed input-count, final geometry, bounds and overlap checks. Each size also mounted its last widget.
+
+## Design update comparison
+
+Each pair shows the [previous design](https://github.com/AnarkiDev/hemogrid.dev/commit/69fe3d3ac5726d6813a108c7e9d447879b49dcdf) followed by production 0c44e2d. Both ran in the same Chromium session. Playwright served the archived files locally for the previous design and fetched the current pages over HTTPS. The order alternated across 4 trials per action and version. Each trial used a fresh page and 36 mouse moves. Final widget geometry matched across each pair. [Raw samples](design-motion.json)
+
+| Page | Action | FPS | p95 gap ms | p95 input ms | Median release ms | Max offset px | Gaps over 25 ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Home | drag | 60.66 → 60.06 | 17.40 → 17.50 | 0.40 → 0.30 | 0.75 → 0.90 | 0.06 → 0.06 | 0 → 0 |
+| Home | reorder | 60.10 → 60.07 | 17.30 → 17.30 | 0.30 → 0.30 | 0.75 → 0.60 | 0.06 → 0.06 | 0 → 0 |
+| Home | resize | 60.10 → 60.15 | 17.50 → 17.20 | 0.10 → 0.10 | 0.40 → 0.40 | 0.06 → 0.06 | 0 → 0 |
+| Editor | drag | 60.07 → 60.08 | 17.00 → 17.20 | 0.20 → 0.20 | 0.70 → 0.65 | 0.00 → 0.00 | 0 → 0 |
+| Editor | reorder | 60.06 → 60.05 | 17.20 → 17.20 | 0.20 → 0.20 | 0.65 → 0.70 | 0.00 → 0.00 | 0 → 0 |
+| Editor | resize | 60.03 → 60.07 | 17.40 → 17.40 | 0.10 → 0.10 | 0.65 → 0.50 | 0.01 → 0.01 | 0 → 0 |
+| Uniform 5M | drag | 60.08 → 60.12 | 17.60 → 17.50 | 0.30 → 0.30 | 1.05 → 1.10 | 0.00 → 0.00 | 0 → 0 |
+| Uniform 5M | reorder | 60.10 → 60.16 | 17.30 → 17.50 | 0.30 → 0.30 | 0.95 → 1.55 | 0.00 → 0.00 | 0 → 0 |
+| Uniform 5M | resize | 60.06 → 60.13 | 17.30 → 17.30 | 0.40 → 0.40 | 3.60 → 3.45 | 0.01 → 0.01 | 0 → 0 |
+| Mixed 5M | drag | 60.11 → 60.17 | 17.70 → 18.10 | 0.40 → 0.60 | 1.80 → 1.95 | 0.00 → 0.00 | 0 → 0 |
+| Mixed 5M | reorder | 60.12 → 60.11 | 17.70 → 17.90 | 0.50 → 0.50 | 2.30 → 2.25 | 0.00 → 0.00 | 1 → 0 |
+| Mixed 5M | resize | 60.10 → 60.11 | 17.70 → 17.40 | 0.40 → 0.30 | 2.90 → 2.90 | 0.01 → 0.01 | 0 → 0 |
+
+Offset is the largest absolute difference between horizontal pointer travel and the grabbed tile’s horizontal movement or width change on sampled frames during input. It measures tracking of delivered events. Display latency and the separate easing interval are outside this metric. Small differences between runs are sensitive to browser scheduling.
+
+| Median 5M reload | Previous ms | Current ms |
+| --- | ---: | ---: |
+| Uniform 5M | 928.90 | 933.00 |
+| Mixed 5M | 981.00 | 972.00 |
+
+Reload covers the synchronous transition from the default grid to five million records. The mixed test scrolls halfway down after the timed load. These paired trials are additional to the main suite. Reproduce with npm run compare-design after npm run live, then regenerate this report with npm run live-report.
 
 ## Five million widgets
 
@@ -12,80 +40,80 @@ Times are milliseconds. Input p95 covers synchronous pointer movement. Release i
 
 | Layout | Widgets | Action | FPS | p95 gap | Worst gap | Late / gaps | p95 input | Release | Max release | Mounted |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Uniform | 5,000,000 | Drag | 60.10 | 17.70 | 19.80 | 0 / 108 | 0.20 | 1.20 | 1.30 | 192 |
-| Uniform | 5,000,000 | Reorder | 60.09 | 17.30 | 18.90 | 0 / 108 | 0.20 | 0.80 | 1.00 | 192 |
-| Uniform | 5,000,000 | Resize | 60.12 | 17.30 | 18.20 | 0 / 108 | 0.30 | 4.30 | 4.40 | 185 |
-| Mixed | 5,000,000 | Drag | 60.15 | 17.60 | 17.80 | 0 / 108 | 0.30 | 1.80 | 1.90 | 240 |
-| Mixed | 5,000,000 | Reorder | 60.11 | 17.40 | 18.40 | 0 / 108 | 0.30 | 1.70 | 1.70 | 240 |
-| Mixed | 5,000,000 | Resize | 60.10 | 17.20 | 17.40 | 0 / 108 | 0.30 | 2.50 | 2.70 | 233 |
-| Repeated | 5,000,000 | Drag | 60.92 | 17.30 | 24.30 | 0 / 217 | 0.20 | 0.95 | 1.20 | 192 |
-| Repeated | 5,000,000 | Reorder | 60.94 | 17.50 | 21.20 | 0 / 217 | 0.30 | 0.85 | 1.20 | 192 |
-| Repeated | 5,000,000 | Resize | 60.95 | 17.70 | 18.70 | 0 / 217 | 0.40 | 2.80 | 10.30 | 192 |
+| Uniform | 5,000,000 | Drag | 60.12 | 17.40 | 17.60 | 0 / 108 | 0.20 | 0.80 | 0.90 | 192 |
+| Uniform | 5,000,000 | Reorder | 60.12 | 17.00 | 17.40 | 0 / 108 | 0.20 | 0.60 | 0.70 | 192 |
+| Uniform | 5,000,000 | Resize | 60.09 | 17.50 | 18.00 | 0 / 108 | 0.40 | 3.40 | 8.30 | 185 |
+| Mixed | 5,000,000 | Drag | 60.16 | 18.10 | 19.00 | 0 / 112 | 0.70 | 2.80 | 4.60 | 240 |
+| Mixed | 5,000,000 | Reorder | 60.13 | 17.50 | 18.10 | 0 / 108 | 0.30 | 1.50 | 2.20 | 240 |
+| Mixed | 5,000,000 | Resize | 60.08 | 17.20 | 17.30 | 0 / 108 | 0.30 | 2.70 | 3.10 | 233 |
+| Repeated | 5,000,000 | Drag | 60.12 | 17.60 | 17.90 | 0 / 216 | 0.20 | 0.95 | 1.30 | 192 |
+| Repeated | 5,000,000 | Reorder | 60.14 | 17.70 | 21.70 | 0 / 218 | 0.30 | 0.75 | 1.40 | 192 |
+| Repeated | 5,000,000 | Resize | 60.07 | 17.90 | 20.80 | 0 / 216 | 0.40 | 3.40 | 15.00 | 192 |
 
 ## Matched release times at one million widgets
 
-The first public release (4516043) rewrote each affected row during a resize. The optimized engine (2b91ec9) groups shifts, updates only the two occupied swap positions and avoids inherited style changes across the page. These measurements include event handling, layout reads and starting the landing animation.
+The first public release (4516043) rewrote each affected row during a resize. The optimized engine (0c44e2d) groups shifts, updates only the two occupied swap positions and avoids inherited style changes across the page. These measurements include event handling, layout reads and starting the landing animation.
 
 | Layout | Action | Before ms | After ms | Before / after |
 | --- | ---: | ---: | ---: | ---: |
 | Uniform | Drag | 3.00 | 0.80 | 3.75× |
-| Uniform | Reorder | 2.90 | 0.60 | 4.83× |
-| Uniform | Resize | 7.80 | 2.30 | 3.39× |
-| Mixed | Drag | 4.80 | 1.90 | 2.53× |
-| Mixed | Reorder | 4.60 | 1.90 | 2.42× |
-| Mixed | Resize | 5.60 | 2.50 | 2.24× |
-| Repeated | Drag | 3.50 | 0.90 | 3.89× |
-| Repeated | Reorder | 3.30 | 0.90 | 3.67× |
-| Repeated | Resize | 7.30 | 3.30 | 2.21× |
+| Uniform | Reorder | 2.90 | 0.80 | 3.63× |
+| Uniform | Resize | 7.80 | 1.70 | 4.59× |
+| Mixed | Drag | 4.80 | 1.80 | 2.67× |
+| Mixed | Reorder | 4.60 | 1.60 | 2.88× |
+| Mixed | Resize | 5.60 | 2.00 | 2.80× |
+| Repeated | Drag | 3.50 | 0.80 | 4.38× |
+| Repeated | Reorder | 3.30 | 0.65 | 5.08× |
+| Repeated | Resize | 7.30 | 2.25 | 3.24× |
 
 ## Other sizes
 
 | Layout | Widgets | Action | FPS | p95 gap | Worst gap | Late / gaps | p95 input | Release | Max release | Mounted |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Uniform | 100,000 | Drag | 60.72 | 17.50 | 18.20 | 0 / 109 | 0.20 | 0.90 | 1.40 | 192 |
-| Uniform | 100,000 | Reorder | 60.12 | 17.40 | 18.70 | 0 / 108 | 0.20 | 0.60 | 0.70 | 192 |
-| Uniform | 100,000 | Resize | 60.12 | 17.60 | 17.80 | 0 / 108 | 0.40 | 1.80 | 2.00 | 185 |
-| Uniform | 250,000 | Drag | 60.10 | 18.00 | 19.20 | 0 / 108 | 0.20 | 0.90 | 1.50 | 192 |
-| Uniform | 250,000 | Reorder | 60.04 | 18.00 | 19.50 | 0 / 109 | 0.30 | 0.80 | 0.90 | 192 |
-| Uniform | 250,000 | Resize | 60.10 | 17.60 | 18.90 | 0 / 108 | 0.40 | 2.50 | 2.90 | 185 |
-| Uniform | 500,000 | Drag | 60.15 | 17.70 | 18.50 | 0 / 109 | 0.20 | 1.10 | 1.70 | 192 |
-| Uniform | 500,000 | Reorder | 60.35 | 18.00 | 19.10 | 0 / 110 | 0.20 | 0.90 | 1.00 | 192 |
-| Uniform | 500,000 | Resize | 60.32 | 17.50 | 18.10 | 0 / 109 | 0.40 | 2.40 | 2.80 | 185 |
-| Uniform | 1,000,000 | Drag | 60.14 | 18.00 | 19.20 | 0 / 108 | 0.20 | 0.80 | 1.30 | 192 |
-| Uniform | 1,000,000 | Reorder | 60.08 | 17.90 | 19.60 | 0 / 108 | 0.20 | 0.60 | 0.90 | 192 |
-| Uniform | 1,000,000 | Resize | 60.85 | 18.00 | 18.80 | 0 / 110 | 0.30 | 2.30 | 2.50 | 185 |
-| Uniform | 2,000,000 | Drag | 60.11 | 17.50 | 20.00 | 0 / 108 | 0.20 | 1.10 | 1.30 | 192 |
-| Uniform | 2,000,000 | Reorder | 60.04 | 17.40 | 18.90 | 0 / 109 | 0.20 | 1.00 | 1.00 | 192 |
-| Uniform | 2,000,000 | Resize | 60.07 | 17.30 | 17.60 | 0 / 108 | 0.30 | 2.50 | 2.70 | 185 |
-| Uniform | 3,000,000 | Drag | 60.14 | 18.10 | 19.70 | 0 / 108 | 0.20 | 1.20 | 1.30 | 192 |
-| Uniform | 3,000,000 | Reorder | 60.08 | 17.80 | 19.80 | 0 / 108 | 0.20 | 0.70 | 0.80 | 192 |
-| Uniform | 3,000,000 | Resize | 60.02 | 17.50 | 18.40 | 0 / 108 | 0.30 | 4.50 | 5.20 | 185 |
-| Mixed | 100,000 | Drag | 61.00 | 18.00 | 19.10 | 0 / 109 | 0.40 | 1.90 | 2.40 | 240 |
-| Mixed | 100,000 | Reorder | 60.26 | 18.00 | 19.10 | 0 / 108 | 0.40 | 1.70 | 2.30 | 240 |
-| Mixed | 100,000 | Resize | 60.14 | 17.60 | 19.40 | 0 / 108 | 0.30 | 2.10 | 2.30 | 233 |
-| Mixed | 1,000,000 | Drag | 60.13 | 17.80 | 18.00 | 0 / 108 | 0.30 | 1.90 | 2.10 | 240 |
-| Mixed | 1,000,000 | Reorder | 60.12 | 17.70 | 18.50 | 0 / 108 | 0.30 | 1.90 | 2.40 | 240 |
-| Mixed | 1,000,000 | Resize | 60.09 | 17.30 | 17.50 | 0 / 108 | 0.30 | 2.50 | 2.90 | 233 |
-| Mixed | 2,000,000 | Drag | 60.09 | 17.90 | 18.30 | 0 / 108 | 0.30 | 1.40 | 2.00 | 240 |
-| Mixed | 2,000,000 | Reorder | 60.17 | 17.80 | 18.10 | 0 / 108 | 0.30 | 1.70 | 1.70 | 240 |
-| Mixed | 2,000,000 | Resize | 60.18 | 17.70 | 18.00 | 0 / 108 | 0.40 | 2.20 | 2.70 | 233 |
-| Mixed | 3,000,000 | Drag | 60.10 | 17.60 | 18.00 | 0 / 108 | 0.30 | 1.30 | 1.70 | 240 |
-| Mixed | 3,000,000 | Reorder | 60.12 | 18.20 | 24.20 | 0 / 111 | 0.40 | 1.60 | 2.40 | 240 |
-| Mixed | 3,000,000 | Resize | 60.10 | 17.60 | 17.90 | 0 / 108 | 0.30 | 2.30 | 2.60 | 233 |
-| Repeated | 500,000 | Drag | 61.05 | 17.50 | 21.70 | 0 / 217 | 0.20 | 0.70 | 1.30 | 192 |
-| Repeated | 500,000 | Reorder | 59.07 | 18.00 | 140.10 | 4 / 222 | 0.30 | 0.95 | 10.80 | 192 |
-| Repeated | 500,000 | Resize | 60.83 | 17.70 | 21.60 | 0 / 216 | 0.40 | 2.30 | 6.30 | 192 |
-| Repeated | 1,000,000 | Drag | 60.77 | 17.70 | 26.50 | 1 / 219 | 0.20 | 0.90 | 1.60 | 192 |
-| Repeated | 1,000,000 | Reorder | 60.91 | 17.50 | 19.40 | 0 / 217 | 0.20 | 0.90 | 2.30 | 192 |
-| Repeated | 1,000,000 | Resize | 60.81 | 17.80 | 23.30 | 0 / 217 | 0.40 | 3.30 | 4.50 | 192 |
-| Repeated | 2,000,000 | Drag | 60.84 | 17.60 | 18.10 | 0 / 216 | 0.20 | 0.80 | 1.20 | 192 |
-| Repeated | 2,000,000 | Reorder | 60.90 | 17.80 | 45.90 | 1 / 218 | 0.20 | 0.70 | 0.90 | 192 |
-| Repeated | 2,000,000 | Resize | 60.80 | 17.70 | 18.10 | 0 / 216 | 0.40 | 2.30 | 9.20 | 192 |
-| Repeated | 3,000,000 | Drag | 60.76 | 17.60 | 22.00 | 0 / 217 | 0.20 | 0.80 | 1.20 | 192 |
-| Repeated | 3,000,000 | Reorder | 60.85 | 17.60 | 17.90 | 0 / 216 | 0.20 | 0.70 | 1.60 | 192 |
-| Repeated | 3,000,000 | Resize | 60.79 | 17.60 | 18.30 | 0 / 216 | 0.30 | 2.65 | 4.60 | 192 |
+| Uniform | 100,000 | Drag | 60.71 | 17.00 | 17.40 | 0 / 109 | 0.20 | 0.70 | 1.10 | 192 |
+| Uniform | 100,000 | Reorder | 60.09 | 16.90 | 17.10 | 0 / 108 | 0.20 | 0.70 | 0.70 | 192 |
+| Uniform | 100,000 | Resize | 60.08 | 17.10 | 17.60 | 0 / 108 | 0.30 | 1.60 | 2.20 | 185 |
+| Uniform | 250,000 | Drag | 60.15 | 17.80 | 18.00 | 0 / 108 | 0.20 | 0.70 | 1.00 | 192 |
+| Uniform | 250,000 | Reorder | 60.10 | 17.60 | 17.80 | 0 / 108 | 0.20 | 0.60 | 0.80 | 192 |
+| Uniform | 250,000 | Resize | 60.20 | 17.60 | 18.10 | 0 / 110 | 0.30 | 1.70 | 1.90 | 185 |
+| Uniform | 500,000 | Drag | 60.11 | 17.00 | 17.40 | 0 / 108 | 0.20 | 0.70 | 1.10 | 192 |
+| Uniform | 500,000 | Reorder | 60.13 | 17.10 | 18.10 | 0 / 108 | 0.30 | 0.70 | 1.20 | 192 |
+| Uniform | 500,000 | Resize | 60.08 | 17.10 | 17.70 | 0 / 108 | 0.30 | 1.70 | 2.40 | 185 |
+| Uniform | 1,000,000 | Drag | 60.10 | 17.40 | 17.70 | 0 / 108 | 0.20 | 0.80 | 1.00 | 192 |
+| Uniform | 1,000,000 | Reorder | 60.11 | 17.50 | 17.70 | 0 / 109 | 0.20 | 0.80 | 1.00 | 192 |
+| Uniform | 1,000,000 | Resize | 60.96 | 17.50 | 18.20 | 0 / 110 | 0.30 | 1.70 | 2.10 | 185 |
+| Uniform | 2,000,000 | Drag | 60.11 | 17.00 | 17.00 | 0 / 108 | 0.20 | 0.70 | 1.10 | 192 |
+| Uniform | 2,000,000 | Reorder | 60.02 | 17.00 | 18.80 | 0 / 110 | 0.20 | 0.60 | 0.60 | 192 |
+| Uniform | 2,000,000 | Resize | 60.09 | 17.10 | 20.90 | 0 / 108 | 0.30 | 2.30 | 2.30 | 185 |
+| Uniform | 3,000,000 | Drag | 60.12 | 17.50 | 17.70 | 0 / 108 | 0.20 | 1.00 | 1.20 | 192 |
+| Uniform | 3,000,000 | Reorder | 60.06 | 17.40 | 18.00 | 0 / 108 | 0.30 | 0.70 | 0.80 | 192 |
+| Uniform | 3,000,000 | Resize | 60.38 | 17.50 | 22.90 | 0 / 109 | 0.30 | 2.40 | 2.70 | 185 |
+| Mixed | 100,000 | Drag | 60.97 | 17.70 | 18.30 | 0 / 109 | 0.40 | 1.80 | 2.60 | 240 |
+| Mixed | 100,000 | Reorder | 60.13 | 17.40 | 17.80 | 0 / 108 | 0.40 | 1.60 | 2.10 | 240 |
+| Mixed | 100,000 | Resize | 60.09 | 17.10 | 17.30 | 0 / 108 | 0.30 | 1.70 | 2.00 | 233 |
+| Mixed | 1,000,000 | Drag | 60.19 | 17.80 | 18.40 | 0 / 108 | 0.40 | 1.80 | 2.20 | 240 |
+| Mixed | 1,000,000 | Reorder | 60.11 | 17.60 | 18.00 | 0 / 108 | 0.40 | 1.60 | 1.70 | 240 |
+| Mixed | 1,000,000 | Resize | 60.08 | 17.20 | 17.60 | 0 / 108 | 0.30 | 2.00 | 2.20 | 233 |
+| Mixed | 2,000,000 | Drag | 60.19 | 18.10 | 19.00 | 0 / 108 | 0.40 | 2.30 | 2.90 | 240 |
+| Mixed | 2,000,000 | Reorder | 60.13 | 17.90 | 18.50 | 0 / 108 | 0.40 | 1.40 | 1.50 | 240 |
+| Mixed | 2,000,000 | Resize | 60.08 | 17.40 | 18.30 | 0 / 108 | 0.40 | 2.70 | 3.50 | 233 |
+| Mixed | 3,000,000 | Drag | 60.15 | 17.90 | 18.40 | 0 / 108 | 0.50 | 1.90 | 2.00 | 240 |
+| Mixed | 3,000,000 | Reorder | 60.16 | 18.10 | 18.70 | 0 / 108 | 0.50 | 1.80 | 1.90 | 240 |
+| Mixed | 3,000,000 | Resize | 60.15 | 17.60 | 21.70 | 0 / 108 | 0.30 | 2.20 | 2.50 | 233 |
+| Repeated | 500,000 | Drag | 60.42 | 17.10 | 18.20 | 0 / 217 | 0.20 | 0.75 | 4.00 | 192 |
+| Repeated | 500,000 | Reorder | 60.12 | 17.10 | 17.30 | 0 / 216 | 0.30 | 0.65 | 0.90 | 192 |
+| Repeated | 500,000 | Resize | 60.08 | 17.20 | 22.60 | 0 / 216 | 0.30 | 1.95 | 3.10 | 192 |
+| Repeated | 1,000,000 | Drag | 60.11 | 17.10 | 19.30 | 0 / 216 | 0.20 | 0.80 | 1.10 | 192 |
+| Repeated | 1,000,000 | Reorder | 60.11 | 17.10 | 17.60 | 0 / 216 | 0.20 | 0.65 | 0.80 | 192 |
+| Repeated | 1,000,000 | Resize | 60.08 | 17.20 | 21.40 | 0 / 216 | 0.30 | 2.25 | 5.50 | 192 |
+| Repeated | 2,000,000 | Drag | 60.14 | 17.10 | 17.30 | 0 / 216 | 0.30 | 0.90 | 1.00 | 192 |
+| Repeated | 2,000,000 | Reorder | 60.12 | 17.50 | 21.00 | 0 / 217 | 0.30 | 0.70 | 0.80 | 192 |
+| Repeated | 2,000,000 | Resize | 60.08 | 17.60 | 18.50 | 0 / 216 | 0.30 | 2.40 | 3.10 | 192 |
+| Repeated | 3,000,000 | Drag | 60.13 | 17.40 | 17.80 | 0 / 216 | 0.20 | 0.70 | 1.30 | 192 |
+| Repeated | 3,000,000 | Reorder | 60.11 | 17.50 | 18.40 | 0 / 216 | 0.30 | 0.70 | 0.80 | 192 |
+| Repeated | 3,000,000 | Resize | 60.15 | 17.60 | 18.20 | 0 / 216 | 0.40 | 2.75 | 3.40 | 192 |
 
-## Previous release
+## First public release (4516043)
 
 | Layout | Widgets | Action | FPS | p95 gap | Worst gap | Late / gaps | p95 input | Release | Max release | Mounted |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -105,10 +133,10 @@ This separate [eight-step interaction test](interactions.json) moves the mouse b
 
 | 10,000 widgets | Gesture | Before ms | After ms | Before release p95 | After release p95 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Fully mounted | Drag | 497.49 | 349.54 | 51.00 | 28.07 |
-| Fully mounted | Resize | 480.96 | 351.52 | 46.95 | 19.73 |
-| Windowed | Drag | 149.47 | 149.96 | 16.38 | 16.06 |
-| Windowed | Resize | 149.22 | 149.40 | 15.03 | 16.01 |
+| Fully mounted | Drag | 497.49 | 323.57 | 51.00 | 17.29 |
+| Fully mounted | Resize | 480.96 | 302.43 | 46.95 | 16.97 |
+| Windowed | Drag | 149.47 | 149.64 | 16.38 | 15.25 |
+| Windowed | Resize | 149.22 | 149.57 | 15.03 | 13.00 |
 
 ## Memory and grid creation
 
@@ -116,25 +144,25 @@ Reload includes clearing the board, generating records, layout and a synchronous
 
 | Layout | Widgets | Reload ms | Page DOM | JS MiB | JS after jump MiB | Embedder MiB | Wasm MiB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Uniform | 100,000 | 23.40 | 1,695 | 9.16 | 9.51 | 3.81 | 1.38 |
-| Uniform | 250,000 | 47.90 | 1,695 | 19.49 | 19.80 | 3.99 | 1.38 |
-| Uniform | 500,000 | 83.70 | 1,695 | 37.02 | 37.34 | 4.04 | 1.38 |
-| Uniform | 1,000,000 | 176.20 | 1,695 | 72.40 | 72.73 | 3.99 | 1.38 |
-| Uniform | 2,000,000 | 348.50 | 1,695 | 139.96 | 140.28 | 4.02 | 1.38 |
-| Uniform | 3,000,000 | 545.30 | 1,695 | 208.82 | 209.15 | 4.00 | 1.38 |
-| Uniform | 5,000,000 | 1031.50 | 1,695 | 353.43 | 353.77 | 4.15 | 1.38 |
+| Uniform | 100,000 | 21.80 | 1,801 | 9.19 | 9.54 | 3.95 | 1.38 |
+| Uniform | 250,000 | 45.70 | 1,801 | 19.53 | 19.83 | 4.47 | 1.38 |
+| Uniform | 500,000 | 94.80 | 1,801 | 37.05 | 37.38 | 4.31 | 1.38 |
+| Uniform | 1,000,000 | 179.80 | 1,801 | 72.43 | 72.76 | 4.34 | 1.38 |
+| Uniform | 2,000,000 | 374.60 | 1,801 | 139.98 | 140.31 | 4.50 | 1.38 |
+| Uniform | 3,000,000 | 596.80 | 1,801 | 208.85 | 209.17 | 4.47 | 1.38 |
+| Uniform | 5,000,000 | 1025.50 | 1,801 | 353.46 | 353.76 | 4.31 | 1.38 |
 | Uniform before | 1,000,000 | 108.10 | 1,671 | 64.65 | 64.98 | 3.91 | 1.38 |
-| Mixed | 100,000 | 24.80 | 2,575 | 9.13 | 9.49 | 4.62 | 1.38 |
-| Mixed | 1,000,000 | 180.40 | 2,575 | 71.57 | 71.90 | 4.82 | 1.38 |
-| Mixed | 2,000,000 | 400.10 | 2,575 | 141.97 | 142.30 | 4.81 | 1.38 |
-| Mixed | 3,000,000 | 570.90 | 2,575 | 211.82 | 212.15 | 4.95 | 1.38 |
-| Mixed | 5,000,000 | 977.50 | 2,575 | 349.06 | 349.38 | 5.12 | 1.38 |
+| Mixed | 100,000 | 28.90 | 2,681 | 9.16 | 9.53 | 5.03 | 1.38 |
+| Mixed | 1,000,000 | 210.80 | 2,681 | 71.60 | 71.93 | 5.25 | 1.38 |
+| Mixed | 2,000,000 | 492.60 | 2,681 | 142.00 | 142.33 | 5.26 | 1.38 |
+| Mixed | 3,000,000 | 613.30 | 2,681 | 211.85 | 212.18 | 5.28 | 1.38 |
+| Mixed | 5,000,000 | 1070.40 | 2,681 | 349.09 | 349.42 | 5.33 | 1.38 |
 | Mixed before | 1,000,000 | 116.60 | 2,551 | 63.82 | 64.13 | 4.65 | 1.38 |
-| Repeated | 500,000 | 85.00 | 1,695 | 37.00 | 37.42 | 4.02 | 1.38 |
-| Repeated | 1,000,000 | 212.00 | 1,695 | 72.40 | 72.82 | 4.11 | 1.38 |
-| Repeated | 2,000,000 | 385.80 | 1,695 | 139.96 | 140.35 | 4.16 | 1.38 |
-| Repeated | 3,000,000 | 553.00 | 1,695 | 208.82 | 209.23 | 4.06 | 1.38 |
-| Repeated | 5,000,000 | 925.80 | 1,695 | 353.42 | 353.81 | 4.01 | 1.38 |
+| Repeated | 500,000 | 91.60 | 1,801 | 37.03 | 37.43 | 4.36 | 1.38 |
+| Repeated | 1,000,000 | 227.10 | 1,801 | 72.43 | 72.80 | 4.41 | 1.38 |
+| Repeated | 2,000,000 | 419.10 | 1,801 | 139.99 | 140.38 | 4.33 | 1.38 |
+| Repeated | 3,000,000 | 607.40 | 1,801 | 208.85 | 209.24 | 4.56 | 1.38 |
+| Repeated | 5,000,000 | 1231.70 | 1,801 | 353.44 | 353.85 | 4.39 | 1.38 |
 | Repeated before | 1,000,000 | 117.10 | 1,671 | 64.64 | 65.04 | 3.94 | 1.38 |
 
 JS heap, embedder heap and Wasm capacity can overlap. They exclude GPU usage and parts of the process. Peak allocations and a traversal of every row are outside this test. Each virtual grid stores all widget records in memory and creates elements on demand. Accessing all elements, listening to full change lists or editing distant irregular regions can incur work proportional to the board size.
@@ -145,15 +173,15 @@ A [separate memory run](retained.json) reloads a full five-million-widget grid b
 
 | Step | JS MiB | Embedder MiB | Page DOM |
 | --- | ---: | ---: | ---: |
-| Default 100k | 9.10 | 3.59 | 1,691 |
-| 5M loaded | 353.43 | 3.71 | 1,702 |
-| 5M resize 1 | 353.57 | 3.70 | 1,703 |
-| 5M resize 2 | 353.63 | 3.70 | 1,703 |
-| 5M resize 3 | 353.66 | 3.70 | 1,703 |
-| 5M resize 4 | 353.66 | 3.70 | 1,703 |
-| 5M end | 353.70 | 3.31 | 2,203 |
-| Back to 100k | 9.44 | 3.74 | 1,716 |
-| Cleared | 2.43 | 1.40 | 756 |
+| Default 100k | 9.14 | 3.93 | 1,797 |
+| 5M loaded | 353.45 | 3.97 | 1,808 |
+| 5M resize 1 | 353.60 | 3.99 | 1,809 |
+| 5M resize 2 | 353.66 | 3.95 | 1,809 |
+| 5M resize 3 | 353.69 | 3.98 | 1,809 |
+| 5M resize 4 | 353.69 | 3.96 | 1,809 |
+| 5M end | 353.73 | 3.52 | 2,309 |
+| Back to 100k | 9.47 | 4.04 | 1,822 |
+| Cleared | 2.46 | 1.41 | 862 |
 
 The [previous memory check](pilot/6342f0b/retained.json) retained 104.37 MiB after clearing the board. A Chromium heap snapshot traced the retained records to a cached per-event property getter. A shared getter on the event prototype now reads instance fields. Code holding a change event can still read its affected widgets after subsequent edits.
 
@@ -163,19 +191,19 @@ The [landing probe](landing.json) releases the pointer 28% of a cell short, then
 
 | Layout | Widgets | Action | p95 gap | Worst gap | Late / gaps | Reverse px | Drift px |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Uniform | 1,000,000 | drag | 17.40 | 17.60 | 0 / 81 | 0.00 | — |
-| Uniform | 1,000,000 | reorder | 17.50 | 17.60 | 0 / 79 | 0.00 | — |
-| Uniform | 1,000,000 | resize | 17.40 | 17.50 | 0 / 80 | 0.00 | 0.00 |
-| Uniform | 5,000,000 | drag | 17.30 | 17.50 | 0 / 81 | 0.00 | — |
-| Uniform | 5,000,000 | reorder | 16.90 | 17.50 | 0 / 81 | 0.00 | — |
-| Uniform | 5,000,000 | resize | 17.00 | 17.40 | 0 / 82 | 0.00 | 0.00 |
-| Mixed | 5,000,000 | drag | 17.60 | 17.80 | 0 / 82 | 0.23 | — |
-| Mixed | 5,000,000 | reorder | 18.70 | 158.30 | 2 / 76 | 0.23 | — |
-| Mixed | 5,000,000 | resize | 17.60 | 19.00 | 0 / 83 | 0.00 | 0.00 |
+| Uniform | 1,000,000 | drag | 17.50 | 17.90 | 0 / 81 | 0.00 | — |
+| Uniform | 1,000,000 | reorder | 17.50 | 17.60 | 0 / 83 | 0.00 | — |
+| Uniform | 1,000,000 | resize | 17.50 | 17.80 | 0 / 81 | 0.00 | 0.00 |
+| Uniform | 5,000,000 | drag | 17.40 | 17.50 | 0 / 82 | 0.00 | — |
+| Uniform | 5,000,000 | reorder | 17.50 | 18.00 | 0 / 81 | 0.00 | — |
+| Uniform | 5,000,000 | resize | 17.70 | 17.80 | 0 / 79 | 0.00 | 0.00 |
+| Mixed | 5,000,000 | drag | 17.70 | 18.20 | 0 / 83 | 0.23 | — |
+| Mixed | 5,000,000 | reorder | 17.50 | 18.00 | 0 / 80 | 0.23 | — |
+| Mixed | 5,000,000 | resize | 17.40 | 17.80 | 0 / 80 | 0.00 | 0.00 |
 
 ## Separate drag diagnostic
 
-A fresh one-million-widget drag in the [preceding run](pilot/6342f0b/REPORT.md) had a worst interval of 185.40 ms. A separate [repeat with Chromium long animation frame observation](pilot/6342f0b/motion-diagnostic.json) measured 15 fresh drags. It recorded 60.21 FPS, a p95 gap of 17.70 ms, a worst gap of 24.00 ms and 0 gaps over 25 ms. Chromium reported 0 long animation frames overlapping input in that run. It cannot retroactively identify the cause of the initial gap.
+The [diagnostic run](motion-diagnostic.json) measured 15 fresh drags at 1,000,000 widgets with Chromium long animation frame observation. It recorded 60.21 FPS, a p95 gap of 17.40 ms, a worst gap of 17.80 ms and 0 gaps over 25 ms. Chromium reported 0 long animation frames overlapping input. These trials are separate from the main motion counts.
 
 ## Protocol
 

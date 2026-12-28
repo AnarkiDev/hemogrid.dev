@@ -1,4 +1,4 @@
-import {readFileSync,writeFileSync} from 'node:fs';
+import {existsSync,readFileSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 
 const dir='benchmarks/live/';
@@ -67,6 +67,7 @@ const lines=[
   '[Live lab](https://hemogrid.dev/performance.html#motion) · [API, solver and interaction results](STUDY.md) · [Original E2E protocol](README.md)','',
   current.cpu+' · Chromium '+current.chromium+' · 1440 × 1000 · Playwright mouse input','',
   'The production run on '+revision+' recorded '+count+' gestures and '+num(count*current.steps)+' pointer moves. '+late+' of '+num(gaps)+' animation callback intervals exceeded 25 ms. All gestures passed input-count, final geometry, bounds and overlap checks. Each size also mounted its last widget.','',
+  ...designComparison(),
   '## Five million widgets','',
   'Times are milliseconds. Input p95 covers synchronous pointer movement. Release is the median synchronous pointerup time. Late counts callback intervals over 25 ms. FPS is callback cadence through the first frame after release.',''
 ];
@@ -82,7 +83,7 @@ lines.push(pacing(motion.filter(s=>s.size===5000000)),'','## Matched release tim
     return s.rows.map((r,i)=>[s.workload,r.action,fixed(r.commit),fixed(now.rows[i].commit),fixed(r.commit/now.rows[i].commit)+'×']);
   })),'',
   '## Other sizes','',pacing(motion.filter(s=>!s.previous&&s.size!==5000000)),'',
-  '## Previous release','',pacing(motion.filter(s=>s.previous)),'',
+  '## First public release (4516043)','',pacing(motion.filter(s=>s.previous)),'',
   '## Fully mounted and windowed grids','',
   'This separate [eight-step interaction test](interactions.json) moves the mouse by 80 pixels. Times include automation pacing. The same [test on 4516043](before/interactions.json) provides the reference. Fully mounting 10,000 widgets still incurs significant browser style and layout costs.','',
   table(['10,000 widgets','Gesture','Before ms','After ms','Before release p95','After release p95'],
@@ -119,8 +120,54 @@ writeFileSync(dir+'REPORT.md',lines.join('\n'));
 console.log(lines[6]);
 
 function diagnostic(){
-  const initial=read('pilot/6342f0b/motion').results.find(r=>r.size===1000000).rows[0];
-  const r=read('pilot/6342f0b/motion-diagnostic').results[0].rows[0];
+  const run=read('motion-diagnostic');
+  assert.equal(run.url,current.url);
+  assert.equal(run.cpu,current.cpu);
+  assert.equal(run.chromium,current.chromium);
+  const r=run.results[0].rows[0];
   const observed=r.traces.flatMap(t=>t.longFrames);
-  return ['A fresh one-million-widget drag in the [preceding run](pilot/6342f0b/REPORT.md) had a worst interval of '+fixed(initial.max)+' ms. A separate [repeat with Chromium long animation frame observation](pilot/6342f0b/motion-diagnostic.json) measured '+r.traces.length+' fresh drags. It recorded '+fixed(r.fps)+' FPS, a p95 gap of '+fixed(r.p95)+' ms, a worst gap of '+fixed(r.max)+' ms and '+r.over25+' gaps over 25 ms. Chromium reported '+observed.length+' long animation frames overlapping input in that run. It cannot retroactively identify the cause of the initial gap.'];
+  return ['The [diagnostic run](motion-diagnostic.json) measured '+r.traces.length+' fresh drags at '+num(run.results[0].size)+' widgets with Chromium long animation frame observation. It recorded '+fixed(r.fps)+' FPS, a p95 gap of '+fixed(r.p95)+' ms, a worst gap of '+fixed(r.max)+' ms and '+r.over25+' gaps over 25 ms. Chromium reported '+observed.length+' long animation frames overlapping input. These trials are separate from the main motion counts.'];
+}
+
+function designComparison(){
+  if(!existsSync(dir+'design-motion.json'))return [];
+  const comparison=read('design-motion');
+  if(comparison.revision!==revision)return [];
+  assert.equal(comparison.url,current.url);
+  assert.equal(comparison.cpu,current.cpu);
+  assert.equal(comparison.chromium,current.chromium);
+  const {previous,rows,rounds,steps}=comparison;
+  const pairs=rows.filter(s=>s.version==='current');
+  assert.equal(pairs.length,12);
+  const metrics=pairs.map(now=>{
+    const ref=rows.find(s=>s.screen===now.screen&&s.action===now.action&&s.version==='previous');
+    assert.equal(ref.samples.length,rounds);
+    assert.equal(now.samples.length,rounds);
+    for(let i=0;i<rounds;i++){
+      const a=ref.samples[i],b=now.samples[i];
+      assert.deepEqual(a.initial,b.initial);
+      assert.deepEqual(a.final,b.final);
+      assert.notDeepEqual(b.initial,b.final);
+      for(const sample of [a,b]){
+        assert.equal(sample.handlers.length,steps);
+        assert.ok(sample.errors.length && sample.frames.length>1);
+        assert.ok(Number.isFinite(sample.commit));
+      }
+    }
+    const delta=key=>fixed(ref[key])+' → '+fixed(now[key]);
+    return [now.screen,now.action,delta('fps'),delta('p95'),delta('handler95'),delta('commit'),
+      delta('maxError'),ref.over25+' → '+now.over25];
+  });
+  const loads=['Uniform 5M','Mixed 5M'].map(screen=>{
+    const times=version=>rows.filter(s=>s.screen===screen&&s.version===version).flatMap(s=>s.samples.map(t=>t.load));
+    return [screen,...['previous','current'].map(v=>fixed(median(times(v))))];
+  });
+  return [
+    '## Design update comparison','',
+    'Each pair shows the [previous design](https://github.com/AnarkiDev/hemogrid.dev/commit/'+previous+') followed by production '+revision+'. Both ran in the same Chromium session. Playwright served the archived files locally for the previous design and fetched the current pages over HTTPS. The order alternated across '+rounds+' trials per action and version. Each trial used a fresh page and '+steps+' mouse moves. Final widget geometry matched across each pair. [Raw samples](design-motion.json)','',
+    table(['Page','Action','FPS','p95 gap ms','p95 input ms','Median release ms','Max offset px','Gaps over 25 ms'],metrics),'',
+    'Offset is the largest absolute difference between horizontal pointer travel and the grabbed tile’s horizontal movement or width change on sampled frames during input. It measures tracking of delivered events. Display latency and the separate easing interval are outside this metric. Small differences between runs are sensitive to browser scheduling.','',
+    table(['Median 5M reload','Previous ms','Current ms'],loads),'',
+    'Reload covers the synchronous transition from the default grid to five million records. The mixed test scrolls halfway down after the timed load. These paired trials are additional to the main suite. Reproduce with npm run compare-design after npm run live, then regenerate this report with npm run live-report.',''
+  ];
 }

@@ -2,12 +2,13 @@
 set -eu
 cd "$(dirname "$0")/.."
 export HEMOGRID_LIVE=1
-mkdir -p benchmarks/live .cache
+export BENCH_DIR="${BENCH_DIR:-benchmarks/live}"
+mkdir -p "$BENCH_DIR" .cache
 node scripts/check-production.mjs
 SIZES=500000,1000000,2000000,3000000,5000000 npm run motion -- --sustained
 SIZES=100000,1000000,2000000,3000000,5000000 npm run motion -- --mixed
 SIZES=100000,250000,500000,1000000,2000000,3000000,5000000 npm run motion
-cp benchmarks/live/build.json benchmarks/live/api-build.json
+cp "$BENCH_DIR/build.json" "$BENCH_DIR/api-build.json"
 npm run matrix
 npm run scenarios
 npm run interactions

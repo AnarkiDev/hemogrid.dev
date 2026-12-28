@@ -1,6 +1,6 @@
 {
   "origin": "https://hemogrid.dev",
-  "revision": "2b91ec9",
+  "revision": "0c44e2d",
   "files": [
     "hemogrid.wasm",
     "engine.js",
@@ -9,6 +9,22 @@
     "lanes.js",
     "viewport.js",
     "boards.js",
-    "wasm.js"
+    "wasm.js",
+    "style.css",
+    "product.css",
+    "templates.css",
+    "ui.css",
+    "forms.css",
+    "performance.html",
+    "performance.js",
+    "index.html",
+    "product.js",
+    "editor.html",
+    "widgets.js",
+    "demo.js",
+    "ui.js",
+    "archivo.woff2",
+    "agent.js",
+    "benchmark-motion.js"
   ]
 }

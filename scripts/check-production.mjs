@@ -7,7 +7,8 @@ import {isIPv4} from 'node:net';
 const domain='hemogrid.dev';
 const host=process.env.HEMOGRID_IP || (await resolve4(domain))[0];
 if(!isIPv4(host))throw Error('Use an IPv4 address for HEMOGRID_IP');
-const files=['hemogrid.wasm','engine.js','gridstack.js','gridstack.css','lanes.js','viewport.js','boards.js','wasm.js'];
+const files=['hemogrid.wasm','engine.js','gridstack.js','gridstack.css','lanes.js','viewport.js','boards.js','wasm.js','style.css','product.css','templates.css','ui.css','forms.css','performance.html','performance.js',
+  'index.html','product.js','editor.html','widgets.js','demo.js','ui.js','archivo.woff2','agent.js','benchmark-motion.js'];
 for(const file of files){
   const res=await new Promise((resolve,reject)=>{
     get({host,servername:domain,headers:{Host:domain},path:'/'+file},resolve).on('error',reject);
@@ -19,5 +20,5 @@ for(const file of files){
   if(file==='hemogrid.wasm')writeFileSync('.cache/live.wasm',bytes);
 }
 const revision=execFileSync('git',['log','-1','--format=%h','--',...files.map(f=>'web/'+f)],{encoding:'utf8'}).trim();
-writeFileSync('benchmarks/live/build.json',JSON.stringify({origin:'https://'+domain,revision,files},null,2)+'\n');
+writeFileSync((process.env.BENCH_DIR??'benchmarks/live')+'/build.json',JSON.stringify({origin:'https://'+domain,revision,files},null,2)+'\n');
 console.log('Verified',files.length,'production assets over HTTPS for engine',revision);

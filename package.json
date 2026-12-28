@@ -44,7 +44,8 @@
     "anarki": "node scripts/anarki.mjs && npm exec --offline -- anarki-design check site web/*.css web/*.js scripts/share.mjs scripts/anarki.mjs",
     "identity": "npm exec --offline -- anarki-design identity web/index.html web/editor.html web/performance.html web/docs.html",
     "pretest": "npm run anarki && npm run identity",
-    "presite": "node scripts/anarki.mjs --sync"
+    "presite": "node scripts/anarki.mjs --sync",
+    "compare-design": "HEMOGRID_LIVE=1 node tests/design-motion.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
